@@ -1,0 +1,1555 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" xmlns:layout="http://www.sbml.org/sbml/level3/version1/layout/version1" xmlns:render="http://www.sbml.org/sbml/level3/version1/render/version1" level="3" version="2" layout:required="false" render:required="false">
+  <model metaid="COPASI0" id="Atazanavir_Bilirubin_Model" name="Atazanavir/Bilirubin Model" substanceUnits="substance" timeUnits="time" volumeUnits="volume" areaUnits="area" lengthUnits="length" extentUnits="substance">
+    <annotation>
+      <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
+        <rdf:Description rdf:about="#COPASI0">
+          <dcterms:created rdf:parseType="Resource">
+            <dcterms:W3CDTF>2026-05-01T18:47:46Z</dcterms:W3CDTF>
+          </dcterms:created>
+          <dcterms:modified rdf:parseType="Resource">
+            <dcterms:W3CDTF>2026-05-01T18:47:46Z</dcterms:W3CDTF>
+          </dcterms:modified>
+        </rdf:Description>
+      </rdf:RDF>
+      <copasi:COPASI xmlns:copasi="http://www.copasi.org/static/sbml">
+        <rdf:RDF xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+          <rdf:Description rdf:about="#COPASI0">
+            <dcterms:created>
+              <rdf:Description>
+                <dcterms:W3CDTF>2026-05-01T18:47:46Z</dcterms:W3CDTF>
+              </rdf:Description>
+            </dcterms:created>
+            <dcterms:modified>
+              <rdf:Description>
+                <dcterms:W3CDTF>2026-05-01T18:47:46Z</dcterms:W3CDTF>
+              </rdf:Description>
+            </dcterms:modified>
+          </rdf:Description>
+        </rdf:RDF>
+      </copasi:COPASI>
+    </annotation>
+    <listOfFunctionDefinitions>
+      <functionDefinition metaid="COPASI100" id="Constant_flux__irreversible" name="Constant flux (irreversible)">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci> v </ci>
+            </bvar>
+            <ci> v </ci>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition metaid="COPASI101" id="Function_for_Tracer_Dist_Backwards" name="Function for Tracer_Dist_Backwards">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci> Plasma </ci>
+            </bvar>
+            <bvar>
+              <ci> Tracer_Extrahepatic </ci>
+            </bvar>
+            <bvar>
+              <ci> k_13 </ci>
+            </bvar>
+            <apply>
+              <times/>
+              <ci> Plasma </ci>
+              <ci> k_13 </ci>
+              <ci> Tracer_Extrahepatic </ci>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition metaid="COPASI102" id="Competitive_inhibition__irr__1" name="Competitive inhibition (irr)_1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci> substrate </ci>
+            </bvar>
+            <bvar>
+              <ci> Inhibitor </ci>
+            </bvar>
+            <bvar>
+              <ci> Km </ci>
+            </bvar>
+            <bvar>
+              <ci> V </ci>
+            </bvar>
+            <bvar>
+              <ci> Ki </ci>
+            </bvar>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> V </ci>
+                <ci> substrate </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> Km </ci>
+                <ci> substrate </ci>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <ci> Km </ci>
+                    <ci> Inhibitor </ci>
+                  </apply>
+                  <ci> Ki </ci>
+                </apply>
+              </apply>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition metaid="COPASI103" id="Function_for_Tracer_Efflux" name="Function for Tracer_Efflux">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci> Plasma </ci>
+            </bvar>
+            <bvar>
+              <ci> Tracer_Liver </ci>
+            </bvar>
+            <bvar>
+              <ci> k_12 </ci>
+            </bvar>
+            <apply>
+              <times/>
+              <ci> Plasma </ci>
+              <ci> k_12 </ci>
+              <ci> Tracer_Liver </ci>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition metaid="COPASI104" id="Function_for_Tracer_Dist_Forward" name="Function for Tracer_Dist_Forward">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci> Plasma </ci>
+            </bvar>
+            <bvar>
+              <ci> Tracer_Plasma </ci>
+            </bvar>
+            <bvar>
+              <ci> k_31 </ci>
+            </bvar>
+            <apply>
+              <times/>
+              <ci> Plasma </ci>
+              <ci> k_31 </ci>
+              <ci> Tracer_Plasma </ci>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition metaid="COPASI105" id="Function_for_Conjugation_Step_2__UGT1A1__BMG_to_BDG" name="Function for Conjugation Step 2 (UGT1A1: BMG to BDG)">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci> Atazanavir_Free </ci>
+            </bvar>
+            <bvar>
+              <ci> BMG_Unbound </ci>
+            </bvar>
+            <bvar>
+              <ci> Ki_Atazanavir_UGT1A1 </ci>
+            </bvar>
+            <bvar>
+              <ci> Km_UGT_step2 </ci>
+            </bvar>
+            <bvar>
+              <ci> Liver </ci>
+            </bvar>
+            <bvar>
+              <ci> Vmax_UGT_step2 </ci>
+            </bvar>
+            <apply>
+              <times/>
+              <ci> Liver </ci>
+              <apply>
+                <ci> Competitive_inhibition__irr__1 </ci>
+                <ci> BMG_Unbound </ci>
+                <ci> Atazanavir_Free </ci>
+                <ci> Km_UGT_step2 </ci>
+                <ci> Vmax_UGT_step2 </ci>
+                <ci> Ki_Atazanavir_UGT1A1 </ci>
+              </apply>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition metaid="COPASI106" id="fu_Mass_Action_1_1" name="fu Mass Action_1_1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci> Bilirubin_Extrahepatic </ci>
+            </bvar>
+            <bvar>
+              <ci> fu_Ligandin </ci>
+            </bvar>
+            <bvar>
+              <ci> k </ci>
+            </bvar>
+            <apply>
+              <times/>
+              <ci> k </ci>
+              <ci> Bilirubin_Extrahepatic </ci>
+              <ci> fu_Ligandin </ci>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition metaid="MEMB30" id="fu_Competitive_Inhibition__rev__1" name="fu Competitive Inhibition (rev)_1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar><ci> V </ci></bvar>
+            <bvar><ci> substrate </ci></bvar>
+            <bvar><ci> product </ci></bvar>
+            <bvar><ci> Km </ci></bvar>
+            <bvar><ci> inhibitor </ci></bvar>
+            <bvar><ci> Ki </ci></bvar>
+            <bvar><ci> fu </ci></bvar>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> V </ci>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <times/>
+                    <ci> fu </ci>
+                    <ci> substrate </ci>
+                  </apply>
+                  <ci> product </ci>
+                </apply>
+              </apply>
+              <apply>
+                <plus/>
+                <apply>
+                  <times/>
+                  <ci> Km </ci>
+                  <apply>
+                    <plus/>
+                    <cn> 1 </cn>
+                    <apply>
+                      <divide/>
+                      <ci> inhibitor </ci>
+                      <ci> Ki </ci>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> fu </ci>
+                  <ci> substrate </ci>
+                </apply>
+                <ci> product </ci>
+              </apply>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition metaid="COPASI107" id="fu_Competitive_Inhibition__irr__1" name="fu Competitive Inhibition (irr)_1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci> V </ci>
+            </bvar>
+            <bvar>
+              <ci> substrate </ci>
+            </bvar>
+            <bvar>
+              <ci> Km </ci>
+            </bvar>
+            <bvar>
+              <ci> Inhibitor </ci>
+            </bvar>
+            <bvar>
+              <ci> Ki </ci>
+            </bvar>
+            <bvar>
+              <ci> fu </ci>
+            </bvar>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> V </ci>
+                <ci> substrate </ci>
+                <ci> fu </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> Km </ci>
+                <apply>
+                  <times/>
+                  <ci> substrate </ci>
+                  <ci> fu </ci>
+                </apply>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <ci> Km </ci>
+                    <ci> Inhibitor </ci>
+                  </apply>
+                  <ci> Ki </ci>
+                </apply>
+              </apply>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition metaid="COPASI108" id="Function_for_Distribution_Forward" name="Function for Distribution Forward">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci> Bilirubin_Plasma </ci>
+            </bvar>
+            <bvar>
+              <ci> Extrahepatic </ci>
+            </bvar>
+            <bvar>
+              <ci> k_31 </ci>
+            </bvar>
+            <apply>
+              <times/>
+              <ci> Extrahepatic </ci>
+              <ci> k_31 </ci>
+              <ci> Bilirubin_Plasma </ci>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition metaid="COPASI109" id="Henri_Michaelis_Menten__irreversible" name="Henri-Michaelis-Menten (irreversible)_1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci> substrate </ci>
+            </bvar>
+            <bvar>
+              <ci> Km </ci>
+            </bvar>
+            <bvar>
+              <ci> V </ci>
+            </bvar>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> V </ci>
+                <ci> substrate </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> Km </ci>
+                <ci> substrate </ci>
+              </apply>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition metaid="COPASI110" id="Function_for_Hepatic_Uptake__OATP1B3" name="Function for Hepatic Uptake (OATP1B3)">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci> Atazanavir_Free </ci>
+            </bvar>
+            <bvar>
+              <ci> Bilirubin_Plasma </ci>
+            </bvar>
+            <bvar>
+              <ci> Ki_Atazanavir_OATP1B3 </ci>
+            </bvar>
+            <bvar>
+              <ci> Km_Uptake_1B3 </ci>
+            </bvar>
+            <bvar>
+              <ci> Liver </ci>
+            </bvar>
+            <bvar>
+              <ci> Bilirubin_Liver_Unbound </ci>
+            </bvar>
+            <bvar>
+              <ci> Vmax_Uptake_1B3 </ci>
+            </bvar>
+            <bvar>
+              <ci> fu_Albumin </ci>
+            </bvar>
+            <apply>
+              <times/>
+              <ci> Liver </ci>
+              <apply>
+                <ci> fu_Competitive_Inhibition__rev__1 </ci>
+                <ci> Vmax_Uptake_1B3 </ci>
+                <ci> Bilirubin_Plasma </ci>
+                <ci> Bilirubin_Liver_Unbound </ci>
+                <ci> Km_Uptake_1B3 </ci>
+                <ci> Atazanavir_Free </ci>
+                <ci> Ki_Atazanavir_OATP1B3 </ci>
+                <ci> fu_Albumin </ci>
+              </apply>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition metaid="COPASI111" id="Function_for_Conjugation_Step_1__UGT1A1__UCB_to_BMG" name="Function for Conjugation Step 1 (UGT1A1: UCB to BMG)">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci> Atazanavir_Free </ci>
+            </bvar>
+            <bvar>
+              <ci> Bilirubin_Liver_Unbound </ci>
+            </bvar>
+            <bvar>
+              <ci> Ki_Atazanavir_UGT1A1 </ci>
+            </bvar>
+            <bvar>
+              <ci> Km_Conjugation </ci>
+            </bvar>
+            <bvar>
+              <ci> Liver </ci>
+            </bvar>
+            <bvar>
+              <ci> Vmax_Conjugation </ci>
+            </bvar>
+            <apply>
+              <times/>
+              <ci> Liver </ci>
+              <apply>
+                <ci> Competitive_inhibition__irr__1 </ci>
+                <ci> Bilirubin_Liver_Unbound </ci>
+                <ci> Atazanavir_Free </ci>
+                <ci> Km_Conjugation </ci>
+                <ci> Vmax_Conjugation </ci>
+                <ci> Ki_Atazanavir_UGT1A1 </ci>
+              </apply>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition metaid="COPASI112" id="Function_for_Bile_Secretion__MRP2__BDG_to_bile" name="Function for Bile Secretion (MRP2: BDG to bile)">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci> BDG </ci>
+            </bvar>
+            <bvar>
+              <ci> Km_MRP2 </ci>
+            </bvar>
+            <bvar>
+              <ci> Liver </ci>
+            </bvar>
+            <bvar>
+              <ci> Vmax_MRP2 </ci>
+            </bvar>
+            <apply>
+              <times/>
+              <ci> Liver </ci>
+              <apply>
+                <ci> Henri_Michaelis_Menten__irreversible </ci>
+                <ci> BDG </ci>
+                <ci> Km_MRP2 </ci>
+                <ci> Vmax_MRP2 </ci>
+              </apply>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition metaid="COPASI113" id="Function_for_Hepatic_Uptake__OATP1B1" name="Function for Hepatic Uptake (OATP1B1)">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci> Atazanavir_Free </ci>
+            </bvar>
+            <bvar>
+              <ci> Bilirubin_Plasma </ci>
+            </bvar>
+            <bvar>
+              <ci> Ki_Atazanavir_OATP1B1 </ci>
+            </bvar>
+            <bvar>
+              <ci> Km_Uptake_1B1 </ci>
+            </bvar>
+            <bvar>
+              <ci> Liver </ci>
+            </bvar>
+            <bvar>
+              <ci> Bilirubin_Liver_Unbound </ci>
+            </bvar>
+            <bvar>
+              <ci> Vmax_Uptake_1B1 </ci>
+            </bvar>
+            <bvar>
+              <ci> fu_Albumin </ci>
+            </bvar>
+            <apply>
+              <times/>
+              <ci> Liver </ci>
+              <apply>
+                <ci> fu_Competitive_Inhibition__rev__1 </ci>
+                <ci> Vmax_Uptake_1B1 </ci>
+                <ci> Bilirubin_Plasma </ci>
+                <ci> Bilirubin_Liver_Unbound </ci>
+                <ci> Km_Uptake_1B1 </ci>
+                <ci> Atazanavir_Free </ci>
+                <ci> Ki_Atazanavir_OATP1B1 </ci>
+                <ci> fu_Albumin </ci>
+              </apply>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition id="Function_for_BMG_Reuptake" name="Function for BMG Reuptake"><math xmlns="http://www.w3.org/1998/Math/MathML"><lambda><bvar><ci> Bilirubin_Plasma_Conjugated </ci></bvar><bvar><ci> Km_Reuptake_BMG </ci></bvar><bvar><ci> Plasma </ci></bvar><bvar><ci> Vmax_Reuptake_BMG </ci></bvar><bvar><ci> Bilirubin_Plasma </ci></bvar><bvar><ci> Ki_UCB_on_OATP </ci></bvar><bvar><ci> fu_Albumin </ci></bvar><bvar><ci> Atazanavir_Free </ci></bvar><bvar><ci> Ki_Atazanavir_OATP1B1 </ci></bvar><apply><times/><ci> Plasma </ci><apply><divide/><apply><times/><ci> Vmax_Reuptake_BMG </ci><ci> Bilirubin_Plasma_Conjugated </ci></apply><apply><plus/><apply><times/><ci> Km_Reuptake_BMG </ci><apply><plus/><cn> 1 </cn><apply><divide/><apply><times/><ci> fu_Albumin </ci><ci> Bilirubin_Plasma </ci></apply><ci> Ki_UCB_on_OATP </ci></apply><apply><divide/><ci> Atazanavir_Free </ci><ci> Ki_Atazanavir_OATP1B1 </ci></apply></apply></apply><ci> Bilirubin_Plasma_Conjugated </ci></apply></apply></apply></lambda></math></functionDefinition>
+      <functionDefinition id="Function_for_BDG_Reuptake" name="Function for BDG Reuptake"><math xmlns="http://www.w3.org/1998/Math/MathML"><lambda><bvar><ci> Bilirubin_Plasma_Conjugated </ci></bvar><bvar><ci> Km_Reuptake_BDG </ci></bvar><bvar><ci> Plasma </ci></bvar><bvar><ci> Vmax_Reuptake_BDG </ci></bvar><bvar><ci> Bilirubin_Plasma </ci></bvar><bvar><ci> Ki_UCB_on_OATP </ci></bvar><bvar><ci> fu_Albumin </ci></bvar><bvar><ci> Atazanavir_Free </ci></bvar><bvar><ci> Ki_Atazanavir_OATP1B1 </ci></bvar><apply><times/><ci> Plasma </ci><apply><divide/><apply><times/><ci> Vmax_Reuptake_BDG </ci><ci> Bilirubin_Plasma_Conjugated </ci></apply><apply><plus/><apply><times/><ci> Km_Reuptake_BDG </ci><apply><plus/><cn> 1 </cn><apply><divide/><apply><times/><ci> fu_Albumin </ci><ci> Bilirubin_Plasma </ci></apply><ci> Ki_UCB_on_OATP </ci></apply><apply><divide/><ci> Atazanavir_Free </ci><ci> Ki_Atazanavir_OATP1B1 </ci></apply></apply></apply><ci> Bilirubin_Plasma_Conjugated </ci></apply></apply></apply></lambda></math></functionDefinition>
+      <functionDefinition metaid="COPASI115" id="Function_for_Bile_Secretion__MRP2__BDG_to_bile__1" name="Function for Bile Secretion (MRP2: BDG to bile)_1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci> BMG_Unbound </ci>
+            </bvar>
+            <bvar>
+              <ci> Km_MRP2_BMG </ci>
+            </bvar>
+            <bvar>
+              <ci> Liver </ci>
+            </bvar>
+            <bvar>
+              <ci> Vmax_MRP2_BMG </ci>
+            </bvar>
+            <apply>
+              <times/>
+              <ci> Liver </ci>
+              <apply>
+                <ci> Henri_Michaelis_Menten__irreversible </ci>
+                <ci> BMG_Unbound </ci>
+                <ci> Km_MRP2_BMG </ci>
+                <ci> Vmax_MRP2_BMG </ci>
+              </apply>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition metaid="COPASI116" id="Function_for_Sinusoidal_Efflux__MRP3__BMG_to_plasma" name="Function for Sinusoidal Efflux (MRP3: BMG to plasma)">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci> BMG_Unbound </ci>
+            </bvar>
+            <bvar>
+              <ci> Km_MRP3 </ci>
+            </bvar>
+            <bvar>
+              <ci> Liver </ci>
+            </bvar>
+            <bvar>
+              <ci> Vmax_MRP3 </ci>
+            </bvar>
+            <apply>
+              <times/>
+              <ci> Liver </ci>
+              <apply>
+                <ci> Henri_Michaelis_Menten__irreversible </ci>
+                <ci> BMG_Unbound </ci>
+                <ci> Km_MRP3 </ci>
+                <ci> Vmax_MRP3 </ci>
+              </apply>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition metaid="COPASI_MRP3BDG_FD" id="Function_for_Sinusoidal_Efflux__MRP3__BDG_to_plasma" name="Function for Sinusoidal Efflux (MRP3: BMG to plasma)">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci> BDG </ci>
+            </bvar>
+            <bvar>
+              <ci> Km_MRP3_BDG </ci>
+            </bvar>
+            <bvar>
+              <ci> Liver </ci>
+            </bvar>
+            <bvar>
+              <ci> Vmax_MRP3_BDG </ci>
+            </bvar>
+            <apply>
+              <times/>
+              <ci> Liver </ci>
+              <apply>
+                <ci> Henri_Michaelis_Menten__irreversible </ci>
+                <ci> BDG </ci>
+                <ci> Km_MRP3_BDG </ci>
+                <ci> Vmax_MRP3_BDG </ci>
+              </apply>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition metaid="COPASI117" id="Function_for_Tracer_Uptake" name="Function for Tracer_Uptake">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci> Plasma </ci>
+            </bvar>
+            <bvar>
+              <ci> Tracer_Plasma </ci>
+            </bvar>
+            <bvar>
+              <ci> k_Tracer_Uptake </ci>
+            </bvar>
+            <apply>
+              <times/>
+              <ci> Plasma </ci>
+              <ci> k_Tracer_Uptake </ci>
+              <ci> Tracer_Plasma </ci>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+    </listOfFunctionDefinitions>
+    <listOfUnitDefinitions>
+      <unitDefinition id="length" name="length">
+        <listOfUnits>
+          <unit kind="metre" exponent="1" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="area" name="area">
+        <listOfUnits>
+          <unit kind="metre" exponent="2" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="volume" name="volume">
+        <listOfUnits>
+          <unit kind="litre" exponent="1" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="time" name="time">
+        <listOfUnits>
+          <unit kind="second" exponent="1" scale="-3" multiplier="60"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="substance" name="substance">
+        <listOfUnits>
+          <unit kind="mole" exponent="1" scale="-6" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="unit_0" name="µmol/(l*mmin)">
+        <listOfUnits>
+          <unit kind="mole" exponent="1" scale="-6" multiplier="1"/>
+          <unit kind="litre" exponent="-1" scale="0" multiplier="1"/>
+          <unit kind="second" exponent="-1" scale="-3" multiplier="60"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="unit_1" name="µmol/l">
+        <listOfUnits>
+          <unit kind="mole" exponent="1" scale="-6" multiplier="1"/>
+          <unit kind="litre" exponent="-1" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="unit_2" name="1/mmin">
+        <listOfUnits>
+          <unit kind="second" exponent="-1" scale="-3" multiplier="60"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="unit_3" name="l/µmol">
+        <listOfUnits>
+          <unit kind="mole" exponent="-1" scale="-6" multiplier="1"/>
+          <unit kind="litre" exponent="1" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+    </listOfUnitDefinitions>
+    <listOfCompartments>
+      <compartment metaid="COPASI1" id="Plasma" name="Plasma" spatialDimensions="3" size="1" units="volume" constant="true"/>
+      <compartment metaid="COPASI2" id="Liver" name="Liver" spatialDimensions="3" size="1" units="volume" constant="true"/>
+      <compartment metaid="COPASI3" id="Extrahepatic" name="Extrahepatic" spatialDimensions="3" size="1" units="volume" constant="true"/>
+    </listOfCompartments>
+    <listOfSpecies>
+      <species metaid="COPASI4" id="Bilirubin_Plasma" name="Bilirubin_Plasma" compartment="Plasma" initialConcentration="9.4" substanceUnits="substance" hasOnlySubstanceUnits="false" boundaryCondition="true" constant="true"/>
+      <species metaid="COPASI5" id="Bilirubin_Liver" name="Bilirubin_Liver" compartment="Liver" initialConcentration="0.001" substanceUnits="substance" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species metaid="COPASI6" id="Atazanavir_Free" name="Atazanavir_Free" compartment="Plasma" initialConcentration="0" substanceUnits="substance" hasOnlySubstanceUnits="false" boundaryCondition="true" constant="false"/>
+      <species metaid="COPASI7" id="Bilirubin_Extrahepatic" name="Bilirubin_Extrahepatic" compartment="Extrahepatic" initialConcentration="0" substanceUnits="substance" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species metaid="COPASI8" id="Atazanavir_Total" name="Atazanavir_Total" compartment="Plasma" initialConcentration="0" substanceUnits="substance" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species metaid="COPASI9" id="Tracer_Liver" name="Tracer_Liver" compartment="Liver" initialConcentration="0" substanceUnits="substance" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species metaid="COPASI10" id="Tracer_Plasma" name="Tracer_Plasma" compartment="Plasma" initialConcentration="0.26" substanceUnits="substance" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species metaid="COPASI11" id="Tracer_Extrahepatic" name="Tracer_Extrahepatic" compartment="Extrahepatic" initialConcentration="0" substanceUnits="substance" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species metaid="COPASI12" id="Tracer_Conjugated" name="Tracer_Conjugated" compartment="Liver" initialConcentration="0" substanceUnits="substance" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species metaid="COPASI13" id="Bilirubin_Liver_Bound" name="Bilirubin_Liver_Bound" compartment="Liver" initialConcentration="18.0577" substanceUnits="substance" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species metaid="COPASI14" id="Bilirubin_Liver_Unbound" name="Bilirubin_Liver_Unbound" compartment="Liver" initialConcentration="0.6557" substanceUnits="substance" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species metaid="UCBBILE0" id="Bilirubin_Bile_Unconjugated" name="Bilirubin_Bile_Unconjugated" compartment="Liver" initialConcentration="0" substanceUnits="substance" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/><species metaid="MEMB01" id="Bilirubin_Liver_Membrane" name="Bilirubin_Liver_Membrane" compartment="Liver" initialConcentration="0" substanceUnits="substance" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species metaid="MEMB02" id="Membrane_Sites_Free" name="Membrane_Sites_Free" compartment="Liver" initialConcentration="2550" substanceUnits="substance" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species metaid="COPASI15" id="Ligandin_Sites_Free" name="Ligandin_Sites_Free" compartment="Liver" initialConcentration="111.8" substanceUnits="substance" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species metaid="COPASI16" id="BMG_Unbound" name="BMG_Unbound" compartment="Liver" initialConcentration="0.03460" substanceUnits="substance" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species metaid="COPASI17" id="Bilirubin_Bile_Conjugated" name="Bilirubin_Bile_Conjugated" compartment="Plasma" initialConcentration="0" substanceUnits="substance" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species metaid="COPASI18" id="BDG" name="BDG" compartment="Liver" initialConcentration="0.06477" substanceUnits="substance" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species metaid="COPASI19" id="BMG_Bound" name="BMG_Bound" compartment="Liver" initialConcentration="1.76200" substanceUnits="substance" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/><species metaid="COPASI19B" id="BDG_Bound" name="BDG_Bound" compartment="Liver" initialConcentration="0" substanceUnits="substance" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species metaid="COPASI20" id="Bilirubin_Plasma_Conjugated" name="Bilirubin_Plasma_Conjugated" compartment="Plasma" initialConcentration="0" substanceUnits="substance" hasOnlySubstanceUnits="false" boundaryCondition="true" constant="true"/><species metaid="COPASI20B" id="Bilirubin_Plasma_BMG" name="Bilirubin_Plasma_BMG" compartment="Plasma" initialConcentration="0" substanceUnits="substance" hasOnlySubstanceUnits="false" boundaryCondition="true" constant="false"/><species metaid="COPASI20D" id="Bilirubin_Plasma_BDG" name="Bilirubin_Plasma_BDG" compartment="Plasma" initialConcentration="0" substanceUnits="substance" hasOnlySubstanceUnits="false" boundaryCondition="true" constant="false"/>
+    </listOfSpecies>
+    <listOfParameters>
+      <parameter metaid="COPASI21" id="Vmax_Conjugation" name="Vmax_Conjugation" value="16.5468" units="unit_0" constant="true"/>
+      <parameter metaid="UCBBILE1" id="Vmax_Bile_UCB" name="Vmax_Bile_UCB" value="0.010379" units="unit_0" constant="true"/><parameter metaid="UCBBILE3" id="Km_Bile_UCB" name="Km_Bile_UCB" value="0.012312" units="unit_1" constant="true"/><parameter metaid="COPASI22" id="Km_Conjugation" name="Km_Conjugation" value="0.44" units="unit_1" constant="true"/>
+      <parameter metaid="COPASI23" id="LTR_Uptake" name="LTR_Uptake" value="0" units="unit_2" constant="true"/>
+      <parameter metaid="COPASI24" id="LTR_Efflux" name="LTR_Efflux" value="0" units="unit_2" constant="true"/>
+      <parameter metaid="COPASI25" id="LTR_Con_Sec" name="LTR_Con/Sec" value="0" units="unit_2" constant="true"/>
+      <parameter metaid="COPASI26" id="Plasma_Tracer_Percentage" name="Plasma_Tracer_Percentage" value="100" constant="false"/>
+      <parameter metaid="COPASI27" id="Initial_Tracer_Concentration" name="Initial_Tracer_Concentration" value="7.35" units="unit_1" constant="true"/>
+      <parameter metaid="COPASI28" id="Km_Uptake_1B1" name="Km_Uptake_1B1" value="0.16" units="unit_1" constant="true"/><parameter id="Ki_UCB_on_OATP" name="Ki_UCB_on_OATP" value="0.16" units="unit_1" constant="true"/>
+        <parameter id="Km_Reuptake_BMG" name="Km_Reuptake_BMG" value="0.10" units="unit_1" constant="true"/>
+        <parameter id="Km_Reuptake_BDG" name="Km_Reuptake_BDG" value="0.28" units="unit_1" constant="true"/>
+      <parameter metaid="COPASI29" id="Vmax_Uptake_1B1" name="Vmax_Uptake_1B1" value="25.4294" units="unit_0" constant="true"/>
+      <parameter metaid="COPASI30" id="k_31" name="k_31" value="0.0047" units="unit_2" constant="true"/>
+      <parameter metaid="COPASI31" id="k_13" name="k_13" value="0.0022" units="unit_2" constant="true"/>
+      <parameter metaid="COPASI32" id="k_21" name="k_21" value="0.0022" units="unit_2" constant="true"/>
+      <parameter metaid="COPASI33" id="k_12" name="k_12" value="0.0065" units="unit_2" constant="true"/>
+      <parameter metaid="COPASI34" id="k_02" name="k_02" value="0.011" units="unit_2" constant="true"/>
+      <parameter metaid="COPASI35" id="Km_Uptake_1B3" name="Km_Uptake_1B3" value="0.823" units="unit_1" constant="true"/>
+      <parameter metaid="COPASI36" id="Vmax_Uptake_1B3" name="Vmax_Uptake_1B3" value="15.3765" units="unit_0" constant="true"/>
+      <parameter metaid="COPASI37" id="Total_Vmax_Uptake" name="Total_Vmax_Uptake" value="5" constant="true"/>
+      <parameter metaid="COPASI38" id="fu_Albumin" name="fu_Albumin" value="1" constant="true"/>
+      <parameter metaid="COPASI39" id="Ki_Atazanavir_OATP1B1" name="Ki_Atazanavir_OATP1B1" value="0.225" units="unit_1" constant="true"/>
+      <parameter metaid="COPASI40" id="Ki_Atazanavir_OATP1B3" name="Ki_Atazanavir_OATP1B3" value="0.124" units="unit_1" constant="true"/>
+      <parameter metaid="COPASI41" id="Ki_Atazanavir_UGT1A1" name="Ki_Atazanavir_UGT1A1" value="0.5" units="unit_1" constant="true"/>
+      <parameter metaid="COPASI42" id="fu_Ligandin" name="fu_Ligandin" value="0.0255250403877221" constant="false"/>
+      <parameter metaid="COPASI43" id="Vmax_Efflux_OATP" name="Vmax_Efflux_OATP" value="0.02" units="unit_0" constant="true"/>
+      <parameter metaid="COPASI44" id="k_Tracer_Uptake" name="k_Tracer_Uptake" value="0.509505874643975" units="unit_2" constant="false"/>
+      <parameter metaid="COPASI45" id="k_Tracer_Conjugation" name="k_Tracer_Conjugation" value="0.0107382282430974" units="unit_2" constant="false"/>
+      <parameter metaid="COPASI46" id="Liver_Tracer_Percentage" name="Liver_Tracer_Percentage" value="0" constant="false"/>
+      <parameter metaid="COPASI47" id="Extrahepatic_Tracer_Percentage" name="Extrahepatic_Tracer_Percentage" value="0" constant="false"/>
+      <parameter metaid="COPASI48" id="Conjugated_Tracer_Percentage" name="Conjugated_Tracer_Percentage" value="0" constant="false"/>
+      <parameter metaid="COPASI49" id="Ka_Albumin" name="Ka_Albumin" value="1" units="unit_3" constant="true"/>
+      <parameter metaid="COPASI50" id="Ka_Ligandin" name="Ka_Ligandin" value="0.2" units="unit_3" constant="true"/>
+      <parameter metaid="COPASI51" id="Albumin" name="Albumin" value="639" units="unit_1" constant="true"/>
+      <parameter metaid="COPASI52" id="Ligandin" name="Ligandin" value="55.9" units="unit_1" constant="true"/>
+      <parameter metaid="COPASI53" id="Total_Sites_Ligandin" name="Total_Sites_Ligandin" value="111.8" units="unit_1" constant="false"/>
+      <parameter metaid="PDIFF01" id="P_diff" name="P_diff" value="17.7994" units="unit_2" constant="true"/>
+      <parameter metaid="MEMB10" id="Membrane_Sites_Total" name="Membrane_Sites_Total" value="2550" units="unit_1" constant="true"/>
+      <parameter metaid="MEMB11" id="Kd_Membrane" name="Kd_Membrane" value="1.0" units="unit_1" constant="true"/>
+      <parameter metaid="MEMB12" id="kon_Membrane" name="kon_Membrane" value="3967" constant="true"/>
+      <parameter metaid="MEMB13" id="koff_Membrane" name="koff_Membrane" value="1" constant="true"/>
+      <parameter metaid="COPASI54" id="koff_Ligandin" name="koff_Ligandin" value="2" constant="true"/>
+      <parameter metaid="COPASI55" id="kon_Ligandin" name="kon_Ligandin" value="1" constant="true"/>
+      <parameter metaid="COPASI56" id="Total_Bilirubin_Liver" name="Total_Bilirubin_Liver" value="25.6885" units="unit_1" constant="false"/>
+      <parameter metaid="COPASI57" id="Km_MRP2" name="Km_MRP2" value="0.9" units="unit_1" constant="true"/>
+      <parameter metaid="COPASI58" id="Vmax_MRP2_BMG" name="Vmax_MRP2_BMG" value="1.4186" units="unit_0" constant="true"/>
+      <parameter metaid="COPASI59" id="Km_MRP2_BMG" name="Km_MRP2_BMG" value="0.7" units="unit_1" constant="true"/>
+      <parameter metaid="COPASI60" id="Compartment_5" name="Initial for Extrahepatic" value="8.2e-12" constant="true">
+        <annotation>
+          <initialValue xmlns="http://copasi.org/initialValue" parent="Extrahepatic" type="InitialVolume"/>
+        </annotation>
+      </parameter>
+      <parameter metaid="COPASI61" id="Compartment_4" name="Initial for Liver" value="3.4e-12" constant="true">
+        <annotation>
+          <initialValue xmlns="http://copasi.org/initialValue" parent="Liver" type="InitialVolume"/>
+        </annotation>
+      </parameter>
+      <parameter metaid="COPASI62" id="Compartment_3" name="Initial for Plasma" value="6.8e-12" constant="true">
+        <annotation>
+          <initialValue xmlns="http://copasi.org/initialValue" parent="Plasma" type="InitialVolume"/>
+        </annotation>
+      </parameter>
+      <parameter metaid="COPASI63" id="Metabolite_20" name="Initial for Tracer_Plasma" value="0.26" constant="true">
+        <annotation>
+          <initialValue xmlns="http://copasi.org/initialValue" parent="Tracer_Plasma" type="InitialConcentration"/>
+        </annotation>
+      </parameter>
+      <parameter metaid="COPASI64" id="ModelValue_37" name="Initial for Km_Conjugation" value="0.44" constant="true">
+        <annotation>
+          <initialValue xmlns="http://copasi.org/initialValue" parent="Km_Conjugation" type="InitialValue"/>
+        </annotation>
+      </parameter>
+      <parameter metaid="COPASI65" id="ModelValue_43" name="Initial for Km_Uptake_1B1" value="0.16" constant="true">
+        <annotation>
+          <initialValue xmlns="http://copasi.org/initialValue" parent="Km_Uptake_1B1" type="InitialValue"/>
+        </annotation>
+      </parameter>
+      <parameter metaid="COPASI66" id="ModelValue_50" name="Initial for Km_Uptake_1B3" value="0.823" constant="true">
+        <annotation>
+          <initialValue xmlns="http://copasi.org/initialValue" parent="Km_Uptake_1B3" type="InitialValue"/>
+        </annotation>
+      </parameter>
+      <parameter metaid="COPASI67" id="ModelValue_36" name="Initial for Vmax_Conjugation" value="11.1883" constant="true">
+        <annotation>
+          <initialValue xmlns="http://copasi.org/initialValue" parent="Vmax_Conjugation" type="InitialValue"/>
+        </annotation>
+      </parameter>
+      <parameter metaid="COPASI68" id="ModelValue_44" name="Initial for Vmax_Uptake_1B1" value="25.4294" constant="true">
+        <annotation>
+          <initialValue xmlns="http://copasi.org/initialValue" parent="Vmax_Uptake_1B1" type="InitialValue"/>
+        </annotation>
+      </parameter>
+      <parameter metaid="COPASI69" id="ModelValue_51" name="Initial for Vmax_Uptake_1B3" value="15.3765" constant="true">
+        <annotation>
+          <initialValue xmlns="http://copasi.org/initialValue" parent="Vmax_Uptake_1B3" type="InitialValue"/>
+        </annotation>
+      </parameter>
+      <parameter metaid="COPASI70" id="Vmax_Reuptake_BMG" name="Vmax_Reuptake_BMG" value="18.848249" units="unit_0" constant="true"/>
+        <parameter id="Vmax_Reuptake_BDG" name="Vmax_Reuptake_BDG" value="44.755663" units="unit_0" constant="true"/>
+      <parameter metaid="COPASI71" id="Vmax_MRP3" name="Vmax_MRP3" value="18.5428" units="unit_0" constant="true"/>
+      <parameter metaid="COPASI72" id="Km_MRP3" name="Km_MRP3" value="5" units="unit_1" constant="true"/>
+        <parameter id="Vmax_MRP3_BDG" name="Vmax_MRP3_BDG" value="0.185" units="unit_0" constant="true"/><!-- V13: 0.275 -> 0.185. Km_MRP3_BDG stays at 0.2 (see its note). WHY VMAX IS NOW THE LEVER: with Km at 0.2 the di branch is already deep in saturation in the loaded arm (free BDG 0.756 and still rising at the time of measurement, 79% saturated), so MRP3 di efflux there is essentially V3D itself, independent of D. Serum diester share therefore scales almost linearly with this one number, which Km no longer does. V12 AT 0.275 MOVED HAEMOLYSIS 66.6% -> 50.9% - right direction, about half the required distance, and 5 points outside the Muraca band. Sweeping V3D across the three arms with their observed pools and per-arm recapture corrections gives a feasible window of 0.16-0.21; 0.185 is its midpoint. PREDICTED: serum diester 46 / 27 / 41.5% for healthy / Gilbert / haemolysis against Muraca 52+/-13, 33+/-9, 36+/-10 - all three inside band, haemolysis near the middle rather than the edge. WATCH BILE. MRP3 is absent from the bile rate laws but competes for the same intracellular pools, so lowering it raises free BDG and pushes bile monoconjugate DOWN. Haemolysis bile was 17.07% at V3D 0.275 against a Fevery band of 13-25, so there is roughly 4 points of headroom and this change consumes some of it. If haemolysis bile falls below 13, go back toward 0.21. CONFIDENCE ~55%. The saturation argument is robust and the haemolysis pools were read from a run at 70 min that had not converged - free BDG will rise further, which deepens saturation and makes the linear-in-V3D approximation better, not worse. Healthy and Gilbert are further from saturation so their predictions are softer. Sweep 0.16-0.21 if the first run misses. --><!-- V12: 3.4409 -> 0.275, re-solved alongside Km_MRP3_BDG so the HEALTHY arm is unchanged: Vmax/Km rises slightly (0.688 -> 1.375) but the di branch now saturates, holding healthy serum diester at its current 55.8%. Plasma bilirubin and total bile output ARE untouched - step-1 flux is identical to 5 decimal places, verified. Bile COMPOSITION does move, which an earlier version of this note wrongly denied: MRP3 is absent from the bile rate laws but competes for the same intracellular pools, so changing it shifts B and D and hence the bile split. Standalone check: healthy 17.37 -> 16.92, Gilbert 35.00 -> 36.75, haemolysis 22.01 -> 17.79 - all three remain inside the Fevery bands (13-21, 28-43, 13-25), but this must be re-checked in the spatial model. The haemolysis MRP3 di/mono efflux ratio falls 1.719 -> 1.164 (-32%), the intended effect, though smaller than the reduced model predicted. MRP2 keeps its Kamisako-anchored ratio and Vmax_UGT_step2 keeps its Fevery value, so this is not a repeat of V10. See Km_MRP3_BDG. -->
+        <parameter id="Km_MRP3_BDG" name="Km_MRP3_BDG" value="0.2" units="unit_1" constant="true"/><!-- V12: 5.0 -> 0.2 uM. WHY: 5.0 and Km_MRP3 5.0 were identical round-number PLACEHOLDERS, 20-250x above every intracellular conjugate pool in the model, which made MRP3 perfectly LINEAR in both species. No published MRP3 kinetics for bilirubin glucuronides exist (Lee 2004 confirms transport without kinetics), so nothing constrained them. THE PROBLEM THIS FIXES: with MRP3 linear, the serum conjugate ratio tracks the intracellular D/B ratio exactly. The model puts Gilbert and haemolysis 7.6x apart in D/B (3.30 vs 25.14) while Muraca 1987 puts their serum diester share 1.1x apart (33% vs 36%). No linear transporter can map a 7.6x spread onto a 1.1x one, so NO value of the MRP3 Vmax ratio satisfies both arms: Gilbert requires ratio >= 0.125, haemolysis requires <= 0.061. Verified by direct sweep. A LOW Km on the di branch saturates efflux where D is high (haemolysis, free BDG 1.60 uM) but not where it is low (healthy 0.22, Gilbert 0.14), compressing exactly the arm that is out of range. Reduced-model prediction at 0.2/0.275: serum diester 55.8 / 35.5 / 36.8% for healthy / Gilbert / haemolysis against Muraca 52+/-13, 33+/-9, 36+/-10 - all three in band. IDENTIFIED, NOT MEASURED. 0.2 uM is ordinary for this system (MRP2 0.7/0.9, OATP recapture 0.10/0.28); the 5.0 placeholder was the outlier. Sweep 0.1-0.5 and treat as a sensitivity parameter. CONFIDENCE ~60%: derived from a reduced two-equation steady state with the recapture correction held fixed per arm. VALIDATE ON HEALTHY FIRST - if healthy serum diester moves far from 56% or bile from 16.5%, the reduced model is not tracking and this change should be reverted. -->
+      <parameter metaid="COPASI73" id="Vmax_MRP2" name="Vmax_MRP2" value="0.9407" units="unit_0" constant="true"/>
+      <parameter metaid="COPASI74" id="kon_BMG" name="kon_BMG" value="1" constant="true"/>
+      <parameter metaid="COPASI75" id="koff_BMG" name="koff_BMG" value="3" constant="true"/><parameter metaid="COPASI75B" id="kon_BDG" name="kon_BDG" value="1" constant="true"/><parameter metaid="COPASI75C" id="koff_BDG" name="koff_BDG" value="10" constant="true"/>
+      <parameter metaid="COPASI76" id="fu_BMG" name="fu_BMG" value="0.168754015624839" constant="false"/>
+      <parameter metaid="COPASI77" id="Vmax_UGT_step2" name="Vmax_UGT_step2" value="29.6188" units="unit_0" constant="true"/>
+      <parameter metaid="COPASI78" id="Km_UGT_step2" name="Km_UGT_step2" value="2.7" units="unit_1" constant="true"/>
+      <parameter metaid="COPASI79" id="Total_BMG" name="Total_BMG" value="10.7393" units="unit_1" constant="false"/>
+    </listOfParameters>
+    <listOfInitialAssignments>
+      <initialAssignment symbol="Compartment_5">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <ci> Extrahepatic </ci>
+        </math>
+      </initialAssignment>
+      <initialAssignment symbol="Compartment_4">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <ci> Liver </ci>
+        </math>
+      </initialAssignment>
+      <initialAssignment symbol="Compartment_3">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <ci> Plasma </ci>
+        </math>
+      </initialAssignment>
+      <initialAssignment symbol="Metabolite_20">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <ci> Tracer_Plasma </ci>
+        </math>
+      </initialAssignment>
+      <initialAssignment symbol="ModelValue_37">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <ci> Km_Conjugation </ci>
+        </math>
+      </initialAssignment>
+      <initialAssignment symbol="ModelValue_43">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <ci> Km_Uptake_1B1 </ci>
+        </math>
+      </initialAssignment>
+      <initialAssignment symbol="ModelValue_50">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <ci> Km_Uptake_1B3 </ci>
+        </math>
+      </initialAssignment>
+      <initialAssignment symbol="ModelValue_36">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <ci> Vmax_Conjugation </ci>
+        </math>
+      </initialAssignment>
+      <initialAssignment symbol="ModelValue_44">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <ci> Vmax_Uptake_1B1 </ci>
+        </math>
+      </initialAssignment>
+      <initialAssignment symbol="ModelValue_51">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <ci> Vmax_Uptake_1B3 </ci>
+        </math>
+      </initialAssignment>
+    </listOfInitialAssignments>
+    <listOfRules>
+      <assignmentRule variable="Plasma_Tracer_Percentage">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <times/>
+              <ci> Tracer_Plasma </ci>
+              <cn> 100 </cn>
+            </apply>
+            <ci> Metabolite_20 </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="k_Tracer_Uptake">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> ModelValue_44 </ci>
+                <ci> fu_Albumin </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> ModelValue_43 </ci>
+                <apply>
+                  <times/>
+                  <ci> Bilirubin_Plasma </ci>
+                  <ci> fu_Albumin </ci>
+                </apply>
+              </apply>
+            </apply>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> ModelValue_51 </ci>
+                <ci> fu_Albumin </ci>
+              </apply>
+              <apply>
+                <plus/>
+                <ci> ModelValue_50 </ci>
+                <apply>
+                  <times/>
+                  <ci> Bilirubin_Plasma </ci>
+                  <ci> fu_Albumin </ci>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="Conjugated_Tracer_Percentage">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <times/>
+              <ci> Compartment_4 </ci>
+              <ci> Tracer_Conjugated </ci>
+              <cn> 100 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <ci> Compartment_3 </ci>
+              <ci> Metabolite_20 </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="Extrahepatic_Tracer_Percentage">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <times/>
+              <ci> Compartment_5 </ci>
+              <ci> Tracer_Extrahepatic </ci>
+              <cn> 100 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <ci> Compartment_3 </ci>
+              <ci> Metabolite_20 </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="Liver_Tracer_Percentage">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <times/>
+              <ci> Compartment_4 </ci>
+              <ci> Tracer_Liver </ci>
+              <cn> 100 </cn>
+            </apply>
+            <apply>
+              <times/>
+              <ci> Compartment_3 </ci>
+              <ci> Metabolite_20 </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="fu_BMG">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <ci> BMG_Unbound </ci>
+            <apply>
+              <plus/>
+              <ci> BMG_Unbound </ci>
+              <ci> BMG_Bound </ci>
+              <cn type="e-notation"> 1 <sep/> -12 </cn>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="Total_Sites_Ligandin">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <cn> 2 </cn>
+            <ci> Ligandin </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="Total_Bilirubin_Liver">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <ci> Bilirubin_Liver_Bound </ci>
+            <ci> Bilirubin_Liver_Unbound </ci>
+            <ci> Bilirubin_Liver_Membrane </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="fu_Ligandin">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <ci> Bilirubin_Liver_Unbound </ci>
+            <ci> Total_Bilirubin_Liver </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="k_Tracer_Conjugation">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <times/>
+              <ci> ModelValue_36 </ci>
+              <ci> fu_Ligandin </ci>
+            </apply>
+            <apply>
+              <plus/>
+              <ci> ModelValue_37 </ci>
+              <apply>
+                <times/>
+                <ci> Total_Bilirubin_Liver </ci>
+                <ci> fu_Ligandin </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="Total_BMG">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <ci> BMG_Unbound </ci>
+            <ci> BMG_Bound </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+    </listOfRules>
+    <listOfReactions>
+      <reaction metaid="COPASI80" id="Hepatic_Uptake_1B1" name="Hepatic Uptake (OATP1B1)" reversible="true">
+        <listOfReactants>
+          <speciesReference species="Bilirubin_Plasma" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Bilirubin_Liver_Unbound" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="Atazanavir_Free"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <ci> Function_for_Hepatic_Uptake__OATP1B1 </ci>
+              <ci> Atazanavir_Free </ci>
+              <ci> Bilirubin_Plasma </ci>
+              <ci> Ki_Atazanavir_OATP1B1 </ci>
+              <ci> Km_Uptake_1B1 </ci>
+              <ci> Liver </ci>
+              <ci> Bilirubin_Liver_Unbound </ci>
+              <ci> Vmax_Uptake_1B1 </ci>
+              <ci> fu_Albumin </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction metaid="COPASI81" id="Conjugation_Step1_UGT1A1" name="Conjugation Step 1 (UGT1A1: UCB to BMG)" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Bilirubin_Liver_Unbound" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="BMG_Unbound" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="Atazanavir_Free"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <ci> Function_for_Conjugation_Step_1__UGT1A1__UCB_to_BMG </ci>
+              <ci> Atazanavir_Free </ci>
+              <ci> Bilirubin_Liver_Unbound </ci>
+              <ci> Ki_Atazanavir_UGT1A1 </ci>
+              <ci> Km_Conjugation </ci>
+              <ci> Liver </ci>
+              <ci> Vmax_Conjugation </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction metaid="COPASI82" id="MRP3_Sinusoidal_Efflux" name="Sinusoidal Efflux (MRP3: BMG to plasma)" reversible="false">
+        <listOfReactants>
+          <speciesReference species="BMG_Unbound" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Bilirubin_Plasma_BMG" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <ci> Function_for_Sinusoidal_Efflux__MRP3__BMG_to_plasma </ci>
+              <ci> BMG_Unbound </ci>
+              <ci> Km_MRP3 </ci>
+              <ci> Liver </ci>
+              <ci> Vmax_MRP3 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction metaid="COPASI_MRP3BDG_RX" id="MRP3_Sinusoidal_Efflux_BDG" name="Sinusoidal Efflux (MRP3: BMG to plasma)" reversible="false">
+        <listOfReactants>
+          <speciesReference species="BDG" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Bilirubin_Plasma_BDG" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <ci> Function_for_Sinusoidal_Efflux__MRP3__BDG_to_plasma </ci>
+              <ci> BDG </ci>
+              <ci> Km_MRP3_BDG </ci>
+              <ci> Liver </ci>
+              <ci> Vmax_MRP3_BDG </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction metaid="COPASI83" id="Distribution_Forward" name="Distribution Forward" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Bilirubin_Plasma" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Bilirubin_Extrahepatic" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <ci> Function_for_Distribution_Forward </ci>
+              <ci> Bilirubin_Plasma </ci>
+              <ci> Extrahepatic </ci>
+              <ci> k_31 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction metaid="COPASI84" id="Hepatic_Uptake_1B3" name="Hepatic Uptake (OATP1B3)" reversible="true">
+        <listOfReactants>
+          <speciesReference species="Bilirubin_Plasma" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Bilirubin_Liver_Unbound" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="Atazanavir_Free"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <ci> Function_for_Hepatic_Uptake__OATP1B3 </ci>
+              <ci> Atazanavir_Free </ci>
+              <ci> Bilirubin_Plasma </ci>
+              <ci> Ki_Atazanavir_OATP1B3 </ci>
+              <ci> Km_Uptake_1B3 </ci>
+              <ci> Liver </ci>
+              <ci> Bilirubin_Liver_Unbound </ci>
+              <ci> Vmax_Uptake_1B3 </ci>
+              <ci> fu_Albumin </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction metaid="COPASI85" id="Extrahepatic_Backward" name="Extrahepatic Backward" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Bilirubin_Extrahepatic" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Bilirubin_Plasma" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <ci> fu_Mass_Action_1_1 </ci>
+              <ci> Bilirubin_Extrahepatic </ci>
+              <ci> fu_Ligandin </ci>
+              <ci> k </ci>
+            </apply>
+          </math>
+          <listOfLocalParameters>
+            <localParameter id="k" name="k" value="0"/>
+          </listOfLocalParameters>
+        </kineticLaw>
+      </reaction>
+      <reaction metaid="COPASI86" id="Endogenous_Production" name="Endogenous Production" reversible="false">
+        <listOfProducts>
+          <speciesReference species="Bilirubin_Plasma" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> Plasma </ci>
+              <apply>
+                <ci> Constant_flux__irreversible </ci>
+                <ci> v </ci>
+              </apply>
+            </apply>
+          </math>
+          <listOfLocalParameters>
+            <localParameter id="v" name="v" value="0"/>
+          </listOfLocalParameters>
+        </kineticLaw>
+      </reaction>
+      <reaction metaid="COPASI87" id="Tracer_Uptake" name="Tracer_Uptake" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Tracer_Plasma" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Tracer_Liver" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <ci> Function_for_Tracer_Uptake </ci>
+              <ci> Plasma </ci>
+              <ci> Tracer_Plasma </ci>
+              <ci> k_Tracer_Uptake </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction metaid="COPASI88" id="Tracer_Efflux" name="Tracer_Efflux" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Tracer_Liver" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Tracer_Plasma" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <ci> Function_for_Tracer_Efflux </ci>
+              <ci> Plasma </ci>
+              <ci> Tracer_Liver </ci>
+              <ci> k_12 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction metaid="COPASI89" id="Tracer_Conjugation" name="Tracer_Conjugation" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Tracer_Liver" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Tracer_Conjugated" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> Liver </ci>
+              <ci> k_Tracer_Conjugation </ci>
+              <ci> Tracer_Liver </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction metaid="COPASI90" id="Tracer_Dist_Forward" name="Tracer_Dist_Forward" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Tracer_Plasma" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Tracer_Extrahepatic" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <ci> Function_for_Tracer_Dist_Forward </ci>
+              <ci> Plasma </ci>
+              <ci> Tracer_Plasma </ci>
+              <ci> k_31 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction metaid="COPASI91" id="Tracer_Dist_Backwards" name="Tracer_Dist_Backwards" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Tracer_Extrahepatic" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Tracer_Plasma" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <ci> Function_for_Tracer_Dist_Backwards </ci>
+              <ci> Plasma </ci>
+              <ci> Tracer_Extrahepatic </ci>
+              <ci> k_13 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction metaid="COPASI92" id="Conjugation_Step2_UGT1A1" name="Conjugation Step 2 (UGT1A1: BMG to BDG)" reversible="false">
+        <listOfReactants>
+          <speciesReference species="BMG_Unbound" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="BDG" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="Atazanavir_Free"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <ci> Function_for_Conjugation_Step_2__UGT1A1__BMG_to_BDG </ci>
+              <ci> Atazanavir_Free </ci>
+              <ci> BMG_Unbound </ci>
+              <ci> Ki_Atazanavir_UGT1A1 </ci>
+              <ci> Km_UGT_step2 </ci>
+              <ci> Liver </ci>
+              <ci> Vmax_UGT_step2 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction metaid="COPASI93" id="MRP2_Bile_Secretion" name="Bile Secretion (MRP2: BDG to bile)" reversible="false">
+        <listOfReactants>
+          <speciesReference species="BDG" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Bilirubin_Bile_Conjugated" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <ci> Function_for_Bile_Secretion__MRP2__BDG_to_bile </ci>
+              <ci> BDG </ci>
+              <ci> Km_MRP2 </ci>
+              <ci> Liver </ci>
+              <ci> Vmax_MRP2 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction metaid="COPASI94" id="BMG_Reuptake" name="BMG Reuptake" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Bilirubin_Plasma_BMG" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="BMG_Unbound" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="Bilirubin_Plasma"/>
+          <modifierSpeciesReference species="Atazanavir_Free"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <ci> Function_for_BMG_Reuptake </ci>
+              <ci> Bilirubin_Plasma_BMG </ci>
+              <ci> Km_Reuptake_BMG </ci>
+              <ci> Plasma </ci>
+              <ci> Vmax_Reuptake_BMG </ci><ci> Bilirubin_Plasma </ci><ci> Ki_UCB_on_OATP </ci><ci> fu_Albumin </ci><ci> Atazanavir_Free </ci><ci> Ki_Atazanavir_OATP1B1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction metaid="COPASI_BDGREUP_RX" id="BDG_Reuptake" name="BDG Reuptake" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Bilirubin_Plasma_BDG" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="BDG" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="Bilirubin_Plasma"/>
+          <modifierSpeciesReference species="Atazanavir_Free"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <ci> Function_for_BDG_Reuptake </ci>
+              <ci> Bilirubin_Plasma_BDG </ci>
+              <ci> Km_Reuptake_BDG </ci>
+              <ci> Plasma </ci>
+              <ci> Vmax_Reuptake_BDG </ci><ci> Bilirubin_Plasma </ci><ci> Ki_UCB_on_OATP </ci><ci> fu_Albumin </ci><ci> Atazanavir_Free </ci><ci> Ki_Atazanavir_OATP1B1 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction metaid="PDIFF02" id="Passive_Diffusion_UCB" name="Passive Diffusion UCB" reversible="true">
+        <listOfReactants>
+          <speciesReference species="Bilirubin_Plasma" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Bilirubin_Liver_Unbound" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> Liver </ci>
+              <ci> P_diff </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <ci> fu_Albumin </ci>
+                  <ci> Bilirubin_Plasma </ci>
+                </apply>
+                <ci> Bilirubin_Liver_Unbound </ci>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction metaid="UCBBILE2" id="UCB_Bile_Secretion" name="UCB_Bile_Secretion" reversible="false"><listOfReactants><speciesReference species="Bilirubin_Liver_Unbound" stoichiometry="1" constant="true"/></listOfReactants><listOfProducts><speciesReference species="Bilirubin_Bile_Unconjugated" stoichiometry="1" constant="true"/></listOfProducts><kineticLaw><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><times/><ci> Liver </ci><apply><divide/><apply><times/><ci> Vmax_Bile_UCB </ci><ci> Bilirubin_Liver_Unbound </ci></apply><apply><plus/><ci> Km_Bile_UCB </ci><ci> Bilirubin_Liver_Unbound </ci></apply></apply></apply></math></kineticLaw></reaction><reaction metaid="MEMB20" id="Membrane_Partition" name="Membrane_Partition" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Bilirubin_Liver_Unbound" stoichiometry="1" constant="true"/>
+          
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Bilirubin_Liver_Membrane" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> Liver </ci>
+              <ci> kon_Membrane </ci><ci> Bilirubin_Liver_Unbound </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction metaid="MEMB21" id="Membrane_Release" name="Membrane_Release" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Bilirubin_Liver_Membrane" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Bilirubin_Liver_Unbound" stoichiometry="1" constant="true"/>
+          <speciesReference species="Membrane_Sites_Free" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> Liver </ci>
+              <ci> koff_Membrane </ci>
+              <ci> Bilirubin_Liver_Membrane </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction metaid="COPASI95" id="Ligandin_Binding" name="Ligandin_Binding" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Bilirubin_Liver_Unbound" stoichiometry="1" constant="true"/>
+          <speciesReference species="Ligandin_Sites_Free" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Bilirubin_Liver_Bound" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> Liver </ci>
+              <ci> kon_Ligandin </ci>
+              <ci> Bilirubin_Liver_Unbound </ci>
+              <ci> Ligandin_Sites_Free </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction metaid="COPASI96" id="Ligandin_Unbinding" name="Ligandin_Unbinding" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Bilirubin_Liver_Bound" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Bilirubin_Liver_Unbound" stoichiometry="1" constant="true"/>
+          <speciesReference species="Ligandin_Sites_Free" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> Liver </ci>
+              <ci> koff_Ligandin </ci>
+              <ci> Bilirubin_Liver_Bound </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction metaid="COPASI97B" id="BDG_Ligandin_Binding" name="BDG Ligandin Binding" reversible="false"><listOfReactants><speciesReference species="BDG" stoichiometry="1" constant="true"/><speciesReference species="Ligandin_Sites_Free" stoichiometry="1" constant="true"/></listOfReactants><listOfProducts><speciesReference species="BDG_Bound" stoichiometry="1" constant="true"/></listOfProducts><kineticLaw><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><times/><ci> Liver </ci><ci> kon_BDG </ci><ci> BDG </ci><ci> Ligandin_Sites_Free </ci></apply></math></kineticLaw></reaction><reaction metaid="COPASI98B" id="BDG_Ligandin_Unbinding" name="BDG Ligandin Unbinding" reversible="false"><listOfReactants><speciesReference species="BDG_Bound" stoichiometry="1" constant="true"/></listOfReactants><listOfProducts><speciesReference species="BDG" stoichiometry="1" constant="true"/><speciesReference species="Ligandin_Sites_Free" stoichiometry="1" constant="true"/></listOfProducts><kineticLaw><math xmlns="http://www.w3.org/1998/Math/MathML"><apply><times/><ci> Liver </ci><ci> koff_BDG </ci><ci> BDG_Bound </ci></apply></math></kineticLaw></reaction><reaction metaid="COPASI97" id="BMG_Ligandin_Binding" name="BMG Ligandin Binding" reversible="false">
+        <listOfReactants>
+          <speciesReference species="BMG_Unbound" stoichiometry="1" constant="true"/>
+          <speciesReference species="Ligandin_Sites_Free" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="BMG_Bound" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> Liver </ci>
+              <ci> kon_BMG </ci>
+              <ci> BMG_Unbound </ci>
+              <ci> Ligandin_Sites_Free </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction metaid="COPASI98" id="BMG_Ligandin_Unbinding" name="BMG Ligandin Unbinding" reversible="false">
+        <listOfReactants>
+          <speciesReference species="BMG_Bound" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="BMG_Unbound" stoichiometry="1" constant="true"/>
+          <speciesReference species="Ligandin_Sites_Free" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> Liver </ci>
+              <ci> koff_BMG </ci>
+              <ci> BMG_Bound </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction metaid="COPASI99" id="MRP2_Bile_BMG" name="Bile Secretion (MRP2: BMG to bile)" reversible="false">
+        <listOfReactants>
+          <speciesReference species="BMG_Unbound" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Bilirubin_Bile_Conjugated" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <ci> Function_for_Bile_Secretion__MRP2__BDG_to_bile__1 </ci>
+              <ci> BMG_Unbound </ci>
+              <ci> Km_MRP2_BMG </ci>
+              <ci> Liver </ci>
+              <ci> Vmax_MRP2_BMG </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+    </listOfReactions>
+  </model>
+</sbml>

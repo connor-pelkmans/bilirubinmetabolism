@@ -1,0 +1,308 @@
+{
+  "decisions": {
+    "atazanavir": "no",
+    "fu_albumin": 0.0011,
+    "fu_source": ""
+  },
+  "amendments": [
+    {
+      "key": "BilirubinLobuleSteppables.py",
+      "kind": "file",
+      "from": "f569426672eb0bd45931986d6417a6e06e85c53f1a6ead1f452f074a50eec38f",
+      "to": "e699cee1168d96c39d0ebc6017da4602105f3a347043f52a6e22d006ebce2070",
+      "reason": "Conjugate warm start added (pilot found hepatocyte conjugate pools filling with tau 3-6k MCS; Aitken extrapolation at 500-6000 MCS) and systemic BMG mass balance fixed (BMG share was path-dependent: it ignored BMG returning at the portal inlet). Both found in the pilot, before any main-sweep run.",
+      "date": "2026-11-07T03:05:22"
+    },
+    {
+      "key": "lhs_warmstart.py",
+      "kind": "file",
+      "from": "759acfadd3d3a420aafb913f91d01359deb1cb76f3b635f8a09ada8cced8d99a",
+      "to": "d0a132cbcda8ff5fcfb641eac43492d30e275a97f98be4fda37b1bd039a69837",
+      "reason": "Turns on the new conjugate warm start (WarmStartConjugates = 1) for every sweep run.",
+      "date": "2026-11-07T03:05:22"
+    },
+    {
+      "key": "lhs_cc3d_run.py",
+      "kind": "file",
+      "from": "5cb411eb8300b4527595975a5abfeed8d0690393b140592ca14d7335affe5407",
+      "to": "31143555ea2b269d9581569fc82b38e423c3426efcf11eb6e9c90f2a5a53b99d",
+      "reason": "Stamps each run with a hash of the model code and reruns any run made with older code, so no result mixes model versions.",
+      "date": "2026-11-07T03:05:22"
+    },
+    {
+      "key": "lhs_cc3d_analyze.py",
+      "kind": "file",
+      "from": "07ed57b775cf9717c759336c294ef91e1ec8f3d96a742ebe3b8c8c7d4c9a23f6",
+      "to": "11e991bc0f6acf1257916e9283f317447df20a53c4b6e8ac8af3cc896b28ebea",
+      "reason": "Treats runs made with older model code as stale (needing a rerun) instead of using them.",
+      "date": "2026-11-07T03:05:22"
+    },
+    {
+      "key": "STEPS",
+      "from": 10000,
+      "to": 15000,
+      "reason": "pilot decision rule (pre-registered)",
+      "date": "2026-11-07T04:05:01"
+    }
+  ],
+  "log": [
+    {
+      "t": 1793693763.2669082,
+      "msg": "Decisions: atazanavir None, FuAlbumin None"
+    },
+    {
+      "t": 1793694086.4667368,
+      "msg": "Decisions: atazanavir no, FuAlbumin 0.0011"
+    },
+    {
+      "t": 1793694920.0758514,
+      "msg": "Decisions: atazanavir no, FuAlbumin 0.0011"
+    },
+    {
+      "t": 1793694922.7753718,
+      "msg": "Decisions: atazanavir no, FuAlbumin 0.0011"
+    },
+    {
+      "t": 1793697071.692439,
+      "msg": "Smoke test did NOT pass"
+    },
+    {
+      "t": 1793700258.553195,
+      "msg": "Smoke test passed"
+    },
+    {
+      "t": 1793720965.8533819,
+      "msg": "Settings pre-registered"
+    },
+    {
+      "t": 1794049522.0736299,
+      "msg": "Amendment recorded: BilirubinLobuleSteppables.py changed - Conjugate warm start added (pilot found hepatocyte conjugate pools filling with tau 3-6k MCS; Aitken extrapolation at 500-6000 MCS) and systemic BMG mass balance fixed (BMG share was path-dependent: it ignored BMG returning at the portal inlet). Both found in the pilot, before any main-sweep run."
+    },
+    {
+      "t": 1794049522.2282083,
+      "msg": "Amendment recorded: lhs_warmstart.py changed - Turns on the new conjugate warm start (WarmStartConjugates = 1) for every sweep run."
+    },
+    {
+      "t": 1794049522.3686216,
+      "msg": "Amendment recorded: lhs_cc3d_run.py changed - Stamps each run with a hash of the model code and reruns any run made with older code, so no result mixes model versions."
+    },
+    {
+      "t": 1794049522.557571,
+      "msg": "Amendment recorded: lhs_cc3d_analyze.py changed - Treats runs made with older model code as stale (needing a rerun) instead of using them."
+    },
+    {
+      "t": 1794053101.525639,
+      "msg": "Pilot decision applied: longer, main runs at 15000 MCS, score 'last'"
+    },
+    {
+      "t": 1794774405.0796134,
+      "msg": "Stop rule after batch 1: not met (174 failing checks) - run batch 2"
+    }
+  ],
+  "smoke": {
+    "rid": 0,
+    "steps": 1200,
+    "started": 1793699461.2422192
+  },
+  "prereg": {
+    "date": "2026-11-03T07:49:25",
+    "settings": {
+      "ARMS_TO_RUN": [
+        "healthy",
+        "gilbert"
+      ],
+      "N_SAMPLES": 120,
+      "SEED": 20260920,
+      "N_PER_BATCH": 60,
+      "N_BATCHES_MAX": 2,
+      "DUMMY_PARAMETER": "Dummy_NoEffect",
+      "RANDOM_SEED_CPM": 12345,
+      "PILOT_PER_ARM": 6,
+      "PILOT_SEED": 20261103,
+      "PILOT_STEPS": {
+        "healthy": 20000,
+        "gilbert": 40000
+      },
+      "STEPS": 10000,
+      "REPLICATE_SEEDS": [
+        101,
+        202,
+        303,
+        404,
+        505
+      ],
+      "REPLICATE_ID0": 9001,
+      "AVG_ROWS": 10,
+      "SCORE": "auto",
+      "TAU_RANGE": {
+        "healthy": [
+          5000,
+          21000
+        ],
+        "gilbert": [
+          17500,
+          70000
+        ],
+        "haemolysis": [
+          5000,
+          21000
+        ],
+        "cn2": [
+          17500,
+          140000
+        ]
+      },
+      "SETTLE_MAX_DRIFT_PCT": 2.0,
+      "UNSETTLED_PAUSE_PCT": 10.0,
+      "PILOT_ACCEPT_PCT": 0.5,
+      "PILOT_LONGER_PCT": 2.0,
+      "PILOT_LONGER_STEPS": 15000,
+      "FDR_Q": 0.05,
+      "BOOTSTRAP_N": 1000,
+      "BOOTSTRAP_SEED": 20261104,
+      "DUMMY_PCTL": 95,
+      "STOP_CLASS_STABLE_FRAC": 0.9,
+      "STOP_CI_HALFWIDTH": 0.15,
+      "STOP_PRCC_MIN": 0.3,
+      "TARGETS": [
+        [
+          "healthy",
+          "serum_ucb_mean",
+          5.1,
+          8.5,
+          "Healthy serum UCB (Berk 1969)"
+        ],
+        [
+          "healthy",
+          "bmg_frac_inst_pct",
+          12.0,
+          20.0,
+          "Healthy bile BMG% (Fevery 1983)"
+        ],
+        [
+          "healthy",
+          "ucb_bile_frac_inst_pct",
+          0.2,
+          3.0,
+          "Healthy bile UCB% (Fevery 1983)"
+        ],
+        [
+          "healthy",
+          "systemic_CB_uM",
+          0.0,
+          1.0,
+          "Healthy systemic CB (Muraca)"
+        ],
+        [
+          "gilbert",
+          "serum_ucb_mean",
+          17.0,
+          42.0,
+          "Gilbert serum UCB"
+        ],
+        [
+          "gilbert",
+          "bmg_frac_inst_pct",
+          30.0,
+          48.0,
+          "Gilbert bile BMG% (Fevery 1983)"
+        ]
+      ],
+      "ZONAL_OUTPUTS": [
+        "BLC_gradient_PV_PP",
+        "BLU_gradient_PV_PP",
+        "BLC_PP_mean_uM",
+        "BLC_PV_mean_uM",
+        "serum_UCB_PP",
+        "serum_UCB_PV",
+        "cell_bmg_pct"
+      ],
+      "VALIDITY": {
+        "max_abs_balance_pct": 5.0,
+        "max_bad_reactions": 0,
+        "require_rows": 50
+      },
+      "WARMSTART": true,
+      "LINK_MRP2": false,
+      "ARMS": {
+        "healthy": {
+          "GilbertsEnabled": 0,
+          "CriglerNajjarType": 0,
+          "HemolysisEnabled": 0
+        },
+        "gilbert": {
+          "GilbertsEnabled": 1,
+          "CriglerNajjarType": 0,
+          "HemolysisEnabled": 0
+        },
+        "haemolysis": {
+          "GilbertsEnabled": 0,
+          "CriglerNajjarType": 0,
+          "HemolysisEnabled": 1
+        },
+        "cn2": {
+          "GilbertsEnabled": 0,
+          "CriglerNajjarType": 2,
+          "HemolysisEnabled": 0
+        }
+      }
+    },
+    "hashes": {
+      "lhs_priors.py": "fd1e5974275df9618c2f7564b6ebf40e6382c41218f8f95f50d78a5b87473058",
+      "lhs_sampling.py": "5015056226c9db11ef4851b614688408dfbb9b4f2717b6267b455ae4a8eb15d7",
+      "lhs_cc3d_design.py": "ac4d64764a4c6ca47163423d3ad9575f2230bbe4f2e1ce8ee49ef872100b6fdf",
+      "lhs_cc3d_run.py": "5cb411eb8300b4527595975a5abfeed8d0690393b140592ca14d7335affe5407",
+      "lhs_cc3d_analyze.py": "07ed57b775cf9717c759336c294ef91e1ec8f3d96a742ebe3b8c8c7d4c9a23f6",
+      "lhs_warmstart.py": "759acfadd3d3a420aafb913f91d01359deb1cb76f3b635f8a09ada8cced8d99a",
+      "lhs_design.csv": "909f6c2e011d9ee288a0474ccf5f9a27024376a6421a8ebc79c87e1d1906e58c",
+      "pDictBilirubin.csv": "afd72282e7f6a09fcd144b7fea5768679503df8073741559f22f3421deee9817",
+      "Bilirubin_Metabolism_V2.xml": "391bec6fcec0a62f041268b2bbccd5a321fc4ecd0cefed9e111fa6ce343708b2",
+      "BilirubinLobule.xml": "8befec7a49ab837b24a6a80b07d2d48ca89516b96211a7e6fa618f3401a01b13",
+      "BilirubinLobuleSteppables.py": "f569426672eb0bd45931986d6417a6e06e85c53f1a6ead1f452f074a50eec38f",
+      "BilirubinLobule.py": "099db3dcbd5d6fa0a562436a7d63f6fc3e1742980d40b043949ef2b062dd2bb9"
+    },
+    "decisions": {
+      "atazanavir": "no",
+      "fu_albumin": 0.0011,
+      "fu_source": ""
+    },
+    "app_version": "2.7",
+    "design_plan": {
+      "n_per_batch": 60,
+      "n_batches": 2,
+      "worst_input_rank_corr": 0.0661,
+      "pilot_ids": [
+        10,
+        16,
+        22,
+        38,
+        48,
+        50
+      ],
+      "replicate_ids": [
+        9001,
+        9002,
+        9003,
+        9004,
+        9005
+      ],
+      "cpm_seed": 12345,
+      "dummy": "Dummy_NoEffect",
+      "built": "2026-11-03T00:35:57"
+    }
+  },
+  "pilot_applied": {
+    "decision": "longer",
+    "choice": "longer",
+    "steps": 15000,
+    "score": "last",
+    "max_err_pct": 0.8022157145019542,
+    "limit_note": null,
+    "date": "2026-11-07T04:05:01"
+  },
+  "stop_checked": {
+    "met": false,
+    "n_failures": 174,
+    "t": 1794774405.0796134
+  }
+}

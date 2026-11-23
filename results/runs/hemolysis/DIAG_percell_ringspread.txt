@@ -1,0 +1,14 @@
+Per-ring BLU+BLB spread. If CoV is small, same-radius
+cells are uniform (scatter is cross-ring gradient, fine).
+If CoV is large, same-ring cells differ a lot -> investigate.
+
+ring     n      mean       std    CoV%       min       max
+   1   122    71.900     0.883     1.2    69.412    73.380
+   2   196    73.051     1.540     2.1    68.332    75.368
+   3   274    74.198     2.205     3.0    67.126    77.202
+   4   357    75.728     2.553     3.4    67.631    80.406
+   5   437    77.962     2.643     3.4    68.958    82.948
+   6   520    80.492     2.377     3.0    71.740    84.926
+   7   589    83.047     2.397     2.9    72.321    85.655
+   8   549    85.807     4.374     5.1     0.000    88.068
+   9   114    89.928     0.371     0.4    88.415    90.121

@@ -1,0 +1,5 @@
+HEP cells: 3158
+sinusoid-isolated HEPs (no SIN neighbour): 1
+fraction isolated: 0.0%
+Isolated HEPs exchange bilirubin with neighbouring HEPs
+(HEP-HEP diffusion) so they do not deplete to zero.

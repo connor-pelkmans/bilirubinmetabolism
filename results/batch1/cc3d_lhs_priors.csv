@@ -1,0 +1,26 @@
+parameter,baseline,where,distribution,width,sampled_min,sampled_max,swept
+Vmax_UGT_step2,29.6188,xml,loguniform,"{""fold"": 3.0}",9.90661502376073,87.8561577355383,1
+Km_UGT_step2,2.7,xml,lognormal,"{""gsd"": 1.6}",1.0607082316978145,6.644032329378789,1
+Vmax_MRP2,0.9407,xml,lognormal,"{""gsd"": 1.6}",0.3756245685603484,2.374935330356747,1
+Km_MRP2,0.9,xml,lognormal,"{""gsd"": 2.0}",0.22826933347646672,3.3066495362860664,1
+Vmax_MRP2_BMG,1.4186,xml,lognormal,"{""gsd"": 1.6}",0.5831596197145895,3.610005574346028,1
+Km_MRP2_BMG,0.7,xml,lognormal,"{""gsd"": 2.0}",0.19008714122663342,2.69364853755317,1
+koff_BDG,10.0,xml,loguniform,"{""fold"": 5.0}",2.0315789544603042,49.50543493093727,1
+koff_BMG,3.0,xml,loguniform,"{""fold"": 5.0}",0.6012093531456675,14.826844234906225,1
+Vmax_MRP3,18.5428,xml,loguniform,"{""fold"": 5.0}",3.794983435533716,91.75931817421153,1
+Km_MRP3,5.0,xml,loguniform,"{""fold"": 5.0}",1.0145657260559977,24.390953559145427,1
+Vmax_MRP3_BDG,0.185,xml,loguniform,"{""fold"": 10.0}",0.018516558293378064,1.8182271754525428,1
+Km_MRP3_BDG,0.2,xml,loguniform,"{""fold"": 5.0}",0.040064913258893664,0.9977525190735492,1
+Vmax_Reuptake_BMG,18.848249,xml,lognormal,"{""gsd"": 1.6}",7.756989132924597,45.66795305690352,1
+P_diff,17.7994,xml,normal,"{""sd"": 4.44985}",9.440976306736644,26.134781327743234,1
+Vmax_Uptake_1B1,25.4294,xml,lognormal,"{""gsd"": 1.6}",10.162840118128727,63.39196984382129,1
+Vmax_Uptake_1B3,15.3765,xml,lognormal,"{""gsd"": 1.6}",6.082571320209859,38.95167585708923,1
+Vmax_Conjugation,16.5468,xml,fixed,{},,,0
+LigandinKoff,2.0,pdict,lognormal,"{""gsd"": 2.0}",0.5351516325219581,7.831124211978197,1
+UGT1A1FoldPVPP,3.0,pdict,normal,"{""sd"": 0.75}",1.5168928131884545,4.487179793185834,1
+OATP1B3FoldPVPP,2.0,pdict,lognormal,"{""gsd"": 1.5}",0.9291435590580834,4.299270261272488,1
+MRP3FoldPVPP,1.0,pdict,loguniform,"{""fold"": 3.0}",0.3392458208433499,2.981057864542308,1
+MRP2FoldPVPP,1.0,pdict,fixed,{},,,0
+Dummy_NoEffect,1.0,none,loguniform,"{""fold"": 10.0}",0.10150052699155823,9.855463806564261,1
+FuAlbumin,0.0011,pdict,fixed,{},,,0
+GilbertsUGTFraction,0.3,pdict,fixed,{},,,0

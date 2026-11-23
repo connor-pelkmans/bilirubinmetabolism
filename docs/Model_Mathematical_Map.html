@@ -1,0 +1,559 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<title>Mathematical Map — Virtual Bilirubin Clearance Model</title><style>
+*{box-sizing:border-box}
+body{font:15px/1.55 -apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#1a1a1a;background:#fafafa}
+header{background:#1F3864;color:#fff;padding:26px 34px}
+header h1{margin:0 0 4px;font-size:25px;font-weight:600}
+header p{margin:0;opacity:.82;font-size:14px}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid #d8dde4;padding:9px 34px;z-index:20;
+    box-shadow:0 1px 3px rgba(0,0,0,.05)}
+nav a{color:#1F3864;text-decoration:none;margin-right:16px;font-size:13px;font-weight:500}
+nav a:hover{text-decoration:underline}
+main{max-width:1180px;margin:0 auto;padding:26px 34px 70px;background:#fafafa}
+h2{color:#1F3864;font-size:21px;margin:36px 0 4px;padding-bottom:6px;border-bottom:2px solid #1F3864}
+h3{color:#2E5A88;font-size:16px;margin:24px 0 8px}
+h4{color:#444;font-size:14px;margin:16px 0 5px}
+.lead{color:#555;font-size:14px;margin:4px 0 14px}
+.eq{font:13px/1.5 ui-monospace,Consolas,monospace;background:#fff;border:1px solid #dfe4ea;
+    border-left:3px solid #2E5A88;padding:8px 11px;margin:5px 0;white-space:pre-wrap;
+    word-break:break-word;border-radius:0 3px 3px 0}
+.rxn{margin:15px 0 0}
+.rxn .nm{font-weight:600;color:#1F3864;font-size:14px}
+.rxn .st{font:12.5px ui-monospace,monospace;color:#666;margin:2px 0 3px}
+table{border-collapse:collapse;width:100%;margin:9px 0;font-size:13px;background:#fff}
+th{background:#1F3864;color:#fff;text-align:left;padding:6px 9px;font-weight:600;font-size:12.5px;
+   position:sticky;top:41px}
+td{border-bottom:1px solid #eceff3;padding:5px 9px;vertical-align:top}
+td.c{font:12px ui-monospace,monospace;color:#334}
+tr:nth-child(even) td{background:#fbfcfd}
+.note{background:#FFF8E5;border-left:3px solid #D9A441;padding:9px 12px;margin:11px 0;font-size:13.5px}
+.warn{background:#FDEDE9;border-left:3px solid #B04A3A;padding:9px 12px;margin:11px 0;font-size:13.5px}
+.ok{background:#EDF6EC;border-left:3px solid #5B8C4F;padding:9px 12px;margin:11px 0;font-size:13.5px}
+.sub{color:#777;font-size:12.5px}
+.pill{display:inline-block;background:#eef2f7;color:#1F3864;border-radius:3px;padding:1px 7px;
+      font-size:11.5px;margin-right:5px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+svg{background:#fff;border:1px solid #dfe4ea;border-radius:4px;display:block;margin:10px 0}
+</style></head><body>
+<header><h1>Mathematical Map — Virtual Bilirubin Clearance Model</h1>
+<p>Every equation, in the order the solver evaluates it, and every diagnostic column with the expression that produces it</p></header>
+<nav><a href="#over">Overview</a><a href="#l1">L1 Kinetics</a><a href="#l2">L2 Flow</a>
+<a href="#l3">Coupling</a><a href="#l4">Systemic</a><a href="#l5">Zonation</a>
+<a href="#cons">Conservation</a><a href="#diag">Diagnostics (211)</a><a href="#params">Parameters</a></nav><main><h2 id="over">Overview — how the layers feed each other</h2>
+<p class="lead">One CC3D step of length dt = FreqSBML x MCS2SEC. Boxes are state; arrows are mass flux. The SBML runs inside every hepatocyte with its sinusoidal neighbour frozen; transport then runs with cell contents frozen.</p>
+<svg viewBox="0 0 1100 470" width="100%">
+<defs><marker id="a" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+<polygon points="0 0,9 3.5,0 7" fill="#2E5A88"/></marker>
+<marker id="b" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+<polygon points="0 0,9 3.5,0 7" fill="#B04A3A"/></marker></defs>
+<style>.bx{fill:#fff;stroke:#2E5A88;stroke-width:1.6;rx:5}
+.lb{font:12.5px sans-serif;fill:#1a1a1a}.lt{font:bold 12.5px sans-serif;fill:#1F3864}
+.ar{stroke:#2E5A88;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.ar2{stroke:#B04A3A;stroke-width:1.5;fill:none;marker-end:url(#b);stroke-dasharray:4 3}
+.sm{font:11px sans-serif;fill:#666}.hd{font:bold 13px sans-serif;fill:#1F3864}</style>
+<text x="20" y="24" class="hd">L4  SYSTEMIC</text>
+<rect class="bx" x="20" y="34" width="200" height="52"/><text x="32" y="53" class="lt">Plasma UCB</text>
+<text x="32" y="70" class="sm">C_plasma, V_DIST_L</text>
+<rect class="bx" x="240" y="34" width="200" height="52"/><text x="252" y="53" class="lt">Systemic conjugate</text>
+<text x="252" y="70" class="sm">systemic_CB_uM</text>
+<text x="20" y="124" class="hd">L2  SINUSOIDAL NETWORK</text>
+<rect class="bx" x="20" y="134" width="420" height="64"/>
+<text x="32" y="153" class="lt">Kirchhoff / Hagen-Poiseuille flow -&gt; advection -&gt; lateral diffusion</text>
+<text x="32" y="171" class="sm">G_ij = pi r^4 / (8 mu L)    A p = b    Q_ij = G_ij (p_i - p_j)</text>
+<text x="32" y="187" class="sm">serum cells carry UCB, BMG, BDG from PT ring to CV</text>
+<text x="20" y="236" class="hd">L3  COUPLING (per hepatocyte-serum contact)</text>
+<rect class="bx" x="20" y="246" width="420" height="58"/>
+<text x="32" y="265" class="lt">deposit / recapture quadrature over dt</text>
+<text x="32" y="283" class="sm">dC/dt = s - (k+a)C    uptake = k INT C dt V</text>
+<text x="620" y="24" class="hd">L1  SBML, one replica per hepatocyte</text>
+<rect class="bx" x="620" y="34" width="460" height="270"/>
+<text x="636" y="56" class="lt">Bilirubin_Plasma (boundary, set by L2)</text>
+<text x="636" y="80" class="lb">-&gt; OATP1B1 / 1B3 / passive  -&gt; Bilirubin_Liver_Unbound</text>
+<text x="636" y="102" class="lb">   fast equilibria: ligandin, membrane</text>
+<text x="636" y="124" class="lb">-&gt; UGT1A1 step 1 -&gt; BMG_Unbound</text>
+<text x="636" y="146" class="lb">-&gt; UGT1A1 step 2 -&gt; BDG</text>
+<text x="636" y="168" class="lb">-&gt; MRP2 -&gt; Bile (sink)</text>
+<text x="636" y="190" class="lb">-&gt; MRP3 -&gt; Plasma_BMG / Plasma_BDG</text>
+<text x="636" y="212" class="lb">&lt;- OATP recapture of conjugate</text>
+<text x="636" y="242" class="sm">23 species, 28 reactions, 11 assignment rules</text>
+<text x="636" y="262" class="sm">boundary species are written by the steppable each step</text>
+<text x="636" y="284" class="sm">Vmax scaled per cell by zonation and genotype</text>
+<path class="ar" d="M230 60 H236"/><path class="ar" d="M440 60 H614"/>
+<path class="ar" d="M120 92 V128"/><path class="ar" d="M340 92 V128"/>
+<path class="ar" d="M230 204 V240"/>
+<path class="ar" d="M440 274 H560 V180 H614"/>
+<path class="ar2" d="M614 150 H560 V330 H120 V92"/>
+<text x="455" y="268" class="sm">frozen serum -&gt; SBML</text>
+<text x="300" y="345" class="sm">SBML fluxes -&gt; serum and systemic pools</text>
+<text x="20" y="386" class="hd">L5  ZONATION (applied once at start)</text>
+<rect class="bx" x="20" y="396" width="420" height="50"/>
+<text x="32" y="415" class="lt">scale(zone_frac) = 2R/(1+R) + zone_frac [2/(1+R) - 2R/(1+R)]</text>
+<text x="32" y="432" class="sm">mean-preserving; multiplies Vmax of OATP1B1/1B3, UGT1A1, MRP2, MRP3</text>
+<path class="ar" d="M450 420 H560 V300 H614"/>
+<rect class="bx" x="620" y="330" width="460" height="116" style="stroke:#B04A3A"/>
+<text x="636" y="352" class="lt" style="fill:#B04A3A">CONSERVATION LEDGERS (every diagnostic write)</text>
+<text x="636" y="374" class="sm">cb_balance_pct     MRP3 in vs recapture + outlet + portal out</text>
+<text x="636" y="392" class="sm">ucb_balance_pct    production vs uptake + conjugation + bile</text>
+<text x="636" y="410" class="sm">hep_cb_balance_pct hepatocyte-side conjugate store</text>
+<text x="636" y="428" class="sm">cb_interface_resid mass destroyed BETWEEN compartments</text>
+</svg><h2 id="l1">L1 — Subcellular kinetics (SBML, one replica per hepatocyte)</h2>
+<p class="lead">23 species, 28 reactions, 11 assignment rules, 74 parameters. Rate laws below are shown with all SBML function definitions expanded, exactly as the solver evaluates them. Every law is multiplied by the compartment size (Liver or Plasma) to give umol/min.</p>
+<div class="note"><b>State equation.</b> For each non-boundary species X: d[X]/dt = (1/V_comp) x SUM(stoichiometry x reaction rate). Boundary species (Bilirubin_Plasma, Bilirubin_Plasma_BMG, Bilirubin_Plasma_BDG, Atazanavir_Free) have no ODE — they are written by the steppable at the start of every coupling interval.</div>
+<h3>1.1  Uptake from sinusoidal blood</h3><p class="lead">Reversible Michaelis-Menten on the FREE gradient. fu_Albumin converts total plasma UCB to free.</p>
+<div class="rxn"><div class="nm">Hepatic_Uptake_1B1</div><div class="st">Bilirubin_Plasma  -&gt;  Bilirubin_Liver_Unbound</div><div class="eq">v = (Liver * (Vmax_Uptake_1B1 * (fu_Albumin * Bilirubin_Plasma - Bilirubin_Liver_Unbound) / (Km_Uptake_1B1 * (1 + Atazanavir_Free / Ki_Atazanavir_OATP1B1) + fu_Albumin * Bilirubin_Plasma + Bilirubin_Liver_Unbound)))</div></div>
+<div class="rxn"><div class="nm">Hepatic_Uptake_1B3</div><div class="st">Bilirubin_Plasma  -&gt;  Bilirubin_Liver_Unbound</div><div class="eq">v = (Liver * (Vmax_Uptake_1B3 * (fu_Albumin * Bilirubin_Plasma - Bilirubin_Liver_Unbound) / (Km_Uptake_1B3 * (1 + Atazanavir_Free / Ki_Atazanavir_OATP1B3) + fu_Albumin * Bilirubin_Plasma + Bilirubin_Liver_Unbound)))</div></div>
+<div class="rxn"><div class="nm">Passive_Diffusion_UCB</div><div class="st">Bilirubin_Plasma  -&gt;  Bilirubin_Liver_Unbound</div><div class="eq">v = Liver * P_diff * (fu_Albumin * Bilirubin_Plasma - Bilirubin_Liver_Unbound)</div></div>
+<h3>1.2  Intracellular binding — fast equilibria</h3><p class="lead">Mass-action on a finite site pool. These are the fastest modes in the system and set its stiffness.</p>
+<div class="rxn"><div class="nm">Ligandin_Binding</div><div class="st">Bilirubin_Liver_Unbound + Ligandin_Sites_Free  -&gt;  Bilirubin_Liver_Bound</div><div class="eq">v = Liver * kon_Ligandin * Bilirubin_Liver_Unbound * Ligandin_Sites_Free</div></div>
+<div class="rxn"><div class="nm">Ligandin_Unbinding</div><div class="st">Bilirubin_Liver_Bound  -&gt;  Bilirubin_Liver_Unbound + Ligandin_Sites_Free</div><div class="eq">v = Liver * koff_Ligandin * Bilirubin_Liver_Bound</div></div>
+<div class="rxn"><div class="nm">BMG_Ligandin_Binding</div><div class="st">BMG_Unbound + Ligandin_Sites_Free  -&gt;  BMG_Bound</div><div class="eq">v = Liver * kon_BMG * BMG_Unbound * Ligandin_Sites_Free</div></div>
+<div class="rxn"><div class="nm">BMG_Ligandin_Unbinding</div><div class="st">BMG_Bound  -&gt;  BMG_Unbound + Ligandin_Sites_Free</div><div class="eq">v = Liver * koff_BMG * BMG_Bound</div></div>
+<div class="rxn"><div class="nm">BDG_Ligandin_Binding</div><div class="st">BDG + Ligandin_Sites_Free  -&gt;  BDG_Bound</div><div class="eq">v = Liver * kon_BDG * BDG * Ligandin_Sites_Free</div></div>
+<div class="rxn"><div class="nm">BDG_Ligandin_Unbinding</div><div class="st">BDG_Bound  -&gt;  BDG + Ligandin_Sites_Free</div><div class="eq">v = Liver * koff_BDG * BDG_Bound</div></div>
+<div class="rxn"><div class="nm">Membrane_Partition</div><div class="st">Bilirubin_Liver_Unbound  -&gt;  Bilirubin_Liver_Membrane</div><div class="eq">v = Liver * kon_Membrane * Bilirubin_Liver_Unbound</div></div>
+<div class="rxn"><div class="nm">Membrane_Release</div><div class="st">Bilirubin_Liver_Membrane  -&gt;  Bilirubin_Liver_Unbound + Membrane_Sites_Free</div><div class="eq">v = Liver * koff_Membrane * Bilirubin_Liver_Membrane</div></div>
+<h3>1.3  Conjugation (UGT1A1)</h3><p class="lead">Same enzyme, two sequential steps. Both Vmax values carry the genotype and zonation scale factors.</p>
+<div class="rxn"><div class="nm">Conjugation_Step1_UGT1A1</div><div class="st">Bilirubin_Liver_Unbound  -&gt;  BMG_Unbound</div><div class="eq">v = (Liver * (Vmax_Conjugation * Bilirubin_Liver_Unbound / (Km_Conjugation + Bilirubin_Liver_Unbound + Km_Conjugation * Atazanavir_Free / Ki_Atazanavir_UGT1A1)))</div></div>
+<div class="rxn"><div class="nm">Conjugation_Step2_UGT1A1</div><div class="st">BMG_Unbound  -&gt;  BDG</div><div class="eq">v = (Liver * (Vmax_UGT_step2 * BMG_Unbound / (Km_UGT_step2 + BMG_Unbound + Km_UGT_step2 * Atazanavir_Free / Ki_Atazanavir_UGT1A1)))</div></div>
+<h3>1.4  Biliary export (MRP2) — the terminal sink</h3><p class="lead">Bile is a sink: there is no canalicular compartment. The mono/di Vmax ratio 1.508 is fixed by Kamisako 1999.</p>
+<div class="rxn"><div class="nm">MRP2_Bile_BMG</div><div class="st">BMG_Unbound  -&gt;  Bilirubin_Bile_Conjugated</div><div class="eq">v = (Liver * (Vmax_MRP2_BMG * BMG_Unbound / (Km_MRP2_BMG + BMG_Unbound)))</div></div>
+<div class="rxn"><div class="nm">MRP2_Bile_Secretion</div><div class="st">BDG  -&gt;  Bilirubin_Bile_Conjugated</div><div class="eq">v = (Liver * (Vmax_MRP2 * BDG / (Km_MRP2 + BDG)))</div></div>
+<div class="rxn"><div class="nm">UCB_Bile_Secretion</div><div class="st">Bilirubin_Liver_Unbound  -&gt;  Bilirubin_Bile_Unconjugated</div><div class="eq">v = Liver * (Vmax_Bile_UCB * Bilirubin_Liver_Unbound / (Km_Bile_UCB + Bilirubin_Liver_Unbound))</div></div>
+<h3>1.5  Basolateral efflux and recapture</h3><p class="lead">The reflux loop. Km values are Cui 2001 free-concentration constants, so the steppable feeds them FU_CB x total.</p>
+<div class="rxn"><div class="nm">MRP3_Sinusoidal_Efflux</div><div class="st">BMG_Unbound  -&gt;  Bilirubin_Plasma_BMG</div><div class="eq">v = (Liver * (Vmax_MRP3 * BMG_Unbound / (Km_MRP3 + BMG_Unbound)))</div></div>
+<div class="rxn"><div class="nm">MRP3_Sinusoidal_Efflux_BDG</div><div class="st">BDG  -&gt;  Bilirubin_Plasma_BDG</div><div class="eq">v = (Liver * (Vmax_MRP3_BDG * BDG / (Km_MRP3_BDG + BDG)))</div></div>
+<div class="rxn"><div class="nm">BMG_Reuptake</div><div class="st">Bilirubin_Plasma_BMG  -&gt;  BMG_Unbound</div><div class="eq">v = (Plasma * (Vmax_Reuptake_BMG * Bilirubin_Plasma_BMG / (Km_Reuptake_BMG * (1 + fu_Albumin * Bilirubin_Plasma / Ki_UCB_on_OATP + Atazanavir_Free / Ki_Atazanavir_OATP1B1) + Bilirubin_Plasma_BMG)))</div></div>
+<div class="rxn"><div class="nm">BDG_Reuptake</div><div class="st">Bilirubin_Plasma_BDG  -&gt;  BDG</div><div class="eq">v = (Plasma * (Vmax_Reuptake_BDG * Bilirubin_Plasma_BDG / (Km_Reuptake_BDG * (1 + fu_Albumin * Bilirubin_Plasma / Ki_UCB_on_OATP + Atazanavir_Free / Ki_Atazanavir_OATP1B1) + Bilirubin_Plasma_BDG)))</div></div>
+<h3>1.6  Whole-body distribution</h3><p class="lead">Active only in standalone SBML runs. In coupled runs the steppable overrides Bilirubin_Plasma each step.</p>
+<div class="rxn"><div class="nm">Endogenous_Production</div><div class="st">(source)  -&gt;  Bilirubin_Plasma</div><div class="eq">v = Plasma * v</div></div>
+<div class="rxn"><div class="nm">Distribution_Forward</div><div class="st">Bilirubin_Plasma  -&gt;  Bilirubin_Extrahepatic</div><div class="eq">v = (Extrahepatic * k_31 * Bilirubin_Plasma)</div></div>
+<div class="rxn"><div class="nm">Extrahepatic_Backward</div><div class="st">Bilirubin_Extrahepatic  -&gt;  Bilirubin_Plasma</div><div class="eq">v = (k * Bilirubin_Extrahepatic * fu_Ligandin)</div></div>
+<h3>1.7  Tracer submodel — inactive in coupled runs</h3><p class="lead">Zeroed at attach time. Retained for standalone Berk-style bolus experiments.</p>
+<div class="rxn"><div class="nm">Tracer_Uptake</div><div class="st">Tracer_Plasma  -&gt;  Tracer_Liver</div><div class="eq">v = (Plasma * k_Tracer_Uptake * Tracer_Plasma)</div></div>
+<div class="rxn"><div class="nm">Tracer_Efflux</div><div class="st">Tracer_Liver  -&gt;  Tracer_Plasma</div><div class="eq">v = (Plasma * k_12 * Tracer_Liver)</div></div>
+<div class="rxn"><div class="nm">Tracer_Conjugation</div><div class="st">Tracer_Liver  -&gt;  Tracer_Conjugated</div><div class="eq">v = Liver * k_Tracer_Conjugation * Tracer_Liver</div></div>
+<div class="rxn"><div class="nm">Tracer_Dist_Forward</div><div class="st">Tracer_Plasma  -&gt;  Tracer_Extrahepatic</div><div class="eq">v = (Plasma * k_31 * Tracer_Plasma)</div></div>
+<div class="rxn"><div class="nm">Tracer_Dist_Backwards</div><div class="st">Tracer_Extrahepatic  -&gt;  Tracer_Plasma</div><div class="eq">v = (Plasma * k_13 * Tracer_Extrahepatic)</div></div>
+<h3>1.8  Assignment rules (evaluated before every rate law)</h3>
+<table><tr><th style="width:26%">Variable</th><th>Expression</th></tr>
+<tr><td class="c">Plasma_Tracer_Percentage</td><td class="c">Tracer_Plasma * 100 / Metabolite_20</td></tr>
+<tr><td class="c">k_Tracer_Uptake</td><td class="c">ModelValue_44 * fu_Albumin / (ModelValue_43 + Bilirubin_Plasma * fu_Albumin) + ModelValue_51 * fu_Albumin / (ModelValue_50 + Bilirubin_Plasma * fu_Albumin)</td></tr>
+<tr><td class="c">Conjugated_Tracer_Percentage</td><td class="c">Compartment_4 * Tracer_Conjugated * 100 / (Compartment_3 * Metabolite_20)</td></tr>
+<tr><td class="c">Extrahepatic_Tracer_Percentage</td><td class="c">Compartment_5 * Tracer_Extrahepatic * 100 / (Compartment_3 * Metabolite_20)</td></tr>
+<tr><td class="c">Liver_Tracer_Percentage</td><td class="c">Compartment_4 * Tracer_Liver * 100 / (Compartment_3 * Metabolite_20)</td></tr>
+<tr><td class="c">fu_BMG</td><td class="c">BMG_Unbound / (BMG_Unbound + BMG_Bound + 1e-12)</td></tr>
+<tr><td class="c">Total_Sites_Ligandin</td><td class="c">2 * Ligandin</td></tr>
+<tr><td class="c">Total_Bilirubin_Liver</td><td class="c">Bilirubin_Liver_Bound + Bilirubin_Liver_Unbound + Bilirubin_Liver_Membrane</td></tr>
+<tr><td class="c">fu_Ligandin</td><td class="c">Bilirubin_Liver_Unbound / Total_Bilirubin_Liver</td></tr>
+<tr><td class="c">k_Tracer_Conjugation</td><td class="c">ModelValue_36 * fu_Ligandin / (ModelValue_37 + Total_Bilirubin_Liver * fu_Ligandin)</td></tr>
+<tr><td class="c">Total_BMG</td><td class="c">BMG_Unbound + BMG_Bound</td></tr>
+</table><h2 id="l2">L2 — Sinusoidal network: flow, advection, diffusion</h2>
+<h3>2.1  Edge conductance and the Kirchhoff solve (once, at start)</h3>
+<p class="lead">The network is a graph of sinusoid junctions from the seed-12 CSVs. Each edge is a cylinder; pressure is solved on the node set, then flow follows.</p>
+<div class="eq">Hagen-Poiseuille conductance of edge (i,j):
+    G_ij = pi * r^4 / (8 * mu * L_ij)          r = SINsize/2 * px2um,  L_ij = |x_i - x_j|</div>
+<div class="eq">Kirchhoff current law at every interior node n:
+    SUM_j G_nj (p_n - p_j) = 0
+Boundary conditions:  p = PinmmHg at the 6 portal-triad inlets,  p = PoutmmHg at the central vein.
+Assembled as a Laplacian system  A p = b  and solved once with np.linalg.solve.</div>
+<div class="eq">Edge flow and segment velocity:
+    Q_ij = G_ij (p_i - p_j)                  [L/s]
+    u_ij = Q_ij / (pi r^2)                   [um/s], target ~200 um/s
+    Q_floor applied where Q &lt; Q_floor_Lps (logged as n_seg_floored)</div>
+<div class="note"><b>Why a floor.</b> Anastomotic loops can produce near-zero net flow on an edge; without a floor those segments stall and accumulate mass indefinitely. n_seg_floored reports how often it binds.</div>
+<h3>2.2  Advection (every MCS)</h3>
+<p class="lead">Serum pseudo-cells are advanced along the directed flow graph as a conveyor. Mass moves with the cell, so advection is exactly conservative by construction.</p>
+<div class="eq">Per segment, per MCS:
+    fraction advanced  f = Q_ij * dt / V_seg      (capped at 1)
+    moved_mass = f * (C_seg * V_seg)
+At the central vein:   mass leaves the lobule  -&gt;  cum_cb_outlet, rec_outlet_mgday
+At the portal inlets:  mass enters at C = bilc_inflow_uM (systemic pool, see L4)</div>
+<div class="eq">Flow motion duty cycle (FlowMotionDuty):
+    advection is applied on a duty-cycled subset of MCS so that the time-averaged
+    perfusion matches Q while the CPM still relaxes cell shapes between moves</div>
+<h3>2.3  Lateral diffusion between adjacent serum cells</h3>
+<div class="eq">For every adjacent serum pair (a,b) sharing contact area A_ab:
+    J = P_diff * A_ab * (C_a - C_b)          [umol/min]
+    C_a -= J dt / V_a ;  C_b += J dt / V_b
+Applied separately to UCB, BMG and BDG. Residual tracked as diffuse_imbal_umol.</div>
+<h2 id="l3">L3 — Hepatocyte / serum coupling</h2>
+<p class="lead">This is where L1 and L2 meet. Over one coupling interval dt = FreqSBML x MCS2SEC, each hepatocyte sees a frozen serum concentration and each serum cell receives a frozen deposit.</p>
+<h3>3.1  What the SBML is handed</h3>
+<div class="eq">For each hepatocyte h with serum neighbours N(h):
+    C_serum(h) = SUM_{s in N(h)} A_hs C_s / SUM_{s in N(h)} A_hs     area-weighted mean
+    Bilirubin_Plasma          &lt;- C_serum_UCB(h)                      [total; fu_Albumin applied inside]
+    Bilirubin_Plasma_BMG      &lt;- FU_CB * C_serum_BMG(h)              [FREE - Cui Km is a free constant]
+    Bilirubin_Plasma_BDG      &lt;- FU_CB * C_serum_BDG(h)</div>
+<div class="warn"><b>FU_CB, not FU_ALBUMIN.</b> Different constants for different species (0.007 vs 0.0011). Vmax_Reuptake_BMG/BDG were rescaled in the same change so the healthy flux is unchanged.</div>
+<h3>3.2  The deposit / recapture quadrature</h3>
+<p class="lead">A serum cell simultaneously receives conjugate from MRP3 and loses it to OATP recapture and to advection. Solving the interval analytically rather than with a single-shot draw removes the own-deposit exclusion that made convergence half-order.</p>
+<div class="eq">Over one interval, for each serum cell:
+    dC/dt = s - (k + a) C
+        s = deposit rate from all adjacent hepatocytes (MRP3)      [uM/min]
+        k = recapture clearance to hepatocytes (OATP)              [1/min]
+        a = advective washout rate = Q_cell / V_cell               [1/min]
+Solution over [0, dt] with C(0) = C0:
+    C(t) = s/(k+a) + (C0 - s/(k+a)) exp(-(k+a) t)
+Realised recapture over the interval:
+    uptake = k * INTEGRAL_0^dt C(t) dt * V_cell
+           = k V [ s dt/(k+a) + (C0 - s/(k+a)) (1 - exp(-(k+a)dt))/(k+a) ]</div>
+<div class="ok"><b>C0 must be PRE-deposit.</b> C0 = (hv - dep)/v, floored at zero. Using the post-deposit value double-counts the deposit. Verified: reduces to the old single-shot draw at zero deposit (9.8e-15), never overdraws across 200,000 test cases, step-invariant to 7 significant figures.</div>
+<h3>3.3  Attribution back to the hepatocytes</h3>
+<div class="eq">The realised uptake is split among adjacent hepatocytes in proportion to their
+requested clearance:
+    uptake_h = uptake_total * k_h / SUM_h k_h
+Signed values are preserved on both the attribution and the write-back; clamping the
+attribution to positive while the write-back handled signs destroyed 123 mg/day and is
+what cb_interface_resid_mgday was added to catch.</div><h2 id="l4">L4 — Systemic pools (two ODEs, one per species class)</h2>
+<p class="lead">Lobules sit in PARALLEL: blood leaving a central vein goes to the hepatic vein and heart, not to another lobule. Both pools are well-mixed, scaled from one lobule to whole liver.</p>
+<h3>4.1  Unconjugated bilirubin</h3>
+<div class="eq">scale       = V_LIVER_L / (n_hep_sim * HEP_VOL_L)
+net_rate    = (step_net_umol / dt_min) * scale            [umol/min, whole liver]
+dC_plasma   = (BRP_UMOL_MIN - net_rate) / V_DIST_L * dt_min
+C_plasma   &lt;- max(C_plasma + dC_plasma, 0.5)              floor is a numerical guard;
+                                                           binds are counted in plasma_floor_hits</div>
+<h3>4.2  Conjugated bilirubin</h3>
+<div class="eq">d_out  = conjugate leaving the central vein since the last call
+d_in   = conjugate delivered back by portal blood
+dC_cb  = (d_out - d_in) * scale / V_DIST_L
+systemic_CB_uM      &lt;- systemic_CB_uM + dC_cb
+systemic_CB_BMG_uM  &lt;- tracked in parallel from the BMG share of the net export
+BILC_INFLOW         &lt;- systemic_CB_uM        fed to the portal inlets next step</div>
+<div class="note"><b>Two design choices, both deliberate.</b> No renal clearance: urine bilirubin is undetectable in health, so hepatic re-uptake on later passes is the only systemic sink, and adding a renal term would add a fitted parameter. V_DIST_L is shared with UCB: at steady state the volume sets the time constant, not the concentration, so this affects convergence rate only.</div>
+<div class="warn"><b>Use systemic_CB_uM for any systemic comparison, never serum_cb_mean.</b> serum_cb_mean is the LOBULAR SINUSOIDAL mean - blood inside the lobule, sampled mid-recapture. Healthy: systemic 0.216 vs Muraca 0.22; sinusoidal 0.197 with a 66% diconjugate share against a measured 52%, which looks like a miss and is not one.</div>
+<h2 id="l5">L5 — Zonation (applied once at start)</h2>
+<div class="eq">Mean-preserving linear gradient in zone_frac (0 = pericentral, 1 = periportal):
+    scale_PC = 2R/(1+R)            at zone_frac = 0
+    scale_PP = 2/(1+R)             at zone_frac = 1
+    scale(zone_frac) = scale_PC + zone_frac (scale_PP - scale_PC)
+Normalised by the population mean so total capacity is unchanged:
+    Vmax_cell = Vmax_base * scale(zone_frac) / mean(scale)</div>
+<table><tr><th>Transporter / enzyme</th><th>R (PV:PP)</th><th>Applied to</th></tr><tr><td>OATP1B1</td><td class="c">1.0 (uniform)</td><td>Vmax_Uptake_1B1</td></tr><tr><td>OATP1B3</td><td class="c">2.0</td><td>Vmax_Uptake_1B3</td></tr><tr><td>UGT1A1</td><td class="c">3.0</td><td>Vmax_Conjugation AND Vmax_UGT_step2</td></tr><tr><td>MRP2</td><td class="c">1.0 (uniform)</td><td>Vmax_MRP2, Vmax_MRP2_BMG</td></tr><tr><td>MRP3</td><td class="c">1.0 (uniform)</td><td>Vmax_MRP3, Vmax_MRP3_BDG</td></tr></table>
+<div class="warn"><b>Zonation is the least-validated layer.</b> No human zonal bilirubin data exists, so these gradients can be propagated but not checked. The project research reports recommend UGT1A1 R = 1.0 with a 0.5-1.5 sweep and MRP3 R = 2.9, both of which differ from the values above. Treat all five as sensitivity parameters.</div>
+<h3>5.1  Genotype and load perturbations</h3>
+<div class="eq">UGT_FRAC_EFF = GilbertsUGTFraction (0.30) or CriglerNajjar fraction (0.05 / 0.03)
+    Vmax_Conjugation  &lt;- Vmax_Conjugation  * UGT_FRAC_EFF
+    Vmax_UGT_step2    &lt;- Vmax_UGT_step2    * UGT_FRAC_EFF        same enzyme, both legs
+
+Haemolysis (Berlin &amp; Berk 1981 non-erythroid correction):
+    BRP_eff = BilirubinProductionRate * (NonErythroidBRPfraction
+                       + (1 - NonErythroidBRPfraction) * HemolysisFold)
+            = 263 * (0.2128 + 0.7872 * 3.845) = 852 mg/day = 3.24x normal</div><h2 id="cons">Conservation ledgers</h2>
+<p class="lead">Five independent checks, evaluated at every diagnostic write. A run that fails any of them is excluded from analysis rather than averaged in.</p>
+<table><tr><th style="width:24%">Ledger</th><th style="width:44%">What it balances</th><th style="width:14%">Tolerance</th><th>Why it exists</th></tr><tr><td class="c">cb_balance_pct</td><td>MRP3 efflux in  vs  OATP recapture + central-vein outlet + portal return</td><td class="c">+/-2%</td><td>Standard serum-side ledger</td></tr><tr><td class="c">ucb_balance_pct</td><td>production  vs  hepatic uptake + conjugation + biliary UCB</td><td class="c">+/-2%</td><td>Standard unconjugated ledger</td></tr><tr><td class="c">hep_cb_balance_pct</td><td>hepatocyte conjugate store: conjugation in vs MRP2 + MRP3 out</td><td class="c">&lt;2%</td><td>Was ungated and sat at 3.94% for several sessions while every gated ledger read clean</td></tr><tr><td class="c">cb_interface_resid_mgday</td><td>mass destroyed BETWEEN the serum and hepatocyte ledgers</td><td class="c">0</td><td>Added after 123 mg/day vanished while BOTH compartment ledgers read clean. No single-compartment check can see this.</td></tr><tr><td class="c">seg_res_pct</td><td>per-segment conjugate balance on the flow graph</td><td class="c">~1e-17</td><td>Machine precision expected; advection is exactly conservative by construction</td></tr><tr><td class="c">lig_sites_check</td><td>(free sites + all bound species) / stated total</td><td class="c">1.00000</td><td>Catches a binding reaction writing outside the site pool</td></tr></table>
+<div class="note"><b>Correct accounting of a physically wrong event still passes a conservation test.</b> cb_portal_backflow_mgday and cb_inlet_displaced_mgday were added because a sweep passed every ledger while 532 mg/day was being destroyed at the inlets.</div>
+<h2 id="diag">Diagnostics — all 211 columns of bilirubin_diag.csv</h2>
+<p class="lead">Columns in file order within each group, paired with the exact expression that produces them. Use your browser find (Ctrl+F) to locate any column.</p>
+<h3>Run identity and configuration <span class="sub">(14 columns)</span></h3>
+<table><tr><th style="width:31%">Column</th><th>Expression</th></tr>
+<tr><td class="c">MCS</td><td class="c">mcs</td></tr>
+<tr><td class="c">simtime_min</td><td class="c">simtime_min</td></tr>
+<tr><td class="c">sweep_id</td><td class="c">SWEEP_ID</td></tr>
+<tr><td class="c">sweep_label</td><td class="c">SWEEP_LABEL</td></tr>
+<tr><td class="c">freq_sbml</td><td class="c">FREQ_SBML</td></tr>
+<tr><td class="c">dt_coupling_s</td><td class="c">FREQ_SBML*MCS2SEC</td></tr>
+<tr><td class="c">cb_inlet_uM</td><td class="c">CB_INLET_FIXED</td></tr>
+<tr><td class="c">cb_recirc</td><td class="c">int(CB_RECIRC)</td></tr>
+<tr><td class="c">n_serum</td><td class="c">len(ucb_all)</td></tr>
+<tr><td class="c">n_hep</td><td class="c">n_hep</td></tr>
+<tr><td class="c">n_inlet_nodes_with_inflow</td><td class="c">getattr(self,&#x27;_n_inlet_nodes_with_inflow&#x27;,-1)</td></tr>
+<tr><td class="c">n_portal_cells</td><td class="c">_n_portal</td></tr>
+<tr><td class="c">n_ring_cells</td><td class="c">_n_ring</td></tr>
+<tr><td class="c">flow_motion_duty</td><td class="c">FLOW_MOTION_DUTY</td></tr>
+</table>
+<h3>Plasma and systemic pools <span class="sub">(15 columns)</span></h3>
+<table><tr><th style="width:31%">Column</th><th>Expression</th></tr>
+<tr><td class="c">Plasma_uM</td><td class="c">_m(plas_vals)</td></tr>
+<tr><td class="c">serum_ucb_mean</td><td class="c">_m(ucb_all)</td></tr>
+<tr><td class="c">serum_ucb_min</td><td class="c">min(ucb_all) if ucb_all else 0</td></tr>
+<tr><td class="c">serum_ucb_max</td><td class="c">max(ucb_all) if ucb_all else 0</td></tr>
+<tr><td class="c">serum_cb_mean</td><td class="c">_m(cb_all)</td></tr>
+<tr><td class="c">serum_cb_flow_uM</td><td class="c">_serum_cb_flow</td></tr>
+<tr><td class="c">serum_cb_stag_uM</td><td class="c">_serum_cb_stag</td></tr>
+<tr><td class="c">plasma_BMG_uM</td><td class="c">_pl_bmg</td></tr>
+<tr><td class="c">plasma_BDG_uM</td><td class="c">_pl_bdg</td></tr>
+<tr><td class="c">plasma_BDG_BMG_ratio</td><td class="c">_pl_ratio</td></tr>
+<tr><td class="c">rec_brp_mgday</td><td class="c">_rec_brp</td></tr>
+<tr><td class="c">plasma_cb_sbml_uM</td><td class="c">_plasma_cb_sbml</td></tr>
+<tr><td class="c">bilc_inflow_uM</td><td class="c">BILC_INFLOW</td></tr>
+<tr><td class="c">systemic_CB_uM</td><td class="c">BILC_INFLOW</td></tr>
+<tr><td class="c">systemic_CB_BMG_uM</td><td class="c">BILC_INFLOW_BMG</td></tr>
+</table>
+<h3>Intracellular pools <span class="sub">(25 columns)</span></h3>
+<table><tr><th style="width:31%">Column</th><th>Expression</th></tr>
+<tr><td class="c">BLU_uM</td><td class="c">_m(blu_vals)</td></tr>
+<tr><td class="c">BLB_uM</td><td class="c">_m(blb_vals)</td></tr>
+<tr><td class="c">BLC_uM</td><td class="c">_m(blc_vals)</td></tr>
+<tr><td class="c">Ligandin_free</td><td class="c">_m(lig_vals)</td></tr>
+<tr><td class="c">BLC_PP_mean_uM</td><td class="c">blc_pp_m</td></tr>
+<tr><td class="c">BLC_MZ_mean_uM</td><td class="c">_m(blc_MZ)</td></tr>
+<tr><td class="c">BLC_PV_mean_uM</td><td class="c">blc_pv_m</td></tr>
+<tr><td class="c">BLU_PP_mean_uM</td><td class="c">blu_pp_m</td></tr>
+<tr><td class="c">BLU_MZ_mean_uM</td><td class="c">_m(blu_MZ)</td></tr>
+<tr><td class="c">BLU_PV_mean_uM</td><td class="c">blu_pv_m</td></tr>
+<tr><td class="c">BLB_PP_mean_uM</td><td class="c">_m(blb_PP)</td></tr>
+<tr><td class="c">BLB_MZ_mean_uM</td><td class="c">_m(blb_MZ)</td></tr>
+<tr><td class="c">BLB_PV_mean_uM</td><td class="c">_m(blb_PV)</td></tr>
+<tr><td class="c">BMGu_uM</td><td class="c">_bmg_mean</td></tr>
+<tr><td class="c">BDG_uM</td><td class="c">_bdg_mean</td></tr>
+<tr><td class="c">BLC_gradient_PV_PP</td><td class="c">blc_grad</td></tr>
+<tr><td class="c">BLU_gradient_PV_PP</td><td class="c">blu_grad</td></tr>
+<tr><td class="c">ligandin_bound_pct</td><td class="c">_lig_bound_pct</td></tr>
+<tr><td class="c">cell_bmg_pct</td><td class="c">_cell_bmg_pct</td></tr>
+<tr><td class="c">hep_ligandin_uM</td><td class="c">_blb_lig_m</td></tr>
+<tr><td class="c">hep_membrane_uM</td><td class="c">_blm_m</td></tr>
+<tr><td class="c">ligandin_only_bound_pct</td><td class="c">_lig_only_bound_pct</td></tr>
+<tr><td class="c">lig_sites_check</td><td class="c">_lig_sites_check</td></tr>
+<tr><td class="c">cell_bmg_free_pct</td><td class="c">_cell_bmg_free_pct</td></tr>
+<tr><td class="c">ligandin_kd_effective_uM</td><td class="c">_lig_kd_eff</td></tr>
+</table>
+<h3>Fluxes, clearance and reflux <span class="sub">(35 columns)</span></h3>
+<table><tr><th style="width:31%">Column</th><th>Expression</th></tr>
+<tr><td class="c">cum_bile_umol</td><td class="c">self._cum_bile_umol</td></tr>
+<tr><td class="c">cum_ucb_bile_umol</td><td class="c">self._cum_ucb_bile_umol</td></tr>
+<tr><td class="c">cum_mrp3_umol</td><td class="c">self._cum_mrp3_umol</td></tr>
+<tr><td class="c">cb_deposited_umol</td><td class="c">self._cum_cb_deposited</td></tr>
+<tr><td class="c">cb_outlet_umol</td><td class="c">self._cum_cb_outlet</td></tr>
+<tr><td class="c">cb_serum_umol</td><td class="c">_cb_serum_umol</td></tr>
+<tr><td class="c">cb_washout_umol</td><td class="c">_cb_wash</td></tr>
+<tr><td class="c">cb_reup_recon_pct</td><td class="c">_cb_reup_recon_pct</td></tr>
+<tr><td class="c">cb_reuptake_pct</td><td class="c">_cb_cycle_pct</td></tr>
+<tr><td class="c">net_serum_cb_pct</td><td class="c">_net_serum_pct</td></tr>
+<tr><td class="c">clearance_frac</td><td class="c">_clear_frac</td></tr>
+<tr><td class="c">conjugation_frac</td><td class="c">_ugt_frac</td></tr>
+<tr><td class="c">hepatic_uptake_umol</td><td class="c">self._cum_hepatic_uptake</td></tr>
+<tr><td class="c">extraction_rate_pct</td><td class="c">(_m(ucb_inlet) - _m(ucb_outlet)) / max(_m(ucb_inlet) or BILU_INFLOW, 1e-30) * 100.0</td></tr>
+<tr><td class="c">extraction_rate_mass_pct</td><td class="c">self._cum_hepatic_uptake / max(self._total_mass_in, 1e-30) * 100.0</td></tr>
+<tr><td class="c">reflux_frac_pct</td><td class="c">_reflux_frac_pct</td></tr>
+<tr><td class="c">reflux_PP_pct</td><td class="c">reflux_PP</td></tr>
+<tr><td class="c">reflux_MZ_pct</td><td class="c">reflux_MZ</td></tr>
+<tr><td class="c">reflux_PV_pct</td><td class="c">reflux_PV</td></tr>
+<tr><td class="c">rec_bile_mgday</td><td class="c">_rec_bile</td></tr>
+<tr><td class="c">rec_mrp3_mgday</td><td class="c">_rec_mrp3</td></tr>
+<tr><td class="c">rec_outlet_mgday</td><td class="c">_rec_outlet</td></tr>
+<tr><td class="c">rec_reup_mgday</td><td class="c">_rec_reup</td></tr>
+<tr><td class="c">rec_wash_mgday</td><td class="c">_rec_wash</td></tr>
+<tr><td class="c">rec_deposited_mgday</td><td class="c">_rec_dep</td></tr>
+<tr><td class="c">rec_closure</td><td class="c">_rec_closure</td></tr>
+<tr><td class="c">rec_net_serum_pct</td><td class="c">_rec_net_pct</td></tr>
+<tr><td class="c">rec_reflux_pct</td><td class="c">_rec_rfx_pct</td></tr>
+<tr><td class="c">rec_recon_mgday</td><td class="c">_rec_ret</td></tr>
+<tr><td class="c">rec_portal_mgday</td><td class="c">_rec_portal</td></tr>
+<tr><td class="c">cb_serum_residence_s</td><td class="c">_cb_resid_s</td></tr>
+<tr><td class="c">liver_plasma_ratio</td><td class="c">_liver_plasma</td></tr>
+<tr><td class="c">cum_cb_portal_in_umol</td><td class="c">getattr(self,&#x27;_cum_cb_portal_in&#x27;,0.0)</td></tr>
+<tr><td class="c">conjugation_frac_export</td><td class="c">getattr(self,&#x27;_ugt_frac_export&#x27;,0.0)</td></tr>
+<tr><td class="c">cb_out_check_umol</td><td class="c">getattr(self,&#x27;_cb_out_check&#x27;,0.0)</td></tr>
+</table>
+<h3>Bile composition <span class="sub">(12 columns)</span></h3>
+<table><tr><th style="width:31%">Column</th><th>Expression</th></tr>
+<tr><td class="c">ucb_bile_frac_pct</td><td class="c">100.0 * self._cum_ucb_bile_umol / max(self._cum_ucb_bile_umol + self._cum_bile_umol, 1e-30)</td></tr>
+<tr><td class="c">ucb_bile_mgday_wl</td><td class="c">_ucb_mgday</td></tr>
+<tr><td class="c">ucb_bile_conc_uM</td><td class="c">_ucb_bile_conc</td></tr>
+<tr><td class="c">bile_micelle_sat_pct</td><td class="c">100.0 * _blu_mean / max(_KM_BILE_UCB + _blu_mean, 1e-30)</td></tr>
+<tr><td class="c">bile_total_pigment_uM</td><td class="c">_tot_pigment_conc</td></tr>
+<tr><td class="c">bmg_frac_of_conj_pct</td><td class="c">100.0 * self._cum_bile_bmg_umol / max(self._cum_bile_bmg_umol + self._cum_bile_bdg_umol, 1e-30)</td></tr>
+<tr><td class="c">bmg_frac_inst_pct</td><td class="c">_bmg_frac_inst</td></tr>
+<tr><td class="c">ucb_bile_frac_inst_pct</td><td class="c">_ucb_bile_frac_inst</td></tr>
+<tr><td class="c">bmg_branch_efflux_frac</td><td class="c">_bmg_branch</td></tr>
+<tr><td class="c">bile_volume_implied_mLday</td><td class="c">_bile_vol_mL</td></tr>
+<tr><td class="c">bile_mgday_wl</td><td class="c">self._cum_bile_umol  / max(self._cum_active_cell_steps, 1) / (FREQ_SBML * MCS2MIN) * N_HEP_LIVER * 1440.0 * MW_BILIRUBIN / 1e3</td></tr>
+<tr><td class="c">bile_bdg_bmg_ratio</td><td class="c">_bile_bdg_bmg</td></tr>
+</table>
+<h3>Zonation (radial bins) <span class="sub">(18 columns)</span></h3>
+<table><tr><th style="width:31%">Column</th><th>Expression</th></tr>
+<tr><td class="c">Total_PP_mean_uM</td><td class="c">_m(total_PP)</td></tr>
+<tr><td class="c">Total_MZ_mean_uM</td><td class="c">_m(total_MZ)</td></tr>
+<tr><td class="c">Total_PV_mean_uM</td><td class="c">_m(total_PV)</td></tr>
+<tr><td class="c">cumUCB_PP</td><td class="c">cum_PP</td></tr>
+<tr><td class="c">cumUCB_MZ</td><td class="c">cum_MZ</td></tr>
+<tr><td class="c">cumUCB_PV</td><td class="c">cum_PV</td></tr>
+<tr><td class="c">serum_UCB_PP</td><td class="c">_m(ucb_PP)</td></tr>
+<tr><td class="c">serum_UCB_MZ</td><td class="c">_m(ucb_MZ)</td></tr>
+<tr><td class="c">serum_UCB_PV</td><td class="c">_m(ucb_PV)</td></tr>
+<tr><td class="c">uptake_PP_umol</td><td class="c">_m(uptake_PP)</td></tr>
+<tr><td class="c">uptake_MZ_umol</td><td class="c">_m(uptake_MZ)</td></tr>
+<tr><td class="c">uptake_PV_umol</td><td class="c">_m(uptake_PV)</td></tr>
+<tr><td class="c">mrp2_PP_umol</td><td class="c">_m(mrp2_PP)</td></tr>
+<tr><td class="c">mrp2_MZ_umol</td><td class="c">_m(mrp2_MZ)</td></tr>
+<tr><td class="c">mrp2_PV_umol</td><td class="c">_m(mrp2_PV)</td></tr>
+<tr><td class="c">mrp3_PP_umol</td><td class="c">_m(mrp3_PP)</td></tr>
+<tr><td class="c">mrp3_MZ_umol</td><td class="c">_m(mrp3_MZ)</td></tr>
+<tr><td class="c">mrp3_PV_umol</td><td class="c">_m(mrp3_PV)</td></tr>
+</table>
+<h3>Conservation ledgers <span class="sub">(15 columns)</span></h3>
+<table><tr><th style="width:31%">Column</th><th>Expression</th></tr>
+<tr><td class="c">cb_balance_pct</td><td class="c">_cb_bal</td></tr>
+<tr><td class="c">ucb_balance_pct</td><td class="c">_ucb_bal</td></tr>
+<tr><td class="c">ss_residual</td><td class="c">_ss_resid</td></tr>
+<tr><td class="c">n_bad_reactions</td><td class="c">_bad_rxn_n</td></tr>
+<tr><td class="c">cb_return_failed_pct</td><td class="c">_ret_fail_pct</td></tr>
+<tr><td class="c">hep_cb_balance_pct</td><td class="c">_hep_cb_bal</td></tr>
+<tr><td class="c">seg_res_pct</td><td class="c">_seg_res_pct</td></tr>
+<tr><td class="c">seg_res_inlet_pct</td><td class="c">_seg_res_inlet_pct</td></tr>
+<tr><td class="c">seg_res_plain_pct</td><td class="c">_seg_res_plain_pct</td></tr>
+<tr><td class="c">cb_inlet_displaced_mgday</td><td class="c">_rec_disp</td></tr>
+<tr><td class="c">cb_portal_backflow_mgday</td><td class="c">_rec_backflow</td></tr>
+<tr><td class="c">cb_interface_resid_mgday</td><td class="c">_rec_iface</td></tr>
+<tr><td class="c">dt_over_residence</td><td class="c">_dt_over_resid</td></tr>
+<tr><td class="c">advect_bmg_resid_umol</td><td class="c">getattr(self,&#x27;_advect_bmg_resid&#x27;,0.0)</td></tr>
+<tr><td class="c">diffuse_imbal_umol</td><td class="c">getattr(self,&#x27;_cum_diffuse_imbalance&#x27;,0.0)</td></tr>
+</table>
+<h3>Saturation and kinetics <span class="sub">(3 columns)</span></h3>
+<table><tr><th style="width:31%">Column</th><th>Expression</th></tr>
+<tr><td class="c">sat_MRP2_BMG_pct</td><td class="c">_sat_mrp2_bmg</td></tr>
+<tr><td class="c">sat_MRP2_BDG_pct</td><td class="c">_sat_mrp2_bdg</td></tr>
+<tr><td class="c">sat_UGT2_pct</td><td class="c">_sat_ugt2</td></tr>
+</table>
+<h3>Flow, geometry and numerics <span class="sub">(21 columns)</span></h3>
+<table><tr><th style="width:31%">Column</th><th>Expression</th></tr>
+<tr><td class="c">win_complete</td><td class="c">_w_complete</td></tr>
+<tr><td class="c">win_span_h</td><td class="c">_w_span_h</td></tr>
+<tr><td class="c">win_n</td><td class="c">_w_n</td></tr>
+<tr><td class="c">win_TB_mean_uM</td><td class="c">_w_tb_mean</td></tr>
+<tr><td class="c">win_TB_max_uM</td><td class="c">_w_tb_max</td></tr>
+<tr><td class="c">win_TB_min_uM</td><td class="c">_w_tb_min</td></tr>
+<tr><td class="c">win_UCB_mean_uM</td><td class="c">_w_ucb_mean</td></tr>
+<tr><td class="c">win_UCB_max_uM</td><td class="c">_w_ucb_max</td></tr>
+<tr><td class="c">win_CB_mean_uM</td><td class="c">_w_cb_mean</td></tr>
+<tr><td class="c">win_CB_max_uM</td><td class="c">_w_cb_max</td></tr>
+<tr><td class="c">win_TB_mean_fold</td><td class="c">_w_tb_mean_fold</td></tr>
+<tr><td class="c">win_TB_peak_fold</td><td class="c">_w_tb_peak_fold</td></tr>
+<tr><td class="c">win_UCB_rise_mgdL</td><td class="c">_w_ucb_rise_mgdl</td></tr>
+<tr><td class="c">win_UCB_peak_rise_mgdL</td><td class="c">_w_ucb_peak_rise_mgdl</td></tr>
+<tr><td class="c">win_CB_frac_pct</td><td class="c">_w_cb_frac_pct</td></tr>
+<tr><td class="c">win_TB_swing_pct</td><td class="c">_w_tb_swing_pct</td></tr>
+<tr><td class="c">node_handoff_pct</td><td class="c">_handoff_pct</td></tr>
+<tr><td class="c">own_excl_ratio_inactive</td><td class="c">_own_excl_ratio_inactive</td></tr>
+<tr><td class="c">node_push_pull_pct</td><td class="c">_node_handoff_pct</td></tr>
+<tr><td class="c">n_seg_floored</td><td class="c">getattr(self,&#x27;_n_seg_floored&#x27;,0)</td></tr>
+<tr><td class="c">Q_floor_Lps</td><td class="c">getattr(self,&#x27;_Q_floor&#x27;,0.0)</td></tr>
+</table>
+<h3>Atazanavir <span class="sub">(4 columns)</span></h3>
+<table><tr><th style="width:31%">Column</th><th>Expression</th></tr>
+<tr><td class="c">ATV_free_uM</td><td class="c">_atv_free_now</td></tr>
+<tr><td class="c">ATV_total_uM</td><td class="c">_atv_tot_now</td></tr>
+<tr><td class="c">ATV_dose_n</td><td class="c">_atv_dose_n</td></tr>
+<tr><td class="c">ATV_h_since_dose</td><td class="c">_atv_h_post</td></tr>
+</table>
+<h3>Other <span class="sub">(49 columns)</span></h3>
+<table><tr><th style="width:31%">Column</th><th>Expression</th></tr>
+<tr><td class="c">Ki_1B1_eff</td><td class="c">_ki1</td></tr>
+<tr><td class="c">Ki_1B3_eff</td><td class="c">_ki3</td></tr>
+<tr><td class="c">Ki_UGT_eff</td><td class="c">_kiu</td></tr>
+<tr><td class="c">inh_1B1</td><td class="c">_inh_1b1</td></tr>
+<tr><td class="c">inh_1B3</td><td class="c">_inh_1b3</td></tr>
+<tr><td class="c">inh_UGT</td><td class="c">_inh_ugt</td></tr>
+<tr><td class="c">v_OATP1B1</td><td class="c">_v1b1</td></tr>
+<tr><td class="c">v_OATP1B3</td><td class="c">_v1b3</td></tr>
+<tr><td class="c">v_conj1</td><td class="c">_vcj1</td></tr>
+<tr><td class="c">v_conj2</td><td class="c">_vcj2</td></tr>
+<tr><td class="c">v_BMG_reuptake</td><td class="c">_vbrup</td></tr>
+<tr><td class="c">v_passive_diff</td><td class="c">_vdiff</td></tr>
+<tr><td class="c">TB_uM</td><td class="c">_tb_now</td></tr>
+<tr><td class="c">TB_pct_change</td><td class="c">_tb_pct</td></tr>
+<tr><td class="c">C_plasma_uM</td><td class="c">self._C_plasma</td></tr>
+<tr><td class="c">TotalBili_uM</td><td class="c">_m(total_vals)</td></tr>
+<tr><td class="c">blu_per_plasma</td><td class="c">(_blu_mean / max(self._C_plasma, 1e-30))</td></tr>
+<tr><td class="c">v_MRP2_BMG</td><td class="c">_v_mrp2_bmg</td></tr>
+<tr><td class="c">v_UGT2</td><td class="c">_v_ugt2</td></tr>
+<tr><td class="c">blb_rate_x_brp</td><td class="c">_blb_rate_x_brp</td></tr>
+<tr><td class="c">cb_placed_ratio</td><td class="c">_cb_placed_ratio</td></tr>
+<tr><td class="c">advect_cb_leak_pct</td><td class="c">_adv_leak_pct</td></tr>
+<tr><td class="c">sink_gap_pct</td><td class="c">_sink_gap_pct</td></tr>
+<tr><td class="c">sink_truncated_pct</td><td class="c">_trunc_pct</td></tr>
+<tr><td class="c">n_sink_novol</td><td class="c">_n_novol</td></tr>
+<tr><td class="c">n_stagnant_sink</td><td class="c">_n_stag</td></tr>
+<tr><td class="c">mrp3_mgday_wl</td><td class="c">self._cum_mrp3_umol  / max(self._cum_active_cell_steps, 1) / (FREQ_SBML * MCS2MIN) * N_HEP_LIVER * 1440.0 * MW_BILIRUBIN / 1e3</td></tr>
+<tr><td class="c">n_active_hep</td><td class="c">int(round(self._cum_active_cell_steps / max(simtime_min / (FREQ_SBML * MCS2MIN), 1)))</td></tr>
+<tr><td class="c">cb_flow_umol</td><td class="c">_cb_flow_umol</td></tr>
+<tr><td class="c">cb_stag_umol</td><td class="c">_cb_stag_umol</td></tr>
+<tr><td class="c">n_sin_stag_diag</td><td class="c">_n_stag_diag</td></tr>
+<tr><td class="c">n_orphan_sin</td><td class="c">getattr(self,&#x27;_n_orphan_sin&#x27;,0)</td></tr>
+<tr><td class="c">n_orphan_paired</td><td class="c">getattr(self,&#x27;_n_orphan_paired&#x27;,0)</td></tr>
+<tr><td class="c">chk_bile_ratio</td><td class="c">_chk_bile</td></tr>
+<tr><td class="c">chk_mrp3_ratio</td><td class="c">_chk_mrp3</td></tr>
+<tr><td class="c">v_BMG_reuptake_realized</td><td class="c">_v_reup_bmg_real</td></tr>
+<tr><td class="c">v_BDG_reuptake_realized</td><td class="c">_v_reup_bdg_real</td></tr>
+<tr><td class="c">reup_realized_frac</td><td class="c">_reup_realized_frac</td></tr>
+<tr><td class="c">cb_sawtooth_ratio</td><td class="c">getattr(self,&#x27;_cb_saw&#x27;,1.0)</td></tr>
+<tr><td class="c">hep_cb_store_umol</td><td class="c">_hep_store</td></tr>
+<tr><td class="c">portal_misclassified_pct</td><td class="c">_portal_mis_pct</td></tr>
+<tr><td class="c">dnet_dcb_mgday_per_uM</td><td class="c">_dreup_dcb</td></tr>
+<tr><td class="c">cb_fixed_point_est_uM</td><td class="c">_cb_fp_est</td></tr>
+<tr><td class="c">serum_bmg_pct</td><td class="c">_serum_bmg_pct</td></tr>
+<tr><td class="c">serum_bmg_net</td><td class="c">_ser_bmg_net</td></tr>
+<tr><td class="c">serum_bdg_net</td><td class="c">_ser_bdg_net</td></tr>
+<tr><td class="c">serum_bdg_bmg_ratio</td><td class="c">_ser_bdg_bmg</td></tr>
+<tr><td class="c">mrp3_bmg_gross</td><td class="c">_mrp3_bmg_gross</td></tr>
+<tr><td class="c">mrp3_bdg_gross</td><td class="c">_mrp3_bdg_gross</td></tr>
+</table>
+<p class="sub">211 columns catalogued.</p>
+<h2 id="params">SBML parameter values</h2>
+<p class="lead">All 74 parameters as they stand in Bilirubin_Metabolism_V2.xml. Full provenance for each is in Model_Notes_and_Provenance.docx.</p>
+<table><tr><th style="width:34%">Parameter</th><th style="width:20%">Value</th><th style="width:34%">Parameter</th><th>Value</th></tr>
+<tr><td class="c">Albumin</td><td class="c">639</td><td class="c">ModelValue_51</td><td class="c">15.3765</td></tr>
+<tr><td class="c">Compartment_3</td><td class="c">6.8e-12</td><td class="c">P_diff</td><td class="c">17.7994</td></tr>
+<tr><td class="c">Compartment_4</td><td class="c">3.4e-12</td><td class="c">Plasma_Tracer_Percentage</td><td class="c">100</td></tr>
+<tr><td class="c">Compartment_5</td><td class="c">8.2e-12</td><td class="c">Total_BMG</td><td class="c">10.7393</td></tr>
+<tr><td class="c">Conjugated_Tracer_Percentage</td><td class="c">0</td><td class="c">Total_Bilirubin_Liver</td><td class="c">25.6885</td></tr>
+<tr><td class="c">Extrahepatic_Tracer_Percentage</td><td class="c">0</td><td class="c">Total_Sites_Ligandin</td><td class="c">111.8</td></tr>
+<tr><td class="c">Initial_Tracer_Concentration</td><td class="c">7.35</td><td class="c">Total_Vmax_Uptake</td><td class="c">5</td></tr>
+<tr><td class="c">Ka_Albumin</td><td class="c">1</td><td class="c">Vmax_Bile_UCB</td><td class="c">0.010379</td></tr>
+<tr><td class="c">Ka_Ligandin</td><td class="c">0.2</td><td class="c">Vmax_Conjugation</td><td class="c">16.5468</td></tr>
+<tr><td class="c">Kd_Membrane</td><td class="c">1</td><td class="c">Vmax_Efflux_OATP</td><td class="c">0.02</td></tr>
+<tr><td class="c">Ki_Atazanavir_OATP1B1</td><td class="c">0.225</td><td class="c">Vmax_MRP2</td><td class="c">0.9407</td></tr>
+<tr><td class="c">Ki_Atazanavir_OATP1B3</td><td class="c">0.124</td><td class="c">Vmax_MRP2_BMG</td><td class="c">1.4186</td></tr>
+<tr><td class="c">Ki_Atazanavir_UGT1A1</td><td class="c">0.5</td><td class="c">Vmax_MRP3</td><td class="c">18.5428</td></tr>
+<tr><td class="c">Ki_UCB_on_OATP</td><td class="c">0.16</td><td class="c">Vmax_MRP3_BDG</td><td class="c">3.4409</td></tr>
+<tr><td class="c">Km_Bile_UCB</td><td class="c">0.012312</td><td class="c">Vmax_Reuptake_BDG</td><td class="c">44.7557</td></tr>
+<tr><td class="c">Km_Conjugation</td><td class="c">0.44</td><td class="c">Vmax_Reuptake_BMG</td><td class="c">18.8482</td></tr>
+<tr><td class="c">Km_MRP2</td><td class="c">0.9</td><td class="c">Vmax_UGT_step2</td><td class="c">29.6188</td></tr>
+<tr><td class="c">Km_MRP2_BMG</td><td class="c">0.7</td><td class="c">Vmax_Uptake_1B1</td><td class="c">25.4294</td></tr>
+<tr><td class="c">Km_MRP3</td><td class="c">5</td><td class="c">Vmax_Uptake_1B3</td><td class="c">15.3765</td></tr>
+<tr><td class="c">Km_MRP3_BDG</td><td class="c">5</td><td class="c">fu_Albumin</td><td class="c">1</td></tr>
+<tr><td class="c">Km_Reuptake_BDG</td><td class="c">0.28</td><td class="c">fu_BMG</td><td class="c">0.168754</td></tr>
+<tr><td class="c">Km_Reuptake_BMG</td><td class="c">0.1</td><td class="c">fu_Ligandin</td><td class="c">0.025525</td></tr>
+<tr><td class="c">Km_UGT_step2</td><td class="c">2.7</td><td class="c">k_02</td><td class="c">0.011</td></tr>
+<tr><td class="c">Km_Uptake_1B1</td><td class="c">0.16</td><td class="c">k_12</td><td class="c">0.0065</td></tr>
+<tr><td class="c">Km_Uptake_1B3</td><td class="c">0.823</td><td class="c">k_13</td><td class="c">0.0022</td></tr>
+<tr><td class="c">LTR_Con_Sec</td><td class="c">0</td><td class="c">k_21</td><td class="c">0.0022</td></tr>
+<tr><td class="c">LTR_Efflux</td><td class="c">0</td><td class="c">k_31</td><td class="c">0.0047</td></tr>
+<tr><td class="c">LTR_Uptake</td><td class="c">0</td><td class="c">k_Tracer_Conjugation</td><td class="c">0.0107382</td></tr>
+<tr><td class="c">Ligandin</td><td class="c">55.9</td><td class="c">k_Tracer_Uptake</td><td class="c">0.509506</td></tr>
+<tr><td class="c">Liver_Tracer_Percentage</td><td class="c">0</td><td class="c">koff_BDG</td><td class="c">10</td></tr>
+<tr><td class="c">Membrane_Sites_Total</td><td class="c">2550</td><td class="c">koff_BMG</td><td class="c">3</td></tr>
+<tr><td class="c">Metabolite_20</td><td class="c">0.26</td><td class="c">koff_Ligandin</td><td class="c">2</td></tr>
+<tr><td class="c">ModelValue_36</td><td class="c">11.1883</td><td class="c">koff_Membrane</td><td class="c">1</td></tr>
+<tr><td class="c">ModelValue_37</td><td class="c">0.44</td><td class="c">kon_BDG</td><td class="c">1</td></tr>
+<tr><td class="c">ModelValue_43</td><td class="c">0.16</td><td class="c">kon_BMG</td><td class="c">1</td></tr>
+<tr><td class="c">ModelValue_44</td><td class="c">25.4294</td><td class="c">kon_Ligandin</td><td class="c">1</td></tr>
+<tr><td class="c">ModelValue_50</td><td class="c">0.823</td><td class="c">kon_Membrane</td><td class="c">3967</td></tr>
+</table>
+<h3>Species and compartments</h3><table><tr><th>Species</th><th>Compartment</th><th>Boundary?</th><th>Initial</th></tr>
+<tr><td class="c">Bilirubin_Plasma</td><td class="c">Plasma</td><td class="c">yes - set by steppable</td><td class="c">9.4</td></tr>
+<tr><td class="c">Bilirubin_Liver</td><td class="c">Liver</td><td class="c">no - has an ODE</td><td class="c">0.001</td></tr>
+<tr><td class="c">Atazanavir_Free</td><td class="c">Plasma</td><td class="c">yes - set by steppable</td><td class="c">0</td></tr>
+<tr><td class="c">Bilirubin_Extrahepatic</td><td class="c">Extrahepatic</td><td class="c">no - has an ODE</td><td class="c">0</td></tr>
+<tr><td class="c">Atazanavir_Total</td><td class="c">Plasma</td><td class="c">no - has an ODE</td><td class="c">0</td></tr>
+<tr><td class="c">Tracer_Liver</td><td class="c">Liver</td><td class="c">no - has an ODE</td><td class="c">0</td></tr>
+<tr><td class="c">Tracer_Plasma</td><td class="c">Plasma</td><td class="c">no - has an ODE</td><td class="c">0.26</td></tr>
+<tr><td class="c">Tracer_Extrahepatic</td><td class="c">Extrahepatic</td><td class="c">no - has an ODE</td><td class="c">0</td></tr>
+<tr><td class="c">Tracer_Conjugated</td><td class="c">Liver</td><td class="c">no - has an ODE</td><td class="c">0</td></tr>
+<tr><td class="c">Bilirubin_Liver_Bound</td><td class="c">Liver</td><td class="c">no - has an ODE</td><td class="c">18.0577</td></tr>
+<tr><td class="c">Bilirubin_Liver_Unbound</td><td class="c">Liver</td><td class="c">no - has an ODE</td><td class="c">0.6557</td></tr>
+<tr><td class="c">Bilirubin_Bile_Unconjugated</td><td class="c">Liver</td><td class="c">no - has an ODE</td><td class="c">0</td></tr>
+<tr><td class="c">Bilirubin_Liver_Membrane</td><td class="c">Liver</td><td class="c">no - has an ODE</td><td class="c">0</td></tr>
+<tr><td class="c">Membrane_Sites_Free</td><td class="c">Liver</td><td class="c">no - has an ODE</td><td class="c">2550</td></tr>
+<tr><td class="c">Ligandin_Sites_Free</td><td class="c">Liver</td><td class="c">no - has an ODE</td><td class="c">111.8</td></tr>
+<tr><td class="c">BMG_Unbound</td><td class="c">Liver</td><td class="c">no - has an ODE</td><td class="c">0.0346</td></tr>
+<tr><td class="c">Bilirubin_Bile_Conjugated</td><td class="c">Plasma</td><td class="c">no - has an ODE</td><td class="c">0</td></tr>
+<tr><td class="c">BDG</td><td class="c">Liver</td><td class="c">no - has an ODE</td><td class="c">0.06477</td></tr>
+<tr><td class="c">BMG_Bound</td><td class="c">Liver</td><td class="c">no - has an ODE</td><td class="c">1.762</td></tr>
+<tr><td class="c">BDG_Bound</td><td class="c">Liver</td><td class="c">no - has an ODE</td><td class="c">0</td></tr>
+<tr><td class="c">Bilirubin_Plasma_Conjugated</td><td class="c">Plasma</td><td class="c">yes - set by steppable</td><td class="c">0</td></tr>
+<tr><td class="c">Bilirubin_Plasma_BMG</td><td class="c">Plasma</td><td class="c">yes - set by steppable</td><td class="c">0</td></tr>
+<tr><td class="c">Bilirubin_Plasma_BDG</td><td class="c">Plasma</td><td class="c">yes - set by steppable</td><td class="c">0</td></tr>
+</table>
+</main></body></html>

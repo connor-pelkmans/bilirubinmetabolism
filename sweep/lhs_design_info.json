@@ -1,0 +1,275 @@
+{
+  "n": 120,
+  "seed": 20260920,
+  "link_mrp2": false,
+  "arms": [
+    "healthy",
+    "gilbert"
+  ],
+  "swept": [
+    "Vmax_UGT_step2",
+    "Km_UGT_step2",
+    "Vmax_MRP2",
+    "Km_MRP2",
+    "Vmax_MRP2_BMG",
+    "Km_MRP2_BMG",
+    "koff_BDG",
+    "koff_BMG",
+    "Vmax_MRP3",
+    "Km_MRP3",
+    "Vmax_MRP3_BDG",
+    "Km_MRP3_BDG",
+    "Vmax_Reuptake_BMG",
+    "P_diff",
+    "Vmax_Uptake_1B1",
+    "Vmax_Uptake_1B3",
+    "LigandinKoff",
+    "UGT1A1FoldPVPP",
+    "OATP1B3FoldPVPP",
+    "MRP3FoldPVPP",
+    "Dummy_NoEffect"
+  ],
+  "priors": {
+    "Vmax_UGT_step2": {
+      "where": "xml",
+      "baseline": 29.6188,
+      "dist": "loguniform",
+      "width": {
+        "fold": 3.0
+      },
+      "influence": 1.0
+    },
+    "Km_UGT_step2": {
+      "where": "xml",
+      "baseline": 2.7,
+      "dist": "lognormal",
+      "width": {
+        "gsd": 1.6
+      },
+      "influence": 1.0
+    },
+    "Vmax_MRP2": {
+      "where": "xml",
+      "baseline": 0.9407,
+      "dist": "lognormal",
+      "width": {
+        "gsd": 1.6
+      },
+      "influence": 1.0
+    },
+    "Km_MRP2": {
+      "where": "xml",
+      "baseline": 0.9,
+      "dist": "lognormal",
+      "width": {
+        "gsd": 2.0
+      },
+      "influence": 1.0
+    },
+    "Vmax_MRP2_BMG": {
+      "where": "xml",
+      "baseline": 1.4186,
+      "dist": "lognormal",
+      "width": {
+        "gsd": 1.6
+      },
+      "influence": 1.0
+    },
+    "Km_MRP2_BMG": {
+      "where": "xml",
+      "baseline": 0.7,
+      "dist": "lognormal",
+      "width": {
+        "gsd": 2.0
+      },
+      "influence": 1.0
+    },
+    "koff_BDG": {
+      "where": "xml",
+      "baseline": 10.0,
+      "dist": "loguniform",
+      "width": {
+        "fold": 5.0
+      },
+      "influence": 1.0
+    },
+    "koff_BMG": {
+      "where": "xml",
+      "baseline": 3.0,
+      "dist": "loguniform",
+      "width": {
+        "fold": 5.0
+      },
+      "influence": 1.0
+    },
+    "Vmax_MRP3": {
+      "where": "xml",
+      "baseline": 18.5428,
+      "dist": "loguniform",
+      "width": {
+        "fold": 5.0
+      },
+      "influence": 1.0
+    },
+    "Km_MRP3": {
+      "where": "xml",
+      "baseline": 5.0,
+      "dist": "loguniform",
+      "width": {
+        "fold": 5.0
+      },
+      "influence": 1.0
+    },
+    "Vmax_MRP3_BDG": {
+      "where": "xml",
+      "baseline": 0.185,
+      "dist": "loguniform",
+      "width": {
+        "fold": 10.0
+      },
+      "influence": 1.0
+    },
+    "Km_MRP3_BDG": {
+      "where": "xml",
+      "baseline": 0.2,
+      "dist": "loguniform",
+      "width": {
+        "fold": 5.0
+      },
+      "influence": 1.0
+    },
+    "Vmax_Reuptake_BMG": {
+      "where": "xml",
+      "baseline": 18.848249,
+      "dist": "lognormal",
+      "width": {
+        "gsd": 1.6
+      },
+      "influence": 1.0
+    },
+    "P_diff": {
+      "where": "xml",
+      "baseline": 17.7994,
+      "dist": "normal",
+      "width": {
+        "sd": 4.44985
+      },
+      "influence": 1.0
+    },
+    "Vmax_Uptake_1B1": {
+      "where": "xml",
+      "baseline": 25.4294,
+      "dist": "lognormal",
+      "width": {
+        "gsd": 1.6
+      },
+      "influence": 1.0
+    },
+    "Vmax_Uptake_1B3": {
+      "where": "xml",
+      "baseline": 15.3765,
+      "dist": "lognormal",
+      "width": {
+        "gsd": 1.6
+      },
+      "influence": 1.0
+    },
+    "Vmax_Conjugation": {
+      "where": "xml",
+      "baseline": 16.5468,
+      "dist": "fixed",
+      "width": {},
+      "influence": 0.0
+    },
+    "LigandinKoff": {
+      "where": "pdict",
+      "baseline": 2.0,
+      "dist": "lognormal",
+      "width": {
+        "gsd": 2.0
+      },
+      "influence": 1.0
+    },
+    "UGT1A1FoldPVPP": {
+      "where": "pdict",
+      "baseline": 3.0,
+      "dist": "normal",
+      "width": {
+        "sd": 0.75
+      },
+      "influence": 1.0
+    },
+    "OATP1B3FoldPVPP": {
+      "where": "pdict",
+      "baseline": 2.0,
+      "dist": "lognormal",
+      "width": {
+        "gsd": 1.5
+      },
+      "influence": 1.0
+    },
+    "MRP3FoldPVPP": {
+      "where": "pdict",
+      "baseline": 1.0,
+      "dist": "loguniform",
+      "width": {
+        "fold": 3.0
+      },
+      "influence": 1.0
+    },
+    "MRP2FoldPVPP": {
+      "where": "pdict",
+      "baseline": 1.0,
+      "dist": "fixed",
+      "width": {},
+      "influence": 0.0
+    },
+    "Dummy_NoEffect": {
+      "where": "none",
+      "baseline": 1.0,
+      "dist": "loguniform",
+      "width": {
+        "fold": 10.0
+      },
+      "influence": 1.0
+    },
+    "FuAlbumin": {
+      "where": "pdict",
+      "baseline": 0.0011,
+      "dist": "fixed",
+      "width": {},
+      "influence": 0.0
+    },
+    "GilbertsUGTFraction": {
+      "where": "pdict",
+      "baseline": 0.3,
+      "dist": "fixed",
+      "width": {},
+      "influence": 0.0
+    }
+  },
+  "trunc_sd": 2.0,
+  "plan": {
+    "n_per_batch": 60,
+    "n_batches": 2,
+    "worst_input_rank_corr": 0.0661,
+    "pilot_ids": [
+      10,
+      16,
+      22,
+      38,
+      48,
+      50
+    ],
+    "replicate_ids": [
+      9001,
+      9002,
+      9003,
+      9004,
+      9005
+    ],
+    "cpm_seed": 12345,
+    "dummy": "Dummy_NoEffect",
+    "built": "2026-11-03T00:35:57"
+  }
+}

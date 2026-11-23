@@ -1,0 +1,35 @@
+# Working backups kept beside the live scripts
+*_before_*.py
+*.backup.py
+*.backup.xml
+* before *.py
+
+# Office lock files and temporaries
+~$*
+~WRL*.tmp
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Packaged application and local app state
+*.exe
+_settings.sqlite
+Studio/
+
+# Per-run output dumps (regenerate by running the model or the sweep)
+bilirubin_diag*.csv
+flow_diag*.csv
+sin_cell_diag*.csv
+lobule_radial_diag*.csv
+DIAG_*.csv
+DIAG_*.txt
+cpu_pinner_log.txt
+hep_debug.txt
+geometry_diag.txt
+monodi_results_*/
+csv_*/
+
+# ...but keep the curated copies committed under results/
+!results/**

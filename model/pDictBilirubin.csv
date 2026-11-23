@@ -1,0 +1,128 @@
+Name,Value,Units,Description
+# Geometry
+px2um,2,um/px,lattice voxel size (CPM resolution; geometry at Pinto 2024 human scale)
+SINsize,4,px,sinusoid lumen diameter = 8 um (Fu 2018; human sinusoid lumen)
+CVsize,75,px,central vein diameter = 150 um (Pinto 2024 Table 1)
+PTsize,25,px,portal triad diameter = 50 um (Pinto 2024 Table 1)
+HEPsize,9,px,hepatocyte diameter = 18 um ~ Pinto 2024 17.5 um (9 px x 2 um/px)
+WallThickness,30,px,outer WALL ring beyond PT nodes (lobule radius now 750 um)
+# Pressure / flow
+PinmmHg,6.0,mmHg,portal triad inlet pressure = 800 Pa (Pinto 2024 Table 1) Used unmodified; the network...
+PoutmmHg,3.75,mmHg,central vein outlet pressure = 500 Pa (Pinto 2024 Table 1); dP = 6.0 - 3.75 = 2.25 mmHg
+Hematocrit,0.45,fraction,systemic hematocrit for Pries 2005 viscosity model
+SinusoidResistanceFactor,2.309,dimensionless,"Multiplier on hepatic sinusoid hydraulic RESISTANCE, applied uniformly in LobuleFlow._cond"
+# Time
+mcs2sec,1.0,s/MCS,1 MCS = 1 second (MCSConversionFactor = 1000 ms in XML)
+# Conveyor belt advection
+fracBlockSeg,0.5,fraction,conveyor block size as fraction of minimum segment length
+thrTurnOffVessel,1e-6,pL/s,volumetric flow threshold below which a segment is ignored
+# Bilirubin
+BilirubinInflowConc,6.8048,uM,NORMAL baseline plasma UCB = ODE steady state for BRP 263 mg/day
+FuAlbumin,0.0011,fraction,"Plasma unbound fraction of UCB, applied at the CC3D-SBML boundary"
+KDiffusionSIN,0.01,1/s,SIN-SIN passive UCB diffusion rate constant (Sluka 2016 k_PD_S2S)
+# SBML compartment volumes (must match Bilirubin_Metabolism_V2.xml)
+SBMLPlasmaVol,6.8e-12,L,SBML Plasma compartment volume
+SBMLLiverVol,3.4e-12,L,SBML Liver compartment volume
+LigandinKoff,2.0,per_min,ligandin unbinding rate; Kd = koff/kon = 2.0 uM
+LigandinKon,1.0,per_uM_per_min,ligandin binding rate; unchanged
+PassiveUptakeFraction,0.10,fraction,Fraction of sinusoidal UCB uptake carried by passive (non-OATP) permeation
+MembraneSitesTotal,3967,uM,Intracellular membrane/ER lipid binding capacity for UCB
+MembraneKd,1.0,uM,Dissociation constant for UCB partitioning into intracellular membrane
+MembraneKon,1.0,per_uM_per_min,Membrane partition on-rate
+MembraneKoff,1.0,per_min,Membrane partition off-rate; Kd = koff/kon = 1.0 uM
+OATPReversible,1,bool,1 = OATP1B1/1B3 use the reversible facilitative rate law v = Vmax*(fu*Cp -...
+LigandinSitesTotal,111.8,uM,total ligandin binding sites = 2 x Ligandin (55.9 uM protein)
+# Coupling and output frequencies (MCS)
+FreqSBML,5,MCS,SBML coupling interval in MCS (1 MCS = 1 s)
+FreqDiagnostics,200,MCS,diagnostic CSV write interval
+# scale(zone_frac=0) = 2R/(1+R)  scale(zone_frac=1) = 2/(1+R)  scale(0.5) = 1.0
+UGT1A1FoldPVPP,3.0,ratio,UGT1A1 pericentral enriched (Liver_Zona QTAP 2.3-3.2x; Ghosh 2026)
+MRP2FoldPVPP,1.0,ratio,MRP2 uniform (Hartauer 2024 homogenous; Liver_Zona delta=0.25)
+MRP3FoldPVPP,1.0,ratio,MRP3 uniform at baseline (low basal expression; inducible in cholestasis)
+ZonationEnabled,1,bool,1 = apply gradient per-cell; 0 = all HEP use well-stirred Vmax
+# Perturbation flags
+GilbertsEnabled,0,bool,"0 = normal, 1 = Gilbert syndrome (UGT1A1 Vmax * GilbertsUGTFraction)"
+GilbertsUGTFraction,0.30,fraction,"UGT1A1 residual activity in UGT1A1*28/*28 homozygotes, expressed RELATIVE TO THE MODEL'S..."
+HemolysisEnabled,0,bool,1 = haemolytic load scenario
+HemolysisFold,3.845,multiplier,Fold increase in RED CELL DESTRUCTION
+NonErythroidBRPfraction,0.2128,fraction,Share of total bilirubin turnover that does NOT scale with haemolysis
+CriglerNajjarType,0,enum,UGT1A1 genotype ladder
+CN1UGTFraction,0.03,fraction,Residual UGT1A1 activity in Crigler-Najjar type I
+CN2UGTFraction,0.05,fraction,"Residual UGT1A1 activity in Crigler-Najjar type II (Arias syndrome), literature 5-10%"
+BluPerPlasmaRatio,8.695e-4,ratio,"Free intracellular UCB per uM plasma, MEASURED from a converged healthy run (BLU_uM /..."
+HealthyPlasmaUCB_uM,6.8048,uM,"Healthy population-mean steady-state plasma UCB (Berk 1969, 0.4 mg/dL)"
+WarmStartEnabled,1,bool,1 = start the whole-body plasma pool (and the hepatocyte pools) near the expected impaired...
+WarmStartFactor,0.0,multiplier,Manual override for the plasma initial-condition multiplier
+WarmStartBracket,0.7,multiplier,Multiplies the warm-start initial condition
+WarmStartCN1_uM,556.0,uM,Plasma UCB initial condition for CN-I only
+HealthyFluxOATP1B1,0.1781,uM/min,"Per-hepatocyte OATP1B1 uptake flux at the converged HEALTHY steady state, read from the..."
+HealthyFluxOATP1B3,0.02284,uM/min,"As HealthyFluxOATP1B1, from diagnostic column v_OATP1B3"
+HealthyFluxPassive,0.02155,uM/min,"Per-hepatocyte PASSIVE diffusion flux at the converged healthy steady state, from..."
+AtazanavirBaselineTB_uM,0.0,uM,Converged TOTAL bilirubin (plasma UCB + serum CB) from the matching ATAZANAVIR-OFF run with...
+AtazanavirBaselineUCB_uM,0.0,uM,"Converged plasma UNCONJUGATED bilirubin from the matching ATAZANAVIR-OFF run, same protocol..."
+Atazanavir2C_ka_h,1.150213,1/h,Two-compartment SHAPE parameter (AtazanavirMode 2): first-order absorption rate
+Atazanavir2C_k10_h,0.427504,1/h,Two-compartment shape: central elimination
+Atazanavir2C_k12_h,0.504337,1/h,Two-compartment shape: central to peripheral
+Atazanavir2C_k21_h,0.312295,1/h,Two-compartment shape: peripheral to central
+Atazanavir2C_tlag_h,1.43390,h,Two-compartment shape: absorption lag
+AtazanavirInhibitOATP,1,bool,"1 = atazanavir inhibits OATP1B1/1B3 (Hepatic_Uptake_1B1, Hepatic_Uptake_1B3 and BMG_Reuptake)"
+AtazanavirInhibitUGT,1,bool,1 = atazanavir inhibits UGT1A1 (both Conjugation_Step1_UGT1A1 and Conjugation_Step2_UGT1A1...
+KmConjugation,0.44,uM,MIRROR of Km_Conjugation in Bilirubin_Metabolism_V2.xml - read by the warm-start...
+VmaxConjugation,16.5468,uM/min,MIRROR of Vmax_Conjugation in the SBML - read by the warm-start solve and the f_min threshold
+AtazanavirEnabled,0,bool,0 = no drug
+AtazanavirMode,2,enum,0 = STATIC: Atazanavir_Free held at AtazanavirFu x AtazanavirCavg_uM
+AtazanavirCavg_uM,1.66,uM,"TOTAL plasma Cavg,ss = AUC/tau = 28132 ng.h/mL / 24 h = 1172 ng/mL; MW 704.9 g/mol -> 1.66..."
+AtazanavirFu,0.14,fraction,Unbound fraction in plasma; atazanavir is ~86% protein bound
+AtazanavirDoseInterval_h,24.0,h,Dosing interval tau
+AtazanavirThalf_h,7.0,h,"Terminal elimination half-life; label gives ~7 h at steady state (400 mg QD, fed)"
+AtazanavirTmax_h,2.5,h,Time to peak; label Tmax ~2.5 h
+AtazanavirStart_min,0.0,min,Simulation time (minutes) of the FIRST dose
+AtazanavirPreAccumulated,1,bool,1 = the atazanavir profile starts ALREADY AT STEADY STATE from the first dose (dose index...
+AtazanavirPreAccumulatedN,40,count,Dose index used when AtazanavirPreAccumulated = 1
+KiAtazanavirUGT1A1_uM,0.5,uM,"MIRROR of the SBML value - documentation only, NOT read by the steppable"
+KiAtazanavirOATP1B1_uM,0.225,uM,MIRROR - documentation only
+KiAtazanavirOATP1B3_uM,0.124,uM,MIRROR - documentation only
+OATP1B1FoldPVPP,1.0,ratio,OATP1B1 Vmax PV:PP fold; uniform across lobule (Koenig 2000 Am J Physiol 278:G156 human IHC)
+OATP1B3FoldPVPP,2.0,ratio,OATP1B3 Vmax PV:PP fold; pericentral-enriched (Koenig 2000 JBC 275:23161 human IHC)
+BLUFreeSteadyState,0.005917,uM,NORMAL free cytosolic UCB at steady state
+PlasmaFeedback,1,bool,1=plasma UCB is dynamic ODE (production-clearance balance); 0=fixed boundary (original)
+BilirubinProductionRate,263.0,mg/day,Berk 1969 Table III mean BRP (3.8 mg/kg/day x 70 kg)
+PlasmaDistributionVol,3.22,L,Berk 1969 initial distribution volume (46 mL/kg x 70 kg)
+NLobules,600000,count,Adult human liver lobule count (Teutsch 1999 Hepatology 29:494 mean 600000 range...
+FlowMotionDuty,0.53,fraction,Weight for the continuous flow-motion enhancement of sinusoidal dispersion
+CBRecirculation,1,flag,The two defects that broke this previously are both fixed and verified
+CBInletFixed,0.0,uM,Holds the portal conjugate concentration CONSTANT and disables the systemic loop
+CBInletBMGFraction,0.5,fraction,BMG share of the fixed conjugate inlet
+SweepID,-1,index,-1 = off (use FreqSBML / CBInletFixed / CBRecirculation as given below)
+Sweep0_FreqSBML,20,MCS,STEP SIZE baseline
+Sweep0_CBInletFixed,0.0,uM,Scenario 0 portal conjugate
+Sweep0_CBRecirc,0,flag,Scenario 0 systemic loop
+Sweep1_FreqSBML,10,MCS,"STEP SIZE 10 s, half the residence time"
+Sweep1_CBInletFixed,0.0,uM,Scenario 1 portal conjugate
+Sweep1_CBRecirc,0,flag,Scenario 1 systemic loop
+Sweep2_FreqSBML,5,MCS,"STEP SIZE 5 s, a quarter of the residence time"
+Sweep2_CBInletFixed,0.0,uM,Scenario 2 portal conjugate
+Sweep2_CBRecirc,0,flag,Scenario 2 systemic loop
+Sweep3_FreqSBML,10,MCS,BOUNDARY at 0.05 uM
+Sweep3_CBInletFixed,0.05,uM,Scenario 3 portal conjugate
+Sweep3_CBRecirc,0,flag,Scenario 3 systemic loop
+Sweep4_FreqSBML,10,MCS,BOUNDARY at 0.10 uM
+Sweep4_CBInletFixed,0.1,uM,Scenario 4 portal conjugate
+Sweep4_CBRecirc,0,flag,Scenario 4 systemic loop
+Sweep5_FreqSBML,10,MCS,"BOUNDARY at 0.20 uM, closest to the measured human serum conjugate of 0.22"
+Sweep5_CBInletFixed,0.2,uM,Scenario 5 portal conjugate
+Sweep5_CBRecirc,0,flag,Scenario 5 systemic loop
+Sweep6_FreqSBML,10,MCS,"BOUNDARY at 0.30 uM, above the physiological level, to check the boundary holds where the..."
+Sweep6_CBInletFixed,0.3,uM,Scenario 6 portal conjugate
+Sweep6_CBRecirc,0,flag,Scenario 6 systemic loop
+Sweep7_FreqSBML,10,MCS,RECIRCULATION
+Sweep7_CBInletFixed,0.0,uM,Scenario 7 portal conjugate
+Sweep7_CBRecirc,1,flag,Scenario 7 systemic loop
+# Ligandin binding of conjugates (Wolkoff 1978 Table IV  rat GST-B)
+KdBMGLigandin,3.0,uM,Kd for monoconjugate-ligandin
+KdBDGLigandin,10.0,uM,Kd for diconjugate-ligandin
+# Conjugate albumin binding
+FuConjugated,0.007,dimensionless,Plasma free (non-albumin-bound) fraction of conjugated bilirubin
+# UGT1A1 second glucuronidation  V10
+KmUGTstep2,2.7,uM,Km for BMG -> BDG
+VmaxUGTstep2,29.6188,uM/min,Vmax for BMG -> BDG

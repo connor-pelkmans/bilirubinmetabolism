@@ -1,0 +1,238 @@
+analysis 2026-11-15 12:26   runs: C:\CC3D_LHS_runs
+
+=== pilot (12/12 runs finished) ===
+  healthy: done [10, 16, 22, 38, 48, 50]; pending 0; largest error 0.353% (projected) / 0.617% (last window); chosen score at 15000 MCS 0.617%
+  gilbert: done [10, 16, 22, 38, 48, 50]; pending 0; largest error 0.944% (projected) / 0.299% (last window); chosen score at 15000 MCS 0.299%
+  score: last (pilot: largest error 0.94% projected vs 0.62% last window)
+  decision: largest error 0.62% (last-window score) is 0.5-2.0%: run the main sweep at 15000 MCS (error there 0.62%), or 15000 with the error reported as a stated limit
+
+=== run accounting (batches 1; 60 samples per arm, scored at 15000 MCS) ===
+  healthy  invalid 3, ok 57
+  gilbert  invalid 5, ok 55
+
+=== targets (projected steady state) ===
+target                                                    range  in-target
+Healthy serum UCB (Berk 1969)                 5.99-7.71        57/57   [5.1-8.5]
+Healthy bile BMG% (Fevery 1983)               1.56-63          14/57   [12.0-20.0]
+Healthy bile UCB% (Fevery 1983)               1.52-1.83        57/57   [0.2-3.0]
+Healthy systemic CB (Muraca)                0.0194-1.54        53/57   [0.0-1.0]
+Gilbert serum UCB                             18.9-20.8        55/55   [17.0-42.0]
+Gilbert bile BMG% (Fevery 1983)               4.94-84.6        21/55   [30.0-48.0]
+
+cumulative feasibility (both arms valid):
+  +Healthy serum UCB (Berk 1969)                 -> 55
+  +Healthy bile BMG% (Fevery 1983)               -> 14
+  +Healthy bile UCB% (Fevery 1983)               -> 14
+  +Healthy systemic CB (Muraca)                  -> 12
+  +Gilbert serum UCB                             -> 12
+  +Gilbert bile BMG% (Fevery 1983)               -> 12
+
+PRCC -> healthy_serum_ucb_mean   (n=57, dummy threshold 0.534)
+   * Vmax_Uptake_1B1        -0.995 [-1.00,-0.98]    q=6.5e-34  stable 1.00
+   * Vmax_Uptake_1B3        -0.723 [-0.86,-0.32]    q=3.7e-06  stable 0.81
+     P_diff                 -0.436 [-0.72,+0.06]    q=0.038  stable 0.77
+     Vmax_MRP3_BDG          +0.226 [-0.29,+0.60]    q=0.5  stable 0.94
+     Vmax_UGT_step2         +0.213 [-0.31,+0.58]    q=0.54  stable 0.95
+
+PRCC -> healthy_bmg_frac_inst_pct   (n=57, dummy threshold 0.451)
+   * Vmax_UGT_step2         -0.935 [-0.97,-0.83]    q=1.1e-15  stable 1.00
+   * Km_MRP2_BMG            -0.931 [-0.97,-0.82]    q=2.4e-15  stable 1.00
+   * Vmax_MRP2_BMG          +0.866 [+0.65,+0.94]    q=6.5e-11  stable 1.00
+   * Km_UGT_step2           +0.853 [+0.62,+0.93]    q=2.9e-10  stable 1.00
+     MRP3FoldPVPP           +0.269 [-0.24,+0.61]    q=0.36  stable 0.85
+
+PRCC -> healthy_ucb_bile_frac_inst_pct   (n=57, dummy threshold 0.437)
+   * Vmax_MRP3              +0.763 [+0.51,+0.90]    q=4e-07  stable 0.99
+   * Km_MRP3                -0.740 [-0.89,-0.46]    q=1.5e-06  stable 0.98
+   * UGT1A1FoldPVPP         +0.593 [+0.21,+0.84]    q=0.00076  stable 0.80
+   * Vmax_MRP3_BDG          +0.501 [+0.06,+0.77]    q=0.01  stable 0.62
+     Vmax_Uptake_1B1        -0.394 [-0.72,+0.03]    q=0.078  stable 0.59
+
+PRCC -> healthy_systemic_CB_uM   (n=57, dummy threshold 0.409)
+   * Vmax_MRP3_BDG          +0.887 [+0.74,+0.96]    q=4.2e-12  stable 1.00
+   * Vmax_MRP3              +0.661 [+0.31,+0.83]    q=6.4e-05  stable 0.94
+   * Km_MRP3                -0.654 [-0.84,-0.34]    q=8.6e-05  stable 0.93
+   * Vmax_UGT_step2         -0.497 [-0.74,-0.03]    q=0.011  stable 0.59
+   * Km_MRP3_BDG            -0.423 [-0.70,+0.02]    q=0.047  stable 0.51
+
+PRCC -> healthy_cell_bmg_pct   (n=57, dummy threshold 0.460)
+   * koff_BDG               +0.931 [+0.79,+0.97]    q=2.5e-15  stable 1.00
+   * koff_BMG               -0.927 [-0.97,-0.79]    q=5.8e-15  stable 1.00
+   * Km_MRP2                -0.878 [-0.94,-0.66]    q=1.5e-11  stable 1.00
+   * Vmax_UGT_step2         -0.865 [-0.94,-0.60]    q=7.4e-11  stable 1.00
+   * Vmax_MRP2              +0.802 [+0.46,+0.91]    q=2.7e-08  stable 0.97
+
+PRCC -> healthy_BLC_PP_mean_uM   (n=57, dummy threshold 0.471)
+   * koff_BDG               -0.862 [-0.95,-0.70]    q=9.8e-11  stable 1.00
+   * Km_MRP2                +0.761 [+0.46,+0.90]    q=4.6e-07  stable 0.97
+   * Vmax_MRP2              -0.758 [-0.90,-0.46]    q=5.4e-07  stable 0.97
+   * koff_BMG               -0.508 [-0.77,-0.18]    q=0.0085  stable 0.65
+     Vmax_MRP2_BMG          -0.289 [-0.63,+0.16]    q=0.29  stable 0.83
+
+PRCC -> healthy_BLC_PV_mean_uM   (n=57, dummy threshold 0.455)
+   * koff_BDG               -0.919 [-0.97,-0.80]    q=2.6e-14  stable 1.00
+   * Km_MRP2                +0.871 [+0.67,+0.94]    q=3.9e-11  stable 1.00
+   * Vmax_MRP2              -0.868 [-0.94,-0.66]    q=4.9e-11  stable 1.00
+     koff_BMG               -0.450 [-0.77,+0.02]    q=0.029  stable 0.48
+     Vmax_Uptake_1B1        +0.355 [-0.11,+0.66]    q=0.14  stable 0.74
+
+PRCC -> healthy_BLC_gradient_PV_PP   (n=57, dummy threshold 0.449)
+   * Vmax_MRP3_BDG          -0.784 [-0.91,-0.53]    q=1e-07  stable 0.99
+   * UGT1A1FoldPVPP         +0.736 [+0.49,+0.87]    q=1.9e-06  stable 0.98
+   * MRP3FoldPVPP           -0.619 [-0.83,-0.31]    q=0.00032  stable 0.86
+   * Vmax_MRP2              -0.464 [-0.77,+0.01]    q=0.023  stable 0.53
+   * koff_BMG               +0.458 [+0.08,+0.74]    q=0.025  stable 0.53
+
+PRCC -> healthy_BLU_gradient_PV_PP   (n=57, dummy threshold 0.390)
+   * UGT1A1FoldPVPP         -0.929 [-0.97,-0.83]    q=3.5e-15  stable 1.00
+   * Vmax_Uptake_1B1        +0.916 [+0.78,+0.97]    q=4.5e-14  stable 1.00
+   * Vmax_Uptake_1B3        +0.501 [+0.07,+0.75]    q=0.01  stable 0.62
+     Vmax_MRP3              -0.372 [-0.67,+0.08]    q=0.11  stable 0.65
+     OATP1B3FoldPVPP        +0.360 [-0.11,+0.70]    q=0.13  stable 0.62
+
+PRCC -> healthy_serum_UCB_PP   (n=57, dummy threshold 0.518)
+   * Vmax_Uptake_1B1        -0.995 [-1.00,-0.98]    q=6.9e-34  stable 1.00
+   * Vmax_Uptake_1B3        -0.723 [-0.86,-0.33]    q=3.8e-06  stable 0.83
+     P_diff                 -0.454 [-0.72,+0.02]    q=0.027  stable 0.71
+     Vmax_MRP3_BDG          +0.233 [-0.27,+0.59]    q=0.48  stable 0.93
+     Vmax_UGT_step2         +0.219 [-0.29,+0.58]    q=0.51  stable 0.94
+
+PRCC -> healthy_serum_UCB_PV   (n=57, dummy threshold 0.531)
+   * Vmax_Uptake_1B1        -0.995 [-1.00,-0.98]    q=5e-34  stable 1.00
+   * Vmax_Uptake_1B3        -0.722 [-0.85,-0.31]    q=4e-06  stable 0.81
+     P_diff                 -0.436 [-0.71,+0.07]    q=0.038  stable 0.76
+     Vmax_MRP3_BDG          +0.262 [-0.25,+0.62]    q=0.39  stable 0.94
+     Vmax_UGT_step2         +0.226 [-0.32,+0.60]    q=0.5  stable 0.94
+
+PRCC -> gilbert_serum_ucb_mean   (n=55, dummy threshold 0.549)
+   * Vmax_Uptake_1B1        -0.996 [-1.00,-0.98]    q=7.4e-34  stable 1.00
+   * Vmax_Uptake_1B3        -0.784 [-0.89,-0.37]    q=2.6e-07  stable 0.87
+     P_diff                 -0.443 [-0.72,+0.15]    q=0.041  stable 0.81
+     Vmax_MRP3_BDG          +0.354 [-0.19,+0.65]    q=0.16  stable 0.89
+     Vmax_UGT_step2         +0.251 [-0.41,+0.62]    q=0.44  stable 0.95
+
+PRCC -> gilbert_bmg_frac_inst_pct   (n=55, dummy threshold 0.530)
+   * Vmax_UGT_step2         -0.927 [-0.97,-0.81]    q=3.6e-14  stable 1.00
+   * Km_MRP2_BMG            -0.919 [-0.97,-0.78]    q=1.5e-13  stable 1.00
+   * Vmax_MRP2_BMG          +0.855 [+0.63,+0.94]    q=7.4e-10  stable 0.99
+   * Km_UGT_step2           +0.849 [+0.60,+0.94]    q=1.4e-09  stable 0.99
+     MRP3FoldPVPP           +0.311 [-0.22,+0.66]    q=0.26  stable 0.89
+
+PRCC -> gilbert_cell_bmg_pct   (n=55, dummy threshold 0.498)
+   * koff_BDG               +0.929 [+0.79,+0.97]    q=2.2e-14  stable 1.00
+   * koff_BMG               -0.926 [-0.97,-0.78]    q=4.2e-14  stable 1.00
+   * Km_MRP2                -0.885 [-0.95,-0.67]    q=2.6e-11  stable 1.00
+   * Vmax_UGT_step2         -0.864 [-0.94,-0.59]    q=3e-10  stable 0.99
+   * Vmax_MRP2              +0.795 [+0.48,+0.91]    q=1.3e-07  stable 0.97
+
+PRCC -> gilbert_BLC_PP_mean_uM   (n=55, dummy threshold 0.525)
+   * koff_BMG               -0.747 [-0.89,-0.48]    q=2.3e-06  stable 0.96
+   * koff_BDG               -0.686 [-0.89,-0.36]    q=4.2e-05  stable 0.85
+   * Vmax_MRP2              -0.666 [-0.86,-0.27]    q=9.5e-05  stable 0.81
+   * Km_MRP2                +0.620 [+0.26,+0.84]    q=0.00051  stable 0.72
+     Vmax_MRP2_BMG          -0.509 [-0.79,-0.05]    q=0.011  stable 0.54
+
+PRCC -> gilbert_BLC_PV_mean_uM   (n=55, dummy threshold 0.500)
+   * koff_BDG               -0.748 [-0.91,-0.46]    q=2.2e-06  stable 0.96
+   * Vmax_MRP2              -0.731 [-0.88,-0.37]    q=5.1e-06  stable 0.93
+   * Km_MRP2                +0.725 [+0.43,+0.88]    q=6.9e-06  stable 0.94
+   * koff_BMG               -0.682 [-0.87,-0.35]    q=4.9e-05  stable 0.90
+     Vmax_MRP2_BMG          -0.410 [-0.73,+0.04]    q=0.071  stable 0.69
+
+PRCC -> gilbert_BLC_gradient_PV_PP   (n=55, dummy threshold 0.492)
+   * MRP3FoldPVPP           -0.768 [-0.91,-0.54]    q=6.7e-07  stable 0.98
+   * Vmax_MRP3_BDG          -0.671 [-0.88,-0.33]    q=7.9e-05  stable 0.89
+   * UGT1A1FoldPVPP         +0.652 [+0.31,+0.86]    q=0.00016  stable 0.86
+     Vmax_MRP2_BMG          +0.430 [-0.02,+0.72]    q=0.051  stable 0.63
+     Km_MRP2                +0.407 [-0.03,+0.73]    q=0.075  stable 0.69
+
+PRCC -> gilbert_BLU_gradient_PV_PP   (n=55, dummy threshold 0.436)
+   * Vmax_Uptake_1B1        +0.914 [+0.77,+0.97]    q=3.7e-13  stable 1.00
+   * UGT1A1FoldPVPP         -0.912 [-0.96,-0.78]    q=4.5e-13  stable 1.00
+   * Vmax_Uptake_1B3        +0.502 [+0.03,+0.78]    q=0.013  stable 0.65
+     OATP1B3FoldPVPP        +0.369 [-0.12,+0.72]    q=0.13  stable 0.63
+     Vmax_MRP3              -0.337 [-0.68,+0.15]    q=0.19  stable 0.71
+
+PRCC -> gilbert_serum_UCB_PP   (n=55, dummy threshold 0.549)
+   * Vmax_Uptake_1B1        -0.996 [-1.00,-0.98]    q=1.4e-33  stable 1.00
+   * Vmax_Uptake_1B3        -0.761 [-0.88,-0.35]    q=1.1e-06  stable 0.83
+     P_diff                 -0.471 [-0.74,+0.11]    q=0.025  stable 0.77
+     Vmax_MRP3_BDG          +0.330 [-0.20,+0.65]    q=0.21  stable 0.91
+     Vmax_UGT_step2         +0.261 [-0.39,+0.63]    q=0.41  stable 0.94
+
+PRCC -> gilbert_serum_UCB_PV   (n=55, dummy threshold 0.589)
+   * Vmax_Uptake_1B1        -0.996 [-1.00,-0.98]    q=1.2e-33  stable 1.00
+   * Vmax_Uptake_1B3        -0.783 [-0.90,-0.36]    q=2.7e-07  stable 0.82
+     P_diff                 -0.436 [-0.72,+0.15]    q=0.046  stable 0.86
+     Vmax_MRP3_BDG          +0.344 [-0.18,+0.66]    q=0.18  stable 0.93
+     Km_UGT_step2           +0.236 [-0.33,+0.65]    q=0.49  stable 0.94
+
+=== stop rule ===
+  NOT met: 174 failing output x parameter checks over 20 outputs; lowest stability 0.485
+    healthy_serum_ucb_mean ~ P_diff: stability 0.768
+    healthy_serum_ucb_mean ~ P_diff: ci 0.387
+    healthy_serum_ucb_mean ~ Vmax_Uptake_1B3: stability 0.807
+    healthy_serum_ucb_mean ~ Vmax_Uptake_1B3: ci 0.268
+    healthy_bmg_frac_inst_pct ~ Km_UGT_step2: ci 0.153
+    healthy_bmg_frac_inst_pct ~ Km_MRP3_BDG: stability 0.892
+    healthy_bmg_frac_inst_pct ~ P_diff: stability 0.899
+    healthy_bmg_frac_inst_pct ~ MRP3FoldPVPP: stability 0.848
+    healthy_ucb_bile_frac_inst_pct ~ Vmax_UGT_step2: stability 0.723
+    healthy_ucb_bile_frac_inst_pct ~ Vmax_UGT_step2: ci 0.373
+
+robustness: 944/960 classifications identical with the projected score; largest PRCC change 1.37
+not monotone (check the scatter plot before trusting the PRCC): healthy_serum_ucb_mean ~ Vmax_Uptake_1B3; healthy_serum_UCB_PP ~ Vmax_Uptake_1B3; healthy_serum_UCB_PV ~ Vmax_Uptake_1B3; gilbert_serum_UCB_PP ~ Vmax_Uptake_1B3
+spatial (healthy): pericentral > periportal conjugate in 56/57 samples; PV/PP gradient 0.982-3.08
+spatial (gilbert): pericentral > periportal conjugate in 53/55 samples; PV/PP gradient 0.845-2.9
+structural (healthy): highest hepatocyte BMG share 86.6% (run 9; measured > 90%)
+structural (gilbert): highest hepatocyte BMG share 95.8% (run 9; measured > 90%)
+
+interaction checks (POST-HOC, not pre-registered): 1/20 outputs flagged
+  healthy_serum_ucb_mean         R2 main 0.99 -> with top-5 pairs 0.992  (p=0.812)  biggest pair Vmax_Uptake_1B1 x P_diff +0.000532
+  healthy_bmg_frac_inst_pct      R2 main 0.948 -> with top-5 pairs 0.976  (p=0.0184)  biggest pair Km_MRP2_BMG x MRP3FoldPVPP +0.00962
+  healthy_ucb_bile_frac_inst_pct R2 main 0.826 -> with top-5 pairs 0.922  (p=0.011)  biggest pair Km_MRP3 x UGT1A1FoldPVPP +0.0219   <-- FLAG
+      Vmax_MRP3 effect +0.87 when Km_MRP3 low vs +0.38 when high (p=0.0021)
+      Km_MRP3 effect -0.15 when Vmax_MRP3 low vs -0.91 when high (p=9e-06)
+  healthy_systemic_CB_uM         R2 main 0.869 -> with top-5 pairs 0.918  (p=0.204)  biggest pair Vmax_MRP3 x Vmax_UGT_step2 +0.0115
+  healthy_cell_bmg_pct           R2 main 0.958 -> with top-5 pairs 0.967  (p=0.741)  biggest pair koff_BDG x Vmax_MRP2 +0.00353
+  healthy_BLC_PP_mean_uM         R2 main 0.873 -> with top-5 pairs 0.922  (p=0.174)  biggest pair koff_BDG x koff_BMG +0.0177
+  healthy_BLC_PV_mean_uM         R2 main 0.927 -> with top-5 pairs 0.944  (p=0.663)  biggest pair koff_BDG x koff_BMG +0.00877
+  healthy_BLC_gradient_PV_PP     R2 main 0.836 -> with top-5 pairs 0.897  (p=0.211)  biggest pair Vmax_MRP3_BDG x Vmax_MRP2 +0.0307
+  healthy_BLU_gradient_PV_PP     R2 main 0.929 -> with top-5 pairs 0.942  (p=0.831)  biggest pair Vmax_Uptake_1B3 x OATP1B3FoldPVPP +0.004
+  healthy_serum_UCB_PP           R2 main 0.99 -> with top-5 pairs 0.992  (p=0.787)  biggest pair Vmax_Uptake_1B1 x P_diff +0.000714
+  healthy_serum_UCB_PV           R2 main 0.991 -> with top-5 pairs 0.992  (p=0.895)  biggest pair Vmax_Uptake_1B1 x P_diff +0.000548
+  gilbert_serum_ucb_mean         R2 main 0.993 -> with top-5 pairs 0.994  (p=0.919)  biggest pair Vmax_Uptake_1B1 x P_diff +0.00063
+  gilbert_bmg_frac_inst_pct      R2 main 0.944 -> with top-5 pairs 0.975  (p=0.0188)  biggest pair Km_MRP2_BMG x MRP3FoldPVPP +0.0102
+  gilbert_cell_bmg_pct           R2 main 0.959 -> with top-5 pairs 0.968  (p=0.779)  biggest pair Km_MRP2 x Vmax_UGT_step2 +0.00375
+  gilbert_BLC_PP_mean_uM         R2 main 0.833 -> with top-5 pairs 0.892  (p=0.31)  biggest pair koff_BMG x koff_BDG +0.0159
+  gilbert_BLC_PV_mean_uM         R2 main 0.842 -> with top-5 pairs 0.899  (p=0.292)  biggest pair koff_BDG x Vmax_MRP2 +0.0136
+  gilbert_BLC_gradient_PV_PP     R2 main 0.822 -> with top-5 pairs 0.905  (p=0.083)  biggest pair MRP3FoldPVPP x Vmax_MRP2_BMG +0.0279
+  gilbert_BLU_gradient_PV_PP     R2 main 0.921 -> with top-5 pairs 0.932  (p=0.933)  biggest pair Vmax_Uptake_1B3 x OATP1B3FoldPVPP +0.0045
+  gilbert_serum_UCB_PP           R2 main 0.992 -> with top-5 pairs 0.993  (p=0.925)  biggest pair Vmax_Uptake_1B1 x P_diff +0.000614
+  gilbert_serum_UCB_PV           R2 main 0.992 -> with top-5 pairs 0.994  (p=0.63)  biggest pair Vmax_Uptake_1B1 x Km_UGT_step2 +0.000913
+
+seed-replicate noise (SD across seeds / SD across the sweep):
+  healthy  serum_ucb_mean             sd 0.0004786  cv 0.00725%  noise share 0.114%
+  healthy  bmg_frac_inst_pct          sd 0  cv 0%  noise share 0%
+  healthy  ucb_bile_frac_inst_pct     sd 0  cv 0%  noise share 0%
+  healthy  systemic_CB_uM             sd 0.0001619  cv 0.102%  noise share 0.0474%
+  healthy  BLC_gradient_PV_PP         sd 0.002472  cv 0.146%  noise share 0.567%
+  healthy  BLU_gradient_PV_PP         sd 0.0001924  cv 0.0223%  noise share 0.551%
+  healthy  BLC_PP_mean_uM             sd 0.0008372  cv 0.0313%  noise share 0.0134%
+  healthy  BLC_PV_mean_uM             sd 0.005745  cv 0.126%  noise share 0.0736%
+  healthy  serum_UCB_PP               sd 0.0004567  cv 0.00681%  noise share 0.109%
+  healthy  serum_UCB_PV               sd 0.001212  cv 0.0187%  noise share 0.287%
+  healthy  cell_bmg_pct               sd 0  cv 0%  noise share 0%
+  gilbert  serum_ucb_mean             sd 0.0004775  cv 0.00243%  noise share 0.104%
+  gilbert  bmg_frac_inst_pct          sd 0.004472  cv 0.0122%  noise share 0.0242%
+  gilbert  BLC_gradient_PV_PP         sd 0.002484  cv 0.157%  noise share 0.579%
+  gilbert  BLU_gradient_PV_PP         sd 7.071e-05  cv 0.00746%  noise share 0.433%
+  gilbert  BLC_PP_mean_uM             sd 0.001073  cv 0.0382%  noise share 0.022%
+  gilbert  BLC_PV_mean_uM             sd 0.006575  cv 0.148%  noise share 0.117%
+  gilbert  serum_UCB_PP               sd 0.000305  cv 0.00155%  noise share 0.0662%
+  gilbert  serum_UCB_PV               sd 0.001101  cv 0.00565%  noise share 0.239%
+  gilbert  cell_bmg_pct               sd 0  cv 0%  noise share 0%
+
+12 parameter sets satisfy ALL targets
+
+wrote cc3d_lhs_results.csv, cc3d_lhs_prcc.csv, cc3d_lhs_pilot.csv, cc3d_lhs_replicates.csv, cc3d_lhs_priors.csv, cc3d_lhs_interactions.csv, cc3d_lhs_summary.json, cc3d_lhs_plan.json

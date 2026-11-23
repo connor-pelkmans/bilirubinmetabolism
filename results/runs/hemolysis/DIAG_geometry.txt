@@ -1,0 +1,39 @@
+=== NETWORK GEOMETRY DIAGNOSTIC ===
+STEPPABLE VERSION: v41-sinsize-echo
+If this version string is NOT what you expect, CC3D is running
+a CACHED/OLD copy of BilirubinLobuleSteppables.py -- the file you
+edited is NOT the one being executed. Check the path in the error
+traceback and replace THAT file.
+
+lattice: 800 x 800 x 2
+CV centre: (400.0,400.0)
+R_LOB_PX (hex corner radius): 375.0
+LOADED HEPsize=9.0px=18.0um  CVsize=75.0px  PTsize=25.0px  SINsize=4.0px=8.0um  px2um=2.0
+IMPLIED CORD = (R_LOB-CVr)/HEP = 675um / 18.0um = 37.5 cells  (Pinto target ~38 at HEP=18um)
+nNode: 1711
+inlet (PT) ids: [1639, 1640, 1641, 1642, 1643, 1644]
+outlet (CV) ids: [0]
+
+--- PT NODE POSITIONS vs EXACT CORNERS ---
+  PT0 id=1639: pos=(775.0,400.0) r=375.0 corner_err=0.00px
+  PT1 id=1640: pos=(587.5,724.8) r=375.0 corner_err=0.00px
+  PT2 id=1641: pos=(212.5,724.8) r=375.0 corner_err=0.00px
+  PT3 id=1642: pos=(25.0,400.0) r=375.0 corner_err=0.00px
+  PT4 id=1643: pos=(212.5,75.2) r=375.0 corner_err=0.00px
+  PT5 id=1644: pos=(587.5,75.2) r=375.0 corner_err=0.00px
+
+--- OUTERMOST RING: distance to hexagon edge ---
+  outer nodes: 9
+  gap to edge: min=-0.0 mean=0.0 max=0.0 px
+  >>> OUTER RING ON HEX EDGE (deterministic v7 working) <<<
+
+--- FLOW (segments with v>0 get painted) ---
+  total edges: 1842
+  edges with v>0 (PAINTED): 1841
+  edges with v=0 (SKIPPED): 1
+  >>> zero-flow edges near outer region: 1
+  NOTE: painting now uses CONNECTIVITY (Adj), not flow, so ALL
+  1842 edges are painted regardless of flow. Zero-flow edges
+  still appear as sinusoids (they do diffusion, not advection).
+
+  velocity um/s: min=0.53 median=58.96 max=597.17

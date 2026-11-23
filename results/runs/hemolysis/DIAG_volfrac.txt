@@ -1,0 +1,30 @@
+=== VOLUME FRACTION DIAGNOSTIC (post-CPM equilibration) ===
+Lattice z-depth: 2 layers  |  px2um: 2.0 um/px
+
+--- RAW PIXEL COUNTS (2-D, per z-layer) ---
+  SIN  pixels :     116797  (1841 cells, mean 63.4 px/cell)
+  HEP  pixels :     251744  (3158 cells, mean 79.7 px/cell = 319 um² ~ 20.1 um diam)
+  CV   pixels :       2221
+  PT   pixels :       1751  (all 6 nodes)
+  WALL pixels :     267460
+
+--- AREA DECOMPOSITION ---
+  Hex area (analytic) :     365354 px²  = 1.4614 mm²
+  Parenchyma (excl CV+PT):     361382 px²  = 1.4455 mm²
+  SIN + HEP counted   :     368541 px²  (100.9% of hex)
+
+--- VOLUME FRACTIONS (excl CV + PT) ---
+  eta_sin  (your model) : 0.3232  (32.32%)
+  eta_hep  (your model) : 0.6966  (69.66%)
+  residual (medium gaps): -0.0198  (-1.98%)
+
+--- COMPARISON TARGETS ---
+  eta_sin  Pinto 2024 void ratio : 0.1430  (14.30%)
+  eta_sin  Fu 2018               : 0.1290  (12.90%)
+  eta_sin  literature range      : 0.10 – 0.15
+  eta_hep  Fu 2018               : 0.8710  (87.10%)
+
+--- HARMONIZATION STATUS ---
+  eta_sin / Pinto target : 2.260x  (NEEDS ATTENTION)
+  eta_hep / Fu target    : 0.800x  (NEEDS ATTENTION)
+  residual medium        : -2.0%  (OK (<5%))

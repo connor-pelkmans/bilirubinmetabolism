@@ -1,0 +1,27 @@
+=== PORTAL-TO-CENTRAL TRANSIT TIME DIAGNOSTIC ===
+Flow-path residence time (PT inlet -> CV outlet),
+traced along the max-flow direction. This is the
+substrate-delivery metric relevant to twin coupling,
+not the per-segment velocity tail.
+
+PT inlets traced: 6  (reached CV: 6)
+
+--- TRANSIT TIME (s) ---
+  min    : 4.824
+  median : 6.154
+  mean   : 5.923
+  max    : 7.137
+
+--- PATH LENGTH (um) ---
+  min    : 835
+  median : 1010
+  max    : 1154
+  mean hops/path: 31.8
+
+--- REFERENCE ---
+  Human sinusoid transit  : ~1-3 s (Wisse 1985)
+  Fu 2018 (mouse, 200um)   : ~1 s
+
+  mean transit 5.92 s -> OUTSIDE human 1-3 s -- check scale/velocity
+  path-averaged effective velocity: 168 um/s
+  (compare median per-segment velocity from DIAG_geometry)

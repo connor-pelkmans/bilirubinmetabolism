@@ -1,0 +1,102 @@
+<CompuCell3D Revision="20260214" Version="4.8.0">
+
+   <!--
+   BilirubinLobule.xml - Contact energies from Fu et al. 2018 S1 Text:
+   J(HEP,Medium)=2, J(HEP,HEP)=2, J(HEP,SIN)=16, J(Medium,Medium)=10
+   J(HEP,Medium)=J(HEP,HEP)=2 << J(Medium,Medium)=10 drives complete gap filling.
+   lambdaVolume=20, lambdaSurface=25, T=5. SIN Frozen.
+   -->
+
+   <Metadata>
+      <NumberOfProcessors>1</NumberOfProcessors>
+      <DebugOutputFrequency>100</DebugOutputFrequency>
+      <MCSConversionFactor DisplayName="millisecond" Units="msec">1000</MCSConversionFactor>
+      <VoxelConversionFactor DisplayName="micrometer" Units="um">2</VoxelConversionFactor>
+   </Metadata>
+
+   <Potts>
+      <Dimensions x="800" y="800" z="2"/>
+      <Steps>20000</Steps>
+      <Temperature>5.0</Temperature>
+      <NeighborOrder>2</NeighborOrder>
+      <Boundary_x>NoFlux</Boundary_x>
+      <Boundary_y>NoFlux</Boundary_y>
+      <Boundary_z>NoFlux</Boundary_z>
+   </Potts>
+
+   <Plugin Name="CellType">
+      <CellType TypeId="0" TypeName="Medium"/>
+      <CellType TypeId="1" TypeName="SIN"  Freeze=""/>
+      <CellType TypeId="2" TypeName="HEP"/>
+      <CellType TypeId="3" TypeName="CV"   Freeze=""/>
+      <CellType TypeId="4" TypeName="PT"   Freeze=""/>
+      <CellType TypeId="5" TypeName="WALL" Freeze=""/>
+   </Plugin>
+
+   <!--
+   Volume: lambdaVolume=20 (Fu exact). targetVolume set per-cell in steppable.
+   Using plain integers throughout - CC3D XML does not parse scientific notation.
+   -->
+   <!--
+   VolumeLocalFlex: uses cell.targetVolume and cell.lambdaVolume as set in Python
+   steppables. Unlike the standard Volume plugin, it does NOT reset per-cell values
+   from XML type defaults on each CPM step. This is essential for the two-phase
+   fill-then-lock approach: cells start hungry (tV=700, lV=20), then get locked
+   to their pocket volume (tV=cell.volume, lV=10000) permanently.
+   All volume parameters are set exclusively in LobuleSinusoidConstruction.start()
+   and LobuleHepatocyteConstruction.start()/step().
+   -->
+   <Plugin Name="VolumeLocalFlex"/>
+
+   <!-- Fu: lambdaSurface=25, targetSurface=6*aHep^2=600 (3D). 2D equivalent ~40px perimeter. -->
+   <!-- SurfaceLocalFlex: per-cell surface constraint, like VolumeLocalFlex.
+        All lambdaSurface=0 so this is a no-op for all cell types; included
+        for CC3D compatibility (some versions require a surface plugin). -->
+   <Plugin Name="SurfaceLocalFlex"/>
+
+   <!--
+   Sluka 2016 / CC3D guide contact energies (the WORKING values for gap filling).
+   J(HEP,Medium)=10 HIGH: a HEP pixel touching Medium is expensive, so HEP cells
+     grow to eliminate Medium contact -> they fill the interstitial gaps.
+   J(HEP,HEP)=5 LOW: hepatocytes pack tightly against each other.
+   J(HEP,SIN)=4 < J(HEP,HEP)=5: hepatocytes prefer to touch sinusoid walls over
+     touching each other, so they LINE the sinusoids cleanly instead of bulging
+     across thin segments to merge with a hepatocyte on the far side.
+   Previous values J(HEP,Medium)=J(HEP,HEP)=2 gave NO drive to fill gaps
+     (touching Medium cost the same as touching HEP) -> cells stayed as squares.
+   SIN is Frozen (CellType plugin) so its painted geometry is locked; SIN contact
+     energies only matter for how HEP/Medium arrange around the fixed sinusoids.
+   -->
+   <Plugin Name="Contact">
+      <Energy Type1="Medium" Type2="Medium">10</Energy>
+      <Energy Type1="Medium" Type2="SIN">10</Energy>
+      <Energy Type1="Medium" Type2="HEP">10</Energy>
+      <Energy Type1="Medium" Type2="CV">10</Energy>
+      <Energy Type1="Medium" Type2="PT">10</Energy>
+      <Energy Type1="Medium" Type2="WALL">10</Energy>
+
+      <Energy Type1="SIN"  Type2="SIN">5</Energy>
+      <Energy Type1="SIN"  Type2="HEP">4</Energy>
+      <Energy Type1="SIN"  Type2="CV">5</Energy>
+      <Energy Type1="SIN"  Type2="PT">5</Energy>
+      <Energy Type1="SIN"  Type2="WALL">10</Energy>
+
+      <Energy Type1="HEP"  Type2="HEP">5</Energy>
+      <Energy Type1="HEP"  Type2="CV">10</Energy>
+      <Energy Type1="HEP"  Type2="PT">10</Energy>
+      <Energy Type1="HEP"  Type2="WALL">100</Energy>
+
+      <Energy Type1="CV"   Type2="CV">5</Energy>
+      <Energy Type1="CV"   Type2="PT">10</Energy>
+      <Energy Type1="CV"   Type2="WALL">10</Energy>
+      <Energy Type1="PT"   Type2="PT">5</Energy>
+      <Energy Type1="PT"   Type2="WALL">10</Energy>
+      <Energy Type1="WALL" Type2="WALL">5</Energy>
+      <NeighborOrder>1</NeighborOrder>
+   </Plugin>
+
+   <Plugin Name="CenterOfMass"/>
+   <Plugin Name="NeighborTracker"/>
+   <Plugin Name="PixelTracker"/>
+
+</CompuCell3D>
