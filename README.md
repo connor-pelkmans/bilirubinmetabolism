@@ -17,6 +17,7 @@ healthy, genetic (Gilbert's syndrome, Crigler-Najjar type II) and drug-induced
 | `model/` | The L1 kinetic model (SBML) and the L2 lobule simulation (CompuCell3D) |
 | `model/geometry/` | Sinusoid network and hepatocyte seeding inputs, plus the scripts that generate them |
 | `sweep/` | Latin-hypercube sensitivity sweep: design, runner, analysis and the pre-registered plan |
+| `studio/` | Bilirubin Studio, the application that queues and runs the sweep and enforces the stop rule |
 | `results/batch1/` | Outputs of the batch 1 sweep analysis (15 Nov 2026) |
 | `results/runs/` | Diagnostics from the matched September 2026 validation runs |
 | `results/figures/` | Analysis figures: the lobule in 2D, the MRP3 ledger diagnosis, Gilbert's variability, the bile reparameterisation, clinical stratification |
@@ -26,7 +27,8 @@ healthy, genetic (Gilbert's syndrome, Crigler-Najjar type II) and drug-induced
 | `docs/analysis/` | Index of the analysis reports, with headline numbers and known issues |
 
 Generated per-run dumps, `_before_*` working backups and the packaged Bilirubin Studio
-executable are deliberately not tracked here. See `.gitignore`.
+executable are deliberately not tracked here; the Studio source is, so the executable
+can be rebuilt. See `.gitignore`.
 
 ---
 
