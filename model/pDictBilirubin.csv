@@ -19,7 +19,7 @@ thrTurnOffVessel,1e-6,pL/s,volumetric flow threshold below which a segment is ig
 # Bilirubin
 BilirubinInflowConc,6.8048,uM,NORMAL baseline plasma UCB = ODE steady state for BRP 263 mg/day
 FuAlbumin,0.0011,fraction,"Plasma unbound fraction of UCB, applied at the CC3D-SBML boundary"
-ReupSupplyDamp,0.2,fraction,"DEPRECATED and unused. Was the damping on the lagged reuptake supply cap; superseded by the supply-consistent pre-step demand (_reup_deliverable), which needs no tuning constant. Kept so older sweep plans still parse"
+ReupSupplyDamp,0.2,fraction,"Damping on the reuptake supply cap. 0 disables the cap; 1 is undamped and oscillates. Insensitive between 0.05 and 0.5"
 KDiffusionSIN,0.01,1/s,SIN-SIN passive UCB diffusion rate constant (Sluka 2016 k_PD_S2S)
 # SBML compartment volumes (must match Bilirubin_Metabolism_V2.xml)
 SBMLPlasmaVol,6.8e-12,L,SBML Plasma compartment volume
