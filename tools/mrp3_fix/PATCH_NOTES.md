@@ -46,7 +46,8 @@ dropped.
 | A — book `_cum_cb_return_failed` in `_hep_out` | 2.22 % | **−8.9 %** |
 | B — claw back from the ligandin-bound pools too | 2.43 % | +15.2 % |
 | C — B plus carry the remainder forward | 2.17 % | **−8.8 %** |
-| **D — cap reuptake before the SBML step** | **0.0000 %** | **0.0000 %** |
+| D — cap reuptake before the step, undamped | 0.23 % | 1.39 % |
+| **D — cap reuptake before the step, damped** | **−0.02 %** | **0.20–0.27 %** |
 
 A and C shrink the positive tail but overshoot into a negative one: booking the
 shortfall as removed asserts a removal that never happened. B barely helps,
@@ -61,8 +62,7 @@ reuptake Vmax by the fraction serum could actually supply on the previous step:
 
 ```python
 # in the per-cell loop, before timestep_sbml()
-_rf = getattr(self, '_reup_realized_frac', 1.0)       # from the previous step
-_rf = min(1.0, max(0.0, _rf))
+_rf = min(1.0, max(0.0, getattr(self, '_reup_realized_frac', 1.0)))
 m['Vmax_Reuptake_BMG'] = _VMAX_REUP_BMG0 * _rf
 m['Vmax_Reuptake_BDG'] = _VMAX_REUP_BDG0 * _rf
 ```
@@ -72,16 +72,46 @@ and record the realised fraction once per coupling step, where
 
 ```python
 _dem = _reup_applied + _reup_unmet
-self._reup_realized_frac = (_reup_applied / _dem) if _dem > 0.0 else 1.0
+_rf_new = (_reup_applied / _dem) if _dem > 0.0 else 1.0
+_rf_old = getattr(self, '_reup_realized_frac', 1.0)
+self._reup_realized_frac = _rf_old + REUP_DAMP * (_rf_new - _rf_old)   # REUP_DAMP = 0.2
 ```
+
+**The damping is not optional.** Without it the loop is a lagged negative feedback
+with unit gain and it oscillates: capping Vmax cuts demand, which sends the realised
+fraction to 1, which restores Vmax, which sends it back to 0. In the reproduction the
+realised fraction flipped between 0.000 and 1.000 on every single step, a period-2
+limit cycle, and the worst-case ledger error stayed at 1.39 %. Any damping factor
+between 0.05 and 0.5 removes the oscillation completely; 0.2 settles quickly and
+leaves a worst case of 0.25 %.
 
 The claw-back block at 4261-4291 then becomes dead code and should be removed,
 along with `_cum_cb_return_failed`. Keep `_cum_cb_reup_unmet` as a diagnostic: it
 should fall to ~0 once the cap is applied up front.
 
-This is a one-step-lagged cap, so it is not exact on the step where serum
-availability changes abruptly. If `cb_return_failed_pct` does not fall below
-0.01 % in a fast-MRP3 test run, iterate the cap twice per coupling step.
+This is a one-step-lagged cap, so it is not exact. A residual of roughly 0.2 %
+remains in the reproduction even when damped, from the lag itself and from ordinary
+time discretisation. That is about 60× better than the 15 % the current code reaches
+in the fast-MRP3 corner, and comfortably inside the 5 % validity rule, but it is not
+zero — do not describe it as exact.
+
+## What has NOT been verified
+
+Be clear about the limits of the evidence above:
+
+- **The reproduction is not the model.** It matches the real behaviour on sign,
+  scaling (ρ = +0.98 against +0.84/+0.89), magnitude and roughly the failure rate,
+  which is strong circumstantial evidence that this is the same mechanism. It is not
+  proof. The leak in CompuCell3D has not been observed directly.
+- **The patch has never been executed.** `_reup_realized_frac`, `_VMAX_REUP_BMG0` and
+  `REUP_DAMP` do not exist yet; the insertion points were inferred by reading the file.
+- **The reproduction is one hepatocyte.** The lobule has 3,158, each with its own
+  serum neighbours and its own realised fraction. Per-cell damping may behave
+  differently from the single-cell case, particularly where cells share a serum cell.
+- **Serum supply was a fixed cap.** In the lobule it varies with flow and with what
+  neighbouring hepatocytes have already taken.
+- **The claim that the fix does not change the physics is untested.** Step 2 of the
+  verification below is what would establish it.
 
 ## How to verify
 
