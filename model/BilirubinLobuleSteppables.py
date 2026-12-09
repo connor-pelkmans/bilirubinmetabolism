@@ -134,6 +134,17 @@ MCS2MIN  = MCS2SEC / 60.0
 # Bilirubin
 BILU_INFLOW  = float(P['BilirubinInflowConc'])    # 6.8048 uM total UCB at portal (normal baseline)
 FU_ALBUMIN   = float(P['FuAlbumin'])              # 0.0011 free fraction (Weisiger 2001)
+# ---- REUPTAKE SUPPLY CAP ------------------------------------------------
+# Conjugate reuptake is limited by what the adjacent serum can actually supply.
+# The SBML cannot see that limit, so without a cap it credits the hepatocyte with
+# the full demand and the shortfall is clawed back afterwards -- after every other
+# flux that step has already been computed from the inflated pool. Capping the
+# reuptake Vmax BEFORE the step removes the mismatch at source.
+# The cap is a lagged feedback (this step's scaling sets next step's measurement)
+# and is damped; undamped it oscillates full-on/full-off every step. Insensitive
+# between 0.05 and 0.5. See tools/mrp3_fix/PATCH_NOTES.md.
+REUP_DAMP = float(P.get('ReupSupplyDamp', 0.2))
+
 # ---- V9: PLASMA FREE FRACTION OF CONJUGATED BILIRUBIN -----------------------
 FU_CB        = float(P.get('FuConjugated', 0.007))
 
@@ -3758,6 +3769,15 @@ class BilirubinTransport(SteppableBasePy):
                     self._spd_batch_setup(_mh[0])
                     _bx = self._spd_bx; _sx = self._spd_sx
             m = _mh[0]
+            # ---- REUPTAKE SUPPLY CAP: apply BEFORE the SBML steps ---------
+            # Base Vmax captured once; nothing else writes these parameters.
+            if getattr(self, '_reup_vb0', None) is None:
+                self._reup_vb0 = m['Vmax_Reuptake_BMG']
+                self._reup_vd0 = m['Vmax_Reuptake_BDG']
+            _rf = cell.dict.get('reup_rf', 1.0)
+            if _rf != 1.0:
+                m['Vmax_Reuptake_BMG'] = self._reup_vb0 * _rf
+                m['Vmax_Reuptake_BDG'] = self._reup_vd0 * _rf
             if _atv_amt is not None:
                 m['Atazanavir_Free'] = _atv_amt
 
@@ -4257,6 +4277,32 @@ class BilirubinTransport(SteppableBasePy):
             _ad['would_be_zeroed']   = int(_take_hardcap >= _have > 0.0)
         self._cum_cb_reuptake   = getattr(self, '_cum_cb_reuptake', 0.0) + _reup_applied
         self._cum_cb_reup_unmet = getattr(self, '_cum_cb_reup_unmet', 0.0) + _reup_unmet
+
+        # ---- REUPTAKE SUPPLY CAP: update each hepatocyte's scaling ---------
+        # realised = (demand - shortfall) / demand, measured under the scaling
+        # already in force, then damped. The claw-back below is kept as a safety
+        # net; with the cap applied its magnitude collapses toward zero.
+        _dem_by_hep = {}
+        for _dm_map in (_dem_hep_b, _dem_hep_d):
+            for _sid, _shares in _dm_map.items():
+                for _hid, _q in _shares:
+                    _dem_by_hep[_hid] = _dem_by_hep.get(_hid, 0.0) + _q
+        for _hid, _dh in _dem_by_hep.items():
+            _hc = _hep_ref.get(_hid)
+            if _hc is None:
+                continue
+            _sfd = _unmet_hep.get(_hid)
+            _uh = (_sfd['BMG_Unbound'] + _sfd['BDG']) if _sfd else 0.0
+            if _dh > 0.0:
+                _realised = (_dh - max(0.0, _uh)) / _dh
+                if _realised < 0.0:
+                    _realised = 0.0
+                elif _realised > 1.0:
+                    _realised = 1.0
+            else:
+                _realised = 1.0
+            _rf_old = _hc.dict.get('reup_rf', 1.0)
+            _hc.dict['reup_rf'] = _rf_old + REUP_DAMP * (_realised - _rf_old)
 
         # ---- V5: RETURN THE UNMET REUPTAKE TO THE HEPATOCYTE ---------------
         _ret_b = 0.0; _ret_d = 0.0; _ret_fail = 0.0
