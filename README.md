@@ -19,8 +19,11 @@ healthy, genetic (Gilbert's syndrome, Crigler-Najjar type II) and drug-induced
 | `sweep/` | Latin-hypercube sensitivity sweep: design, runner, analysis and the pre-registered plan |
 | `results/batch1/` | Outputs of the batch 1 sweep analysis (15 Nov 2026) |
 | `results/runs/` | Diagnostics from the matched September 2026 validation runs |
+| `results/figures/` | Analysis figures: the lobule in 2D, the MRP3 ledger diagnosis, Gilbert's variability, the bile reparameterisation, clinical stratification |
 | `docs/` | Equation reference, provenance notes, validation targets, literature review, session handoffs |
 | `tools/` | CPU pinning helper and convenience batch files |
+| `tools/mrp3_fix/` | Diagnosis and patch for the conjugate-ledger leak, with the libRoadRunner reproduction scripts |
+| `docs/analysis/` | Index of the analysis reports, with headline numbers and known issues |
 
 Generated per-run dumps, `_before_*` working backups and the packaged Bilirubin Studio
 executable are deliberately not tracked here. See `.gitignore`.
@@ -138,6 +141,24 @@ hoc and is exploratory; four amendments dated 7 Nov 2026 are recorded in the pla
 be reported as deviations.
 
 ---
+
+## Known issues
+
+Three things to resolve before the final combined analysis. All three are
+documented in `docs/analysis/README.md`, with the first in full detail in
+`tools/mrp3_fix/PATCH_NOTES.md`.
+
+1. **The conjugate ledger leaks.** `hep_cb_balance_pct` is a one-sided bias that
+   scales with MRP3 turnover, not a per-run failure. It comes from clawing back
+   unmet serum reuptake after the SBML step has already credited it. Capping the
+   reuptake before the step closes the ledger exactly. This changes which runs
+   are valid, so apply it before re-running the analysis.
+2. **The Gilbert's arm cannot vary.** `GilbertsUGTFraction`, `BilirubinProductionRate`
+   and `FuAlbumin` are all fixed, and serum bilirubin is buffered against
+   everything the sweep does vary.
+3. **The bile priors are sampled independently.** Four kinetic parameters whose
+   ratio is what matters, giving a 117-fold spread in a quantity the clinical
+   target pins to within a factor of 1.8.
 
 ## Provenance
 
