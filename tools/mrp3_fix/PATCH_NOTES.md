@@ -95,6 +95,41 @@ time discretisation. That is about 60× better than the 15 % the current code re
 in the fast-MRP3 corner, and comfortably inside the 5 % validity rule, but it is not
 zero — do not describe it as exact.
 
+## Why damping, and not a multiplicative update
+
+A multiplicative update (`rf <- rf * measured`) looks attractive on paper: it lands
+directly on `supply/D`, the scaling that makes demand equal supply, in one step and
+with no tuning constant. It also leaves far less unmet demand (5% against 64%).
+
+It is nonetheless the worse choice, because unmet demand is not an error. The cell
+genuinely wants more conjugate than the blood beside it holds; a faithful reference
+shows the same shortfall.
+
+Tested against that reference -- serum as a finite pool that depletes *within* the
+coupling step, so uptake self-limits as substrate runs out, as in a real sinusoid:
+
+| Rule | reuptake flux vs reference | hepatocyte pool vs reference |
+|---|---|---|
+| `rf <- rf + 0.2*(measured - rf)` | 0.00 % | **+/-2.4 %** |
+| `rf <- rf * measured` | 0.00 % | +/-4.5 % |
+
+Both move the same total mass, since serum supply is the binding constraint either
+way. They differ in the cell's internal trajectory. In reality uptake is fast while
+serum conjugate is high and slows as the blood is drawn down; damping keeps Vmax high
+and lets the supply cap do the limiting, which reproduces that profile. The
+multiplicative rule throttles Vmax uniformly across the step, so uptake is too slow
+early and the trajectory is wrong even though the total is right.
+
+`biology.py` and `update_rule.py` run this comparison.
+
+### The more accurate option, if runtime allows
+
+The reference itself is the faithful representation: sub-step the coupling interval
+with a depletable serum pool. That removes the ~2.4 % residual entirely. At 25
+sub-steps it is far too slow for 3,158 cells over 15,000 MCS, but most of the
+depletion curve is likely captured by 3-5 sub-steps. Worth measuring against the
+runtime cost before settling for the pre-scaled cap.
+
 ## What has NOT been verified
 
 Be clear about the limits of the evidence above:
