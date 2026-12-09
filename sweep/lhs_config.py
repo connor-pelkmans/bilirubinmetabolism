@@ -88,6 +88,18 @@ DIAGNOSTIC_ONLY = ["cell_bmg_pct", "serum_bmg_pct", "bile_bdg_bmg_ratio",
 
 # A run is DISCARDED (not counted as a failure of the parameters) if these fail.
 VALIDITY = {"max_abs_balance_pct": 5.0,   # mass ledgers must close to this %
+            # AMENDMENT 5 (2026-12-08). max_abs_balance_pct normalises the ledger
+            # residual by GROSS conjugate throughput, which includes the
+            # MRP3-efflux -> reuptake futile cycle. Where that cycle is large the
+            # same residual is a much bigger error on NET clearance, by a factor
+            # 1/(1 - reflux_frac). Measured across batch 1 that factor runs from
+            # 1.4x to 19.5x, so a run can sit at 2% gross and 20%+ net and still
+            # pass. rec_closure is the net-normalised measure and was already
+            # computed every run -- it simply was not checked. Sampled batch-1
+            # runs score 0.955-0.985, so this rejects nothing retrospectively; it
+            # guards batch 2 and the atazanavir arm, where OATP inhibition raises
+            # the reflux fraction and with it the amplification.
+            "min_rec_closure": 0.90,      # net clearance budget must close to this
             "max_bad_reactions": 0,
             "require_rows": 50}           # diag file must have at least this many rows
 

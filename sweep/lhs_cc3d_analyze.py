@@ -198,6 +198,15 @@ def valid(acc, nrows, need=None):
     for k in ("ucb_balance_pct", "cb_balance_pct", "hep_cb_balance_pct"):
         if k in acc and abs(acc[k]) > lim:
             return f"{k}={acc[k]:.2f}% (>{lim}%)"
+    # AMENDMENT 5: net-normalised closure. The checks above divide the ledger
+    # residual by gross throughput; rec_closure divides the net clearance budget
+    # by bilirubin production, so it catches a run whose futile cycle is large
+    # enough to mask the residual. See VALIDITY in lhs_config.py.
+    rc_lim = C.VALIDITY.get("min_rec_closure")
+    if rc_lim is not None and "rec_closure" in acc:
+        rc = acc["rec_closure"]
+        if np.isfinite(rc) and rc < rc_lim:
+            return f"rec_closure={rc:.3f} (<{rc_lim})"
     return None
 
 
