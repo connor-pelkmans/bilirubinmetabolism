@@ -122,13 +122,33 @@ early and the trajectory is wrong even though the total is right.
 
 `biology.py` and `update_rule.py` run this comparison.
 
-### The more accurate option, if runtime allows
+### Sub-stepping is not worth pursuing
 
-The reference itself is the faithful representation: sub-step the coupling interval
-with a depletable serum pool. That removes the ~2.4 % residual entirely. At 25
-sub-steps it is far too slow for 3,158 cells over 15,000 MCS, but most of the
-depletion curve is likely captured by 3-5 sub-steps. Worth measuring against the
-runtime cost before settling for the pre-scaled cap.
+The obvious alternative is to sub-step the coupling interval with a depletable serum
+pool rather than pre-scaling Vmax. Measured against a converged reference, it loses
+on both axes:
+
+| Variant | pool error (median / max) | relative cost |
+|---|---|---|
+| **damped cap** | **-0.35 % / 0.39 %** | **1.0x** |
+| 1 sub-step | +99 % | 0.9x |
+| 2 sub-steps | +48 % | 4.4x |
+| 3 sub-steps | +31 % | 5.7x |
+| 5 sub-steps | +18 % | 8.2x |
+| 10 sub-steps | +7.5 % | 14.4x |
+
+Convergence is roughly 1/n, so ten sub-steps is still 7.5 % off at fourteen times the
+cost. The damped cap is twenty times more accurate and the cheapest option tested.
+
+Caveat: this sub-stepping is a crude explicit depletion scheme, which is why it is
+first-order. A properly implicit scheme would converge faster. It would have to beat
+0.4 % at under 1x cost to displace the damped cap.
+
+This also corrects the 2.4 % residual quoted earlier for the damped cap, which was
+measured against a 25-sub-step reference that was itself several percent from
+convergence. Against a better-converged reference the figure is 0.4 %.
+
+`nsub.py` runs this comparison.
 
 ## What has NOT been verified
 
