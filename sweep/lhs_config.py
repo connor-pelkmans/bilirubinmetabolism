@@ -88,18 +88,30 @@ DIAGNOSTIC_ONLY = ["cell_bmg_pct", "serum_bmg_pct", "bile_bdg_bmg_ratio",
 
 # A run is DISCARDED (not counted as a failure of the parameters) if these fail.
 VALIDITY = {"max_abs_balance_pct": 5.0,   # mass ledgers must close to this %
-            # AMENDMENT 5 (2026-12-08). max_abs_balance_pct normalises the ledger
-            # residual by GROSS conjugate throughput, which includes the
-            # MRP3-efflux -> reuptake futile cycle. Where that cycle is large the
-            # same residual is a much bigger error on NET clearance, by a factor
-            # 1/(1 - reflux_frac). Measured across batch 1 that factor runs from
-            # 1.4x to 19.5x, so a run can sit at 2% gross and 20%+ net and still
-            # pass. rec_closure is the net-normalised measure and was already
-            # computed every run -- it simply was not checked. Sampled batch-1
-            # runs score 0.955-0.985, so this rejects nothing retrospectively; it
-            # guards batch 2 and the atazanavir arm, where OATP inhibition raises
-            # the reflux fraction and with it the amplification.
-            "min_rec_closure": 0.90,      # net clearance budget must close to this
+            # AMENDMENT (2026-12-09). max_abs_balance_pct normalises the ledger
+            # residual by GROSS conjugate throughput, which the MRP3-efflux ->
+            # reuptake futile cycle inflates. The same residual is then a much
+            # larger error on NET clearance, by 1/(1 - reflux_frac); measured
+            # across 45 batch-1 runs that amplification spans 1.4x to 19.5x
+            # (r = +0.986 between gross balance and net closure error).
+            #
+            # Threshold set to 0.80, NOT a tighter value, deliberately. Observed
+            # rec_closure over 45 completed runs: min 0.254, p10 0.805,
+            # median 0.968, max 0.985. Failure counts by threshold:
+            #     0.80 ->  3/45 (6.7%)   0.90 -> 7/45 (15.6%)   0.95 -> 11/45 (24.4%)
+            # Two of the three failures at 0.80 (healthy_0021, gilbert_0021)
+            # ALREADY breach the pre-registered max_abs_balance_pct of 5, so this
+            # adds exactly ONE new exclusion (gilbert_0041, net budget 29% off).
+            #
+            # It is kept loose on purpose. Exclusions rank monotonically by
+            # reflux_frac, which is driven by the MRP3 parameters, so a tight
+            # gate would remove high-MRP3-turnover runs preferentially and bias
+            # the PRCC sensitivity results against that very parameter. The same
+            # caution applies to max_abs_balance_pct itself (rho +0.84 with MRP3
+            # turnover). rec_closure should additionally be REPORTED and the
+            # analysis repeated with and without low-closure runs, rather than
+            # relied on as a silent filter.
+            "min_rec_closure": 0.80,      # net clearance budget must close to this
             "max_bad_reactions": 0,
             "require_rows": 50}           # diag file must have at least this many rows
 
