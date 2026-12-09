@@ -143,7 +143,41 @@ FU_ALBUMIN   = float(P['FuAlbumin'])              # 0.0011 free fraction (Weisig
 # The cap is a lagged feedback (this step's scaling sets next step's measurement)
 # and is damped; undamped it oscillates full-on/full-off every step. Insensitive
 # between 0.05 and 0.5. See tools/mrp3_fix/PATCH_NOTES.md.
-REUP_DAMP = float(P.get('ReupSupplyDamp', 0.2))
+REUP_DAMP = float(P.get('ReupSupplyDamp', 0.2))   # DEPRECATED (see below)
+
+
+def _reup_deliverable(dm, content, dep, v, dt, a_wash, cav):
+    """Mass [umol] this lumen can actually deliver against a demand of `dm`
+    umol over `dt`, given its content, what MRP3 put into it, its washout rate
+    and its interval-mean concentration.
+
+    This is the SAME continuous-delivery quadrature the settlement uses. The
+    point of having it here is that it is evaluated BEFORE the SBML step, so the
+    demand handed to the SBML is already deliverable. Previously the SBML
+    computed reuptake from the start-of-step lumen concentration, the settlement
+    discounted that demand for depletion/washout during the step, and the
+    difference was clawed back after the hepatocyte had already conjugated or
+    exported it -- which created mass (one-sided positive hep_cb_balance_pct,
+    rho +0.84 with MRP3 turnover)."""
+    if dm <= 0.0 or v <= 0.0:
+        return 0.0
+    kk = dm / (dt * cav * v) if (cav > 1e-30 and dt > 0.0) else 0.0
+    c0 = (content - dep) / v
+    if c0 < 0.0:
+        c0 = 0.0
+    ss = dep / (v * dt) if dt > 0.0 else 0.0
+    lam = kk + a_wash
+    if lam * dt < 1e-12:
+        integ = c0 * dt + 0.5 * ss * dt * dt
+    else:
+        cinf = ss / lam
+        integ = cinf * dt + (c0 - cinf) * (1.0 - _math.exp(-lam * dt)) / lam
+    tk = kk * integ * v
+    if tk < 0.0:
+        tk = 0.0
+    if tk > content:
+        tk = content
+    return tk
 
 # ---- V9: PLASMA FREE FRACTION OF CONJUGATED BILIRUBIN -----------------------
 FU_CB        = float(P.get('FuConjugated', 0.007))
@@ -3752,6 +3786,24 @@ class BilirubinTransport(SteppableBasePy):
         # serum residence time and the correction is inert.
         self._cb_saw = (_saw_a / _saw_i) if _saw_i > 1e-30 else 1.0
 
+        # ---- SUPPLY-CONSISTENT REUPTAKE: shared-pool bookkeeping -----------
+        # Total HEP contact area on each serum cell. A serum cell is touched by
+        # several hepatocytes and each was being fed the WHOLE local conjugate
+        # pool, so the pooled demand could exceed the content several-fold. Each
+        # hepatocyte is now given only its area share. Static once frozen.
+        _sin_hep_area = getattr(self, '_reup_sin_area', None)
+        if _sin_hep_area is None or not getattr(self, '_spd_frozen', False):
+            _sin_hep_area = {}
+            for _hid, _nbs in self._hep_nb_cache.items():
+                for _nbc, _nvc, _nac in _nbs:
+                    _sin_hep_area[_nbc.id] = _sin_hep_area.get(_nbc.id, 0.0) + _nac
+            self._reup_sin_area = _sin_hep_area
+        # MRP3 deposition is computed POST-step, so the source term in the
+        # availability estimate is the previous step's. That lag is a
+        # second-order term on an already second-order correction.
+        _dep_prev_b = getattr(self, '_reup_dep_prev_b', None) or {}
+        _dep_prev_d = getattr(self, '_reup_dep_prev_d', None) or {}
+
         # SPEEDUP-A3: per-HEP model handle cache (id -> (model, rr)); the rr
         # reference keeps the model alive. Same object cell.sbml.<name> returns.
         _mcache = getattr(self, '_spd_models', None)
@@ -3769,15 +3821,16 @@ class BilirubinTransport(SteppableBasePy):
                     self._spd_batch_setup(_mh[0])
                     _bx = self._spd_bx; _sx = self._spd_sx
             m = _mh[0]
-            # ---- REUPTAKE SUPPLY CAP: apply BEFORE the SBML steps ---------
-            # Base Vmax captured once; nothing else writes these parameters.
-            if getattr(self, '_reup_vb0', None) is None:
-                self._reup_vb0 = m['Vmax_Reuptake_BMG']
-                self._reup_vd0 = m['Vmax_Reuptake_BDG']
-            _rf = cell.dict.get('reup_rf', 1.0)
-            if _rf != 1.0:
-                m['Vmax_Reuptake_BMG'] = self._reup_vb0 * _rf
-                m['Vmax_Reuptake_BDG'] = self._reup_vd0 * _rf
+            # ---- SUPPLY-CONSISTENT REUPTAKE: restore the base Vmax --------
+            # Captured per cell (zonation does not touch Vmax_Reuptake today,
+            # but an LHS sweep or a future gradient could) and restored every
+            # step, because the scaling applied below is per-step.
+            if 'reup_vb0' not in cell.dict:
+                cell.dict['reup_vb0'] = m['Vmax_Reuptake_BMG']
+                cell.dict['reup_vd0'] = m['Vmax_Reuptake_BDG']
+            else:
+                m['Vmax_Reuptake_BMG'] = cell.dict['reup_vb0']
+                m['Vmax_Reuptake_BDG'] = cell.dict['reup_vd0']
             if _atv_amt is not None:
                 m['Atazanavir_Free'] = _atv_amt
 
@@ -3861,6 +3914,60 @@ class BilirubinTransport(SteppableBasePy):
              pre_mrp2_bdg  = self._rate(m, SBML_RATE_MRP2_BDG)
              pre_ucb_bile  = self._rate(m, SBML_RATE_UCB_BILE)
              pre_mrp2_bmg  = self._rate(m, SBML_RATE_MRP2_BMG)
+
+            # ---- SUPPLY-CONSISTENT REUPTAKE DEMAND ------------------------
+            # MM rate is linear in Vmax, so scaling Vmax by r scales the flux by
+            # exactly r. r is the fraction of this step's demand the adjacent
+            # lumen can actually deliver, from the quadrature above. The REALISED
+            # reuptake is therefore unchanged -- only the SBML's view of it
+            # becomes consistent, so nothing has to be clawed back.
+            _dm_b0 = max(0.0, pre_reup_bmg) * HEP_VOL_L * dt_min
+            _dm_d0 = max(0.0, pre_reup_bdg) * HEP_VOL_L * dt_min
+            _rb = 1.0
+            _rd = 1.0
+            if (_dm_b0 > 0.0 or _dm_d0 > 0.0) and total_area > 0.0:
+                _tkb = 0.0
+                _tkd = 0.0
+                for _nbq, _nvq, _naq in nb_sin:
+                    if _nvq <= 0.0:
+                        continue
+                    _wq = _naq / total_area          # this hep's own split
+                    _as = _sin_hep_area.get(_nbq.id, 0.0)
+                    _sh = (_naq / _as) if _as > 0.0 else 1.0   # its share of the pool
+                    _awq = getattr(self, '_sin_cell_Q', {}).get(_nbq.id, 0.0) / _nvq
+                    _cvq = _cbavg.get(_nbq.id)
+                    if _cvq is None:
+                        _cvq = (_nbq.dict.get('plasma_BMG', 0.0),
+                                _nbq.dict.get('plasma_BDG', 0.0))
+                    # This hepatocyte sees a sub-lumen of volume v*share holding
+                    # the same concentrations: demand, content, deposition and
+                    # volume are ALL share-scaled, so the rate constant inside
+                    # _reup_deliverable stays self-consistent. a_wash is a
+                    # per-unit-volume rate and is unscaled.
+                    _vq = _nvq * _sh
+                    if _vq <= 0.0:
+                        continue
+                    _tkb += _reup_deliverable(
+                        _dm_b0 * _wq, _nbq.dict.get('plasma_BMG', 0.0) * _vq,
+                        _dep_prev_b.get(_nbq.id, 0.0) * _sh, _vq, dt_min, _awq, _cvq[0])
+                    _tkd += _reup_deliverable(
+                        _dm_d0 * _wq, _nbq.dict.get('plasma_BDG', 0.0) * _vq,
+                        _dep_prev_d.get(_nbq.id, 0.0) * _sh, _vq, dt_min, _awq, _cvq[1])
+                if _dm_b0 > 0.0:
+                    _rb = min(1.0, max(0.0, _tkb / _dm_b0))
+                if _dm_d0 > 0.0:
+                    _rd = min(1.0, max(0.0, _tkd / _dm_d0))
+            if _rb != 1.0:
+                m['Vmax_Reuptake_BMG'] = cell.dict['reup_vb0'] * _rb
+            if _rd != 1.0:
+                m['Vmax_Reuptake_BDG'] = cell.dict['reup_vd0'] * _rd
+            # Rescale the stored pre-rates exactly rather than re-reading them.
+            pre_reup_bmg = pre_reup_bmg * _rb
+            pre_reup_bdg = pre_reup_bdg * _rd
+            pre_reup     = pre_reup_bmg + pre_reup_bdg
+            pre_bmgreup  = pre_reup      # same two reactions; see _SPD_RXN
+            cell.dict['reup_r_bmg'] = _rb
+            cell.dict['reup_r_bdg'] = _rd
 
             pre[cell.id] = {
                 'avg_total':     avg_total,
@@ -4218,23 +4325,15 @@ class BilirubinTransport(SteppableBasePy):
                 _hv = min(_av, _nb.dict.get(_sp, 0.0) * _v)
                 if _dm <= 0.0:
                     continue
-                # ---- V6: CONTINUOUS-DELIVERY QUADRATURE --------------------
-                _kk = (_dm / (dt_min * _cav * _v)
-                       if (_cav > 1e-30 and _v > 1e-30 and dt_min > 0) else 0.0)
-                # ---- V6a: C0 MUST BE THE PRE-DEPOSIT CONTENT ---------------
-                _c0 = ((_hv - _dep) / _v) if _v > 1e-30 else 0.0
-                _c0 = max(0.0, _c0)
-                _ss = (_dep / (_v * dt_min)
-                       if (_v > 1e-30 and dt_min > 0) else 0.0)
-                _lam = _kk + _a_wash
-                if _lam * dt_min < 1e-12:
-                    _integ = _c0 * dt_min + 0.5 * _ss * dt_min * dt_min
-                else:
-                    _cinf = _ss / _lam
-                    _integ = (_cinf * dt_min
-                              + (_c0 - _cinf) * (1.0 - _math.exp(-_lam * dt_min))
-                              / _lam)
-                _tk = max(0.0, _kk * _integ * _v)
+                # ---- SUPPLY-CONSISTENT SETTLEMENT --------------------------
+                # The demand arriving here has ALREADY been limited to what this
+                # lumen can deliver over the step, by the same quadrature applied
+                # pre-step in the hepatocyte loop (_reup_deliverable). Applying
+                # that discount a SECOND time here is what produced the shortfall
+                # that then had to be clawed back out of a cell which had already
+                # spent it. Honour the demand in full; the hard cap on the line
+                # below still prevents any over-draw.
+                _tk = max(0.0, _dm)
                 # Hard cap against what the cell actually holds NOW. The
                 _tk = min(_tk, max(0.0, _nb.dict.get(_sp, 0.0) * _v))
                 # Removal is UNCONDITIONAL on the branch above (an earlier edit
@@ -4278,31 +4377,13 @@ class BilirubinTransport(SteppableBasePy):
         self._cum_cb_reuptake   = getattr(self, '_cum_cb_reuptake', 0.0) + _reup_applied
         self._cum_cb_reup_unmet = getattr(self, '_cum_cb_reup_unmet', 0.0) + _reup_unmet
 
-        # ---- REUPTAKE SUPPLY CAP: update each hepatocyte's scaling ---------
-        # realised = (demand - shortfall) / demand, measured under the scaling
-        # already in force, then damped. The claw-back below is kept as a safety
-        # net; with the cap applied its magnitude collapses toward zero.
-        _dem_by_hep = {}
-        for _dm_map in (_dem_hep_b, _dem_hep_d):
-            for _sid, _shares in _dm_map.items():
-                for _hid, _q in _shares:
-                    _dem_by_hep[_hid] = _dem_by_hep.get(_hid, 0.0) + _q
-        for _hid, _dh in _dem_by_hep.items():
-            _hc = _hep_ref.get(_hid)
-            if _hc is None:
-                continue
-            _sfd = _unmet_hep.get(_hid)
-            _uh = (_sfd['BMG_Unbound'] + _sfd['BDG']) if _sfd else 0.0
-            if _dh > 0.0:
-                _realised = (_dh - max(0.0, _uh)) / _dh
-                if _realised < 0.0:
-                    _realised = 0.0
-                elif _realised > 1.0:
-                    _realised = 1.0
-            else:
-                _realised = 1.0
-            _rf_old = _hc.dict.get('reup_rf', 1.0)
-            _hc.dict['reup_rf'] = _rf_old + REUP_DAMP * (_realised - _rf_old)
+        # ---- SUPPLY-CONSISTENT REUPTAKE: carry the deposition forward ------
+        # The pre-step availability estimate needs the MRP3 source term, which is
+        # only known here. Superseded the damped lagged-fraction cap (ReupSupplyDamp),
+        # which only recovered ~9% of the imbalance because the settlement went on
+        # discounting the already-reduced demand a second time.
+        self._reup_dep_prev_b = dict(_dep_by_cell_b)
+        self._reup_dep_prev_d = dict(_dep_by_cell_d)
 
         # ---- V5: RETURN THE UNMET REUPTAKE TO THE HEPATOCYTE ---------------
         _ret_b = 0.0; _ret_d = 0.0; _ret_fail = 0.0
