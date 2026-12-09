@@ -45,6 +45,5 @@ the seeds.
 
 When running in CC3D these belong in a `csv_lobule/` folder beside the scripts.
 
-> **Missing file:** `adj-lobule-rings-seed-12.csv` (12 MB, the sinusoid adjacency matrix)
-> could not be transferred when this repository was created and must be copied in by hand
-> from the working folder, or regenerated with `gen_pinto_network.py`.
+`bilirubin_atv_baseline.json` holds the atazanavir baseline the steppables read when
+`AtazanavirEnabled` is set.

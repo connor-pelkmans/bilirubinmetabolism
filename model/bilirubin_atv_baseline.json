@@ -1,0 +1,37 @@
+{
+ "g0_cn0_h0_f1.0000": {
+  "BluPerPlasmaRatio": 0.0008695,
+  "FuAlbumin": 0.0011,
+  "TB_uM": 7.058138315457188,
+  "UCB_uM": 6.862020537495883,
+  "blb_rate_x_brp": 0.0008132159709660449
+ },
+ "g0_cn0_h1_f1.0000": {
+  "BluPerPlasmaRatio": 0.0008695,
+  "FuAlbumin": 0.0011,
+  "TB_uM": 23.538488555302308,
+  "UCB_uM": 23.171345595152502,
+  "blb_rate_x_brp": 0.00858444781351249
+ },
+ "g1_cn0_h0_f0.3000": {
+  "BluPerPlasmaRatio": 0.0008695,
+  "FuAlbumin": 0.0011,
+  "TB_uM": 19.708721821239273,
+  "UCB_uM": 19.464952346187598,
+  "blb_rate_x_brp": 0.014718330057163751
+ },
+ "g1_cn1_h0_f0.0300": {
+  "BluPerPlasmaRatio": 0.0008695,
+  "FuAlbumin": 0.0011,
+  "TB_uM": 265.8229333457649,
+  "UCB_uM": 265.21311529481096,
+  "blb_rate_x_brp": 0.0
+ },
+ "g1_cn2_h0_f0.0500": {
+  "BluPerPlasmaRatio": 0.0008695,
+  "FuAlbumin": 0.0011,
+  "TB_uM": 122.4374473241983,
+  "UCB_uM": 122.39990532307395,
+  "blb_rate_x_brp": 0.0
+ }
+}
