@@ -8,6 +8,10 @@ The model predicts serum bilirubin and its spatial distribution across lobular z
 healthy, genetic (Gilbert's syndrome, Crigler-Najjar type II) and drug-induced
 (atazanavir) conditions.
 
+**Start here: [`docs/PROJECT_STATE.md`](docs/PROJECT_STATE.md)** — the consolidated state of the
+project as of 31 December 2026: what is established, what is wrong with it, what runs where, and
+what to do next, with every claim marked as measured, reproduced or inferred.
+
 ---
 
 ## What is here
